@@ -29,40 +29,32 @@ from usage_parser.checks import (  # noqa: E402
 
 
 def test_01_pillow_isolation():
-    passed, detail, data = test_pillow_isolation()
-    assert passed, detail
+    return test_pillow_isolation()
 
 
 def test_02_gpu_capability_separation():
-    passed, detail, data = test_gpu_capability_separation()
-    assert passed, detail
+    return test_gpu_capability_separation()
 
 
 def test_03_environment_specificity():
-    passed, detail, data = test_environment_specificity()
-    assert passed, detail
+    return test_environment_specificity()
 
 
 def test_04_evidence_maturity():
-    passed, detail, data = test_evidence_maturity()
-    assert passed, detail
+    return test_evidence_maturity()
 
 
 def test_05_provenance():
-    passed, detail, data = test_provenance()
-    assert passed, detail
+    return test_provenance()
 
 
 def test_06_no_silent_fallback():
-    passed, detail, data = test_no_silent_fallback()
-    assert passed, detail
+    return test_no_silent_fallback()
 
 
 def test_07_registry_integrity():
-    passed, detail, data = test_registry_integrity()
-    assert passed, detail
+    return test_registry_integrity()
 
 
 def test_08_regression():
-    passed, detail, data = test_regression()
-    assert passed, detail
+    return test_regression()

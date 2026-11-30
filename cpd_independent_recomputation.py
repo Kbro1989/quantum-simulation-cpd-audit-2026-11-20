@@ -21,8 +21,8 @@ import sys
 import json
 import numpy as np
 
-AUD = r"C\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20"
-QS = r"C:\\Users\\krist\\Desktop\\quantum-simulation-main\\quantum-simulation-main"
+AUD = r"C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20"
+QS = r"C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main"
 
 sys.path.insert(0, QS)
 
@@ -146,6 +146,7 @@ def recompute_phase():
     psi0.normalize()
 
     cpu_fft = np.fft.fft(psi0.psi)
+    cpu_mag = np.abs(cpu_fft)
     cpu_phase = np.angle(cpu_fft)
 
     if cupy_available():
