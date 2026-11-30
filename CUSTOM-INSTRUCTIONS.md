@@ -13,7 +13,7 @@ quantum-simulation project after context compression lost the original
 `CUSTOM-INSTRUCTIONS.md`. The original document and its exact wording have NOT
 been recovered. The historical export `Pasted text(20261116-223357).txt`
 (848 KB) is the authoritative source for recovered requirements; this file is
-the consolidated operating contract for the forensic audit workspace.
+the consolidated operating contract.
 
 ---
 
@@ -195,93 +195,224 @@ record, but not to "original custom-instruction text."**
 
 ---
 
-## 3. Repository Boundaries
+
+
+## 3. Governing Principles
+
+### 3.1 Evidence over assertions
+
+Every engineering claim must have identifiable supporting evidence. No claim
+about source behavior, test results, file contents, or numerical measurements
+may be made without a corresponding real artifact on disk.
+
+### 3.2 No mocks, stubs, or placeholders
+
+Implement real functionality or explicitly report that functionality is
+unavailable. Zero-tolerance for placeholders, stubs, mocks, or fabricated
+output in `src`, tests, workers, and tools.
+
+### 3.3 No fabricated completion
+
+Distinguish, explicitly and never conflated:
+
+- source implementation
+- unit-test success
+- measured behavior
+- independently verified result
+- deployed artifact
+
+A returned test result does **not** establish the completeness of a feature.
+
+### 3.4 Preserve existing architecture
+
+Maintain API compatibility and avoid unnecessary changes. When a fix is needed,
+prefer the minimal targeted remediation. Do not rewrite working components
+unless a demonstrated defect requires it.
+
+### 3.5 Sovereign-first engineering
+
+Prefer local computation with cloud resources as an extension. Do not offload
+work to a service merely because it is convenient.
+
+### 3.6 Numerical integrity
+
+Preserve precision, physical meaning, boundary conditions, and mathematical
+correctness. Do not let cumulative floating-point drift or threshold truncation
+silently change physical conclusions.
+
+### 3.7 Provenance preservation
+
+Retain source hashes, configurations, logs, measurements, and reproducibility
+information. Never overwrite frozen baselines with remediation results. New
+remediation must be independently identifiable.
+
+### 3.8 Independent validation
+
+Never let an implementation validate itself through circular evidence. Use
+independent references. A test that compares an implementation against expected
+values produced by that same implementation does not validate it.
+
+### 3.9 Explicit failure states
+
+No silent fallbacks, swallowed errors, or misleading success indicators. When
+CUDA is unavailable, a measurement could not run, or a threshold excluded a
+result, that state must be visible and labeled `NOT_RUN`, `null`, or an
+equivalent explicit sentinel.
+
+### 3.10 Strict certification gates
+
+Passing individual tests does not establish whole-system correctness. A
+certification requires: (a) implementation present, (b) test suite passing,
+(c) measurements recorded, (d) independent verification, (e) deployment if
+applicable.
+
+### 3.11 Minimal, targeted remediation
+
+Fix demonstrated defects without unnecessarily rewriting working components.
+Keep the original codebase as the baseline. New artifacts must be separately
+identifiable.
+
+### 3.12 Preserve historical evidence
+
+Never overwrite frozen baselines with remediation results. If a defect is
+demonstrated, record the original state, produce the actual defect report, and
+only then apply a fix that is traceable to the recorded evidence.
+
+### 3.13 Scientific computing requirements
+
+1. **Split-step Fourier evolution and operator ordering** — correct operator
+   ordering between kinetic, potential, and nonlinear terms. Verify against
+   literature.
+2. **Hermiticity and normalization** — all evolved states must preserve L2 norm.
+3. **Energy and momentum observables** — Hermitian; conserve corresponding
+   quantities.
+4. **Temporal and spatial convergence** — splitting error is O(dt²); spatial
+   error decreases with refinement.
+5. **Absorbing boundary behavior** — must not introduce spurious reflections.
+6. **Vortex detection and topological structure** — topological charge conserved.
+7. **GPU residency and transfer overhead** — `evolve()` keeps wavefunction on
+   device; `step()` transfers host↔device per call.
+8. **FFT numerical accuracy** — CPU and GPU FFTs agree to ~1e-15 (float64).
+9. **Floating-point precision and zero classification** — track float32 vs
+   float64; track GPU FTZ vs CPU subnormal separately.
+10. **Statistical benchmarking** — use multiple runs; report mean, not single-run.
+
+---
+
+
+## 4. Architecture Requirements
+
+### 4.1 NumPy/CuPy backend abstraction
+
+Solver layer hides backend under uniform interface
+(`quantumlab/solvers/backends.py`).
+
+### 4.2 Backend identity separate from backend object
+
+- `solver.backend` — string
+- `solver.backend_name` — string
+- `solver.array_backend` — full backend object
+
+### 4.3 Solver consumer compatibility
+
+Do not change public `SplitOperatorSolver` signature without documented
+transition.
+
+### 4.4 Distinguish `step()` from `evolve()`
+
+- `step()` transfers host→device→host per call.
+- `evolve()` keeps data on device.
+- Never silently fall back from GPU to CPU.
+
+### 4.5 No silent device fallback
+
+GPU compute failure must raise explicit error, not silently restart on CPU.
+
+---
+
+## 5. Repository Boundaries
 
 There are two distinct repositories/workspaces. They must not be conflated.
 
-| Workspace | Role |
-|---|---|
-| `quantum-simulation-main` | Production library: `quantumlab`, solvers, observables, potentials, visualization, examples |
-| `quantum-simulation-cpd-audit-2026-11-20` | Forensic audit: probes, NVIDIA validation, numerical evidence, remediation plan, final audit |
+### 5.1 `quantum-simulation-main` — the production library
 
-**Boundary rule:** Audit findings are the subject. Production code is the object.
-Do not promote audit artifacts to production facts without source verification.
+- Python package: `quantumlab` (source under `quantumlab/`).
+- Solvers: `split_operator`, `split_step_1d`, `split_step_2d`, `split_step_3d`.
+- Observables: `expectation`, `momentum`, `coefficients`, `current`, `nonlinear`.
+- Potentials: `barriers`, `wells`, `oscillator`, `periodic`, `disorder`,
+  `apertures`, `coulomb`, `custom`, `traps`, `time_dependent`.
+- Stationary solvers: `conjugate_gradient`, `eigensolver`, `imaginaryTime`.
+- Visualization: `animation`, `plots_1d`, `plots_2d`, `plots_3d`.
+- Examples: 13 numbered examples.
+- Key rule: `solver.backend` remains a **string**. `backend_name` and
+  `array_backend` are new accessors.
 
----
+### 5.2 `quantum-simulation-cpd-audit-2026-11-20` — forensic audit
 
-## 4. Three-authority model (2026-11-21)
-
-This document is a **reconstruction** of the audit-workspace companion. Three
-distinct authorities are preserved:
-
-1. **Recovered Historical Instructions** — exact historical wording wherever
-   available, with provenance. Historical conversation export:
-   `Pasted text(20261116-223357).txt` (848 KB), recovered from the 2026-11-16
-   conversation archive. Explicitly recovered principles — no mocks, no
-   fabricated execution, evidence before implementation, preserve
-   implementations, preserve immutable baselines, SHA-256 provenance, no
-   silent fallbacks, independent numerical validation, preserve negative
-   results, separate implementation from certification, no unauthorized
-   production modifications, preserve historical failures.
-
-2. **Quantum-Simulation Operating Contract** — this document. Consolidated
-   scientific, numerical, architectural, and repository-specific requirements
-   for the quantum-simulation project.
-
-3. **Current Project State Ledger** — actual implementation status, execution
-   evidence, defects, hashes, and authorization. The authoritative record of
-   what is currently built, tested, verified, or blocked.
+- Directory-level audit, executable probes, NVIDIA validation, numerical
+  evidence, and remediation documentation.
+- Do **not** treat audit artifacts as proof that a production defect is fixed.
+- Contains: `probes/`, `evidence/`, `validation_artifacts/`, `validation_artifacts_ext/`,
+  `nvidia_validation/`, `cpd_*.md`, `cpd_*.json`.
 
 ---
 
-## 5. Evidence Management
+## 6. QuantumLab Solver API — Backend Identity
 
-### 5.1 Evidence-chain discipline
+### 6.1 Current state
 
-Every recorded finding must map to:
+- `solver.backend: str` — backend identity (`"numpy"`, `"cupy"`).
+- `solver.array_backend: ArrayBackend` — full backend object with `.xp`,
+  `.fftn`, `.ifftn`, `.to_device`, `.to_host`.
+- `self._be` holds the backend object internally.
 
-1. **Implementation** — the source file that produces the value.
-2. **Measurement** — the raw output file (JSON, log, or script output).
-3. **Artifact** — the visualization (PNG/GIF) that illustrates the result.
+### 6.2 Required additions (API-compatible)
 
-A finding is not "verified" until all three are present and cross-checkable.
+1. Add `solver.backend_name: str` — alias for `solver.backend`.
+2. Add `solver.array_backend: ArrayBackend` — returns `self._be`.
+3. Preserves existing consumers.
 
-### 5.2 Evidence index
+### 6.3 Required fix (source-level) — solver backend resolution
 
-`cpd_evidence_index.json` — the single source of evidence traceability.
+In `quantumlab/runner.py`, the `gpu=True` flag is read but not used for
+`split_operator` in `_build_solver()`. The desired semantics:
 
-### 5.3 Defect register
-
-`cpd_defect_register.json` — structured records with file, line, observed
-behavior, root cause, fix, and verification delta.
-
-### 5.4 Related .md files as variable sources
-
-The audit workspace documents its findings across several Markdown files.
-Each file defines a set of variables that must be checked for validity when
-recording or comparing findings.
-
-| File | Role | Key variable names |
+| `cfg` value | `backend` | Effective backend |
 |---|---|---|
-| `cpd_producer_inventory.md` | Producers of computational data — pipeline runs, model mappings | `producer`, `input`, `output`, `pipeline`, `model_mapping` |
-| `cpd_consumer_inventory.md` | Consumers of computational data — consumers, targets, relationships | `consumer`, `target`, `input`, `output` |
-| `cpd_relationship_graph.json` | Relationships between components (source → consumer → output) | `source`, `consumer`, `output`, `relationship_type` |
-| `cpd_final_audit.md` | Consolidated audit findings | `domain`, `verdict`, `evidence_path`, `defect_found` |
-| `cpd_mathematical_validation_report.md` | Mathematical validation results (12 domains) | `domain`, `verdict`, `residual`, `independent_check` |
-| `cpd_physics_validation_matrix.md` | Physics correctness assessment (12 domains) | `domain`, `invariant`, `residual`, `verdict`, `probe_script` |
-| `cpd_remediation_plan.md` | Remediation sequencing and gates | `defect_id`, `probe_script`, `fix`, `verdict`, `confirmation` |
-| `cpd_detached_inventory.md` | Detached inventory (remote/provenance) | `remote_uri`, `local_path`, `model_ref`, `status` |
+| `gpu=false` (default) | default | `"numpy"` |
+| `gpu=true` | default | `"cupy"` |
+| `gpu=false` | `"cupy"` | `"cupy"` (explicit wins) |
+| `gpu=true` | `"numpy"` | `"numpy"` (explicit wins) |
 
-**Verification rule:** No finding may be recorded in `cpd_evidence_index.json` unless
-all three columns are present and cross-checkable: implementation path, measured
-output path, and artifact path. When editing these .md files, verify variable
-names match their JSON definitions exactly.
+This preserves backward compatibility: explicit backends still win over the
+`gpu` flag.
+
+### 6.4 Backend dispatch in `split_step_3d`
+
+`quantumlab/solvers/split_step_3d.py` may contain similar `gpu` handling.
+Check the `compute_fft` / `apply_kinetic` / `apply_potential` code paths for
+`if gpu:` branches and verify that the flag is actually used in all solver
+entry points.
 
 ---
 
-## 6. Domain 27 — Zero-Floor Taxonomy (restored)
+## 7. Legacy Solver — Time-Dependent API Fix (Newly Authorized)
 
-### 6.1 Classification classes
+**Newly authorized (executed 2026-11-21).** The legacy solver files
+(`split_step_1d.py`, `split_step_2d.py`, `split_step_3d.py`,
+`split_step_3d_gpu.py`) had a fake time-dependent API: they cached
+`self.V = self.potential.evaluate(self.grid)` at construction and never
+re-evaluated. This was fixed with the `potential_at(t)`, `V_static`,
+`self.t`, and `_update_operators(t)` pattern.
+
+Requirement: legacy solver files must now honour `time_dependent` potentials
+at every substep, matching `SplitOperatorSolver` behavior.
+
+---
+
+## 8. Domain 27 — Zero-Floor Taxonomy
+
+### 8.1 Classification classes
 
 | Class | Meaning |
 |---|---|
@@ -296,183 +427,156 @@ names match their JSON definitions exactly.
 | `NEG_INF` | Negative infinity |
 | `NULL` | Missing or unavailable measurement (not numerical zero) |
 
-### 6.2 Classification storage
+### 8.2 Key finding
 
-The JSON payload stores:
+**GPU float32 subnormals:** the GPU flushes subnormals to zero because of
+flush-to-zero (FTZ) behavior in the CUDA runtime when `gpu=True` is used.
+This differs from CPU behavior where subnormals are preserved.
 
-- `dtype` — numpy dtype (e.g., `float32`, `float64`)
-- `device` — `"cpu"` or `"cuda"`
-- `precision` — the scalar precision value
-- `classification` — one of the 10 classes above
+### 8.3 Precision agreement
 
-### 6.3 Key finding
+- Float64: CPU and GPU agree to ~1e-15 relative error.
+- Float32: GPU may return 0.0 where CPU returns a nonzero subnormal.
+- Classification must track the **device** and **precision** as separate
+  metadata fields, not a single global classification.
 
-GPU float32 subnormals are flushed to zero because of CUDA flush-to-zero.
-This differs from CPU behavior. The classification must record `device` and
-`precision` separately, not rely on a single global label.
+### 8.4 Validation artifacts
 
----
-
-## 7. Forensic audit deliverables
-
-| File | Purpose |
-|---|---|
-| `cpd_final_audit.md` | Consolidated audit findings |
-| `cpd_defect_register.json` | Structured defect records |
-| `cpd_producer_inventory.md` | Producers of computational data |
-| `cpd_consumer_inventory.md` | Consumers of computational data |
-| `cpd_relationship_graph.json` | Relationships between components |
-| `cpd_evidence_index.json` | Evidence provenance and indexing |
-| `cpd_mathematical_validation_report.md` | Mathematical validation |
-| `cpd_physics_validation_matrix.md` | Physics correctness assessment |
-| `cpd_remediation_plan.md` | Remediation sequencing and gates |
-| `final_payload.json` | Consolidated machine-readable output |
-| `final_schema.json` | Payload structure and contract |
+| Test | PNG | GIF |
+|---|---|---|
+| `gaussian_tail_decay` | `gaussian_tail_abs_sq.png`, `tail_threshold_summary.png` | — |
+| `vortex_core_density_floor` | `vortex_core_density.png`, `cpu_vs_gpu_density.png` | `vortex_evolution.gif` |
+| `fft_numerical_zeros` | `fft_magnitude_spectrum.png`, `fft_zero_components.png`, `phase_agreement.png` | — |
+| `gaussian_current_evolution` | `gaussian_center.png`, `gaussian_variance.png` | `gaussian_evolution.gif` |
+| `energy_threshold_with_zero_floor` | `energy_distribution.png`, `cpu_vs_gpu_energy.png`, `classification_breakdown.png` | — |
 
 ---
 
+## 9. Current Engineering Priorities
 
-## 8. Domain 27 — Physics Integration Evidence Contract
-
-### 8.1 Required contract
-
-1. Execute physics integration script.
-2. Validate numerical JSON output.
-3. Record SHA-256 hash.
-4. Generate PNG/GIF exclusively from validated JSON observations.
-5. Trace every plotted value to source JSON field.
-6. Record generator and input hashes in provenance manifest.
-7. Independently verify artifact counts, hashes, and numerical consistency.
-
-### 8.2 Scope boundary
-
-| Area | Scope |
-|---|---|
-| D27.2 | Scalar floating-point zero classification and CUDA comparisons |
-| D27.3 | 1D/2D physics integration |
-| 3D solver | Existing capability (separate workstream) |
-| 3D Domain 27 integration | Current work (not certified) |
-| 3D certification | Not established |
-
-Classification being dimension-independent does not establish physics integration
-is dimension-independent.
-
-### 8.3 Verification status
-
-The reported 13/13 artifact traceability in conversation is a historical claim,
-not fresh independent verification. Independent verification still required.
-
----
-
-## 9. Scientific Reference Hierarchy
-
-| Source | Intended use |
-|---|---|
-| arXiv — https://arxiv.org/ | Research papers, numerical methods |
-| Wolfram MathWorld — https://mathworld.wolfram.com/ | Mathematical identities |
-| Wolfram Language Documentation — https://reference.wolfram.com/language/ | Computational definitions |
-| NIST — https://www.nist.gov/ | Measurement science, constants |
-| NIST DLMF — https://dlmf.nist.gov/ | Special functions |
-| APS Journals — https://journals.aps.org/ | Peer-reviewed physics |
-| NASA ADS — https://ui.adsabs.harvard.edu/ | Literature discovery |
-
----
-
-## 10. Current Engineering Priorities
-
-### Priority 1: Solver backend API
+### Priority 1: Solver backend API (immediate)
 
 - Verify `solver.backend` remains a string.
-- Verify `solver.backend_name` returns correct string.
-- Verify `solver.array_backend` returns correct `ArrayBackend`.
-- Verify `gpu=True` honored for `split_operator` with no explicit backend.
-- Verify `gpu=True` respected for `split_step_3d` and `step()` with CuPy.
-- Record `backend` selection logic in run log before and after fix.
+- Verify `solver.backend_name` returns the correct string.
+- Verify `solver.array_backend` returns the correct `ArrayBackend`.
+- Verify `gpu=True` is honored for `split_operator` when no explicit backend
+  is supplied.
+- Verify `gpu=True` is respected for `split_step_3d` and `step()` when the
+  backend is CuPy.
+- Record the `backend` selection logic in the run log before and after the fix.
 
-### Priority 2: GPU residency
+### Priority 2: GPU residency verification
 
-- `evolve()` keeps wavefunction on GPU between steps.
-- `step()` transfers host↔device per call.
-- `evolve()` does not transfer unless input on CPU side.
+- `evolve()` must keep the wavefunction on the GPU between steps.
+- `step()` must transfer host↔device per call (documented overhead).
+- `evolve()` must not transfer unless the input is on the CPU side only.
 - Measure download bytes for `evolve()` and `step()` separately.
 
-### Priority 3: Domain 27 classification
+### Priority 3: Domain 27 classification verification
 
-- Verify classification produces correct labels for representative samples
-  (0.0, 1e-320, 5e-324, 5e-323, 2.2, inf, nan, 1e-45, 1e-44).
-- Preserve `GPU_FTZ_ZERO` vs `EXACT_ZERO` distinction.
-- JSON output includes `dtype`, `device`, `precision`.
+- Verify the classification function produces the correct labels for a
+  representative sample of values (0.0, 1e-320, 5e-324, 5e-323, 2.2, inf,
+  nan, 1e-45, 1e-44).
+- Verify the `GPU_FTZ_ZERO` vs `EXACT_ZERO` distinction is recorded and
+  preserved.
+- Verify the JSON output includes `dtype`, `device`, `precision`, and `device`.
 
 ### Priority 4: Consumer correctness
 
-- Trace solver output into observables, energy, vortex, training data.
-- Verify GPU results not misclassified as CPU.
+- Trace solver output into observables (`expectation`, `momentum`),
+  energy calculations, vortex detection, and training data generation.
+- Verify that GPU results are not misclassified as CPU results due to array
+  type confusion.
 
 ### Priority 5: Certification
 
-- Run `python -m pytest tests/`.
-- Run `python -m pytest benchmarks/validation_suite.py`.
-- Produce verification report.
+- Run the full regression suite (`python -m pytest tests/`).
+- Run the benchmark suite (`python -m pytest benchmarks/validation_suite.py`).
+- Produce a verification report with: test counts, flaky failures, time
+  improvements, residual uncertainty.
 
 ---
 
-## 11. Session Continuity Protocol
+## 10. Forbidden Actions
 
-### 11.1 Session gate (every session start)
-
-1. **Repository and working directory** — repo, path, branch.
-2. **Current branch and commit** — `git branch --show-current`, `git rev-parse HEAD`.
-3. **Uncommitted changes** — `git status --short`.
-4. **Instruction-file version** — `CUSTOM-INSTRUCTIONS.md` hash.
-5. **Implementation state** — tests passing, failing.
-6. **Latest verified test results** — test counts from last successful run.
-7. **Outstanding defects** — open tickets, blocked items.
-8. **Frozen artifacts and hashes** — SHA-256 of frozen baselines.
-
-### 11.2 Session close (every session end)
-
-Factual change report:
-
-1. What changed (file, line, behavior).
-2. What was tested — suite, test count, passed/failed.
-3. What failed — why; whose work is in progress.
-4. What remains unverified — explicitly named.
-5. New hashes of changed artifacts.
+- Do **not** call a tool that is unavailable to the agent. Call the correct
+  tool. The agent has `terminal`, `read_file`, and `write_file` tools — use
+  them.
+- Do **not** claim that an action is complete based on narrative.
 
 ---
 
-## 12. Relationships to the outside audit ecosystem
+## 11. Session Protocol
 
-This audit workspace concerns the quantum-simulation project, which comprises:
+### 11.1 Audit gate
 
-- `quantum-simulation-main` — the production library (target for work)
-- `quantum-simulation-cpd-audit-2026-11-20` — this forensic audit workspace
+Before starting a new engineering task, check:
 
-All work is confined to computational quantum science. Do not import runtime
-modules, scripts, or artifacts from any other program into this workspace.
+1. Are there frozen baselines that must be preserved?
+2. Is there a `custom-instructions.md` or `.hermes/` override for this session?
+3. Is there an active `root/` symlink set elsewhere?
+4. Is the prior evidence index (`cpd_evidence_index.json`) current?
+
+### 11.2 Verification gate
+
+After every concrete edit, run:
+
+- `py_compile` for the changed module(s)
+- `pytest tests/` for the corresponding tests (if a patch touches code under
+  test)
+- Fresh output, real tool result — never claim success on cached or earlier
+  output
+
+### 11.3 Remediation gate
+
+Before applying a fix:
+
+1. Record the defect in the defect register with file, line, and observed
+   behavior.
+2. Run the probe that reproduces the defect.
+3. Apply the fix.
+4. Re-run the probe and confirm resolution.
+5. Record the post-fix state separately.
+
+---
+
+## 12. Provenance Templates
+
+### 12.1 Backup commit pattern
+
+```
+git branch manual-commits/backup/<YYYYMMDD-HHMMSS> <branch>
+# verify nothing pushed
+# push the backup origin
+# use git reset --soft <base-hash> then move unreachable commits back
+```
+
+### 12.2 Fix discovery → fix application
+
+When a defect is found:
+
+1. Write a probe script in `probes/` or `evidence/` that reproduces the fault.
+2. Run it and confirm the failure is reproduced.
+3. Apply the fix.
+4. Re-run the probe to confirm the failure is resolved.
+5. Append the results to the evidence index.
+6. Do **not** delete the probe files.
 
 ---
 
 ## 13. Recovery Position
 
-This document is a **reconstructed** specification for the audit workspace.
-
-| Item | Provenance |
-|---|---|
-| Evidence management | Reconstructed from D27.3 conversation |
-| D27.3 contract | Reconstructed from conversation traceability |
-| Scope boundary | Reconstructed from conversation |
-| Reference hierarchy | Reconstructed from conversation references |
-| Priorities | Reconstructed from engineering priorities list |
-| Session continuity | Reconstructed from conversation requirements |
-| Legacy solver fix (Section 7, §3.13) | Reconstructed from conversation |
-| Existing content (1–2) | Derived from earlier restoration |
+This document is a **reconstructed** specification. It is intended as the
+working replacement for the custom-instruction file. If the original becomes
+available, reconcile the two documents and record the reconciliation in the
+change log.
 
 **Last updated: 2026-11-21**
 **Reconstructed from: composer-paste evidence (2026-11-21)**
 
-**Three-authority model (2026-11-21):** This document is a RECONSTRUCTION.
-Three distinct authorities are preserved:
+### Three-authority model (2026-11-21)
+
+This document is a RECONSTRUCTION. Three distinct authorities are preserved:
 
 1. **Recovered Historical Instructions** — exact historical wording wherever
    available, with provenance. Historical conversation export:
