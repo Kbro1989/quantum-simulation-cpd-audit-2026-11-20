@@ -1,6 +1,6 @@
 # Priority 3 — Pre-Install Dependency Compatibility & Provenance Closure Report
 
-**Workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`  
+**Workspace:** `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`  
 **Branch / HEAD:** `remediation/2026-11-20` @ `44f30e30654c064b75f760833741ab55b392ff20`  
 **Timestamp:** `2026-11-25T20:58-06:00` (`2026-11-26T02:58Z`)  
 **Execution Mode:** Read-only planning, provenance/addendum closures, and pre-install dependency resolution (full isolated `.venv` creation deferred by user selection due to Drive `C:` free-space exhaustion)
@@ -37,7 +37,7 @@ Because physical free space on `C:` was insufficient for an unblocked venv insta
 
 ## 3. Declared Dependency Metadata Audit
 
-All five inspected metadata/GPU source files (`pyproject.toml`, `requirements.txt`, `setup.py`, `quantumlab/solvers/backends.py`, `quantumlab/solvers/split_step_3d_gpu.py`) are byte-identical between this audit repo and the production checkout (`Kbro1989/quantum-simulation`).
+All five inspected metadata/GPU source files (`pyproject.toml`, `requirements.txt`, `setup.py`, `quantumlab/solvers/backends.py`, `quantumlab/solvers/split_step_3d_gpu.py`) are byte-identical between this audit repo and the production checkout (`C:\Users\krist\Desktop\quantum-simulation-main\quantum-simulation-main`).
 
 | Metadata Source | Core / Runtime Pins | GPU / Test Extras | Discrepancies Observed |
 | :--- | :--- | :--- | :--- |
@@ -69,9 +69,9 @@ PyPI JSON and ZIP central-directory inspection (`cp311-win_amd64`) establish:
 ## 5. Preserved Environments & Isolation Findings
 
 Full pre-install baseline captured in `benchmarks/priority3/pre_install_env_baseline_2026-11-25.json` (`50,714` B, SHA-256 `745abb2479a299e38b5e9035d6594f6e10a3ee554a6388742b08736fa8190eac`):
-- **Remediated Epoch (`P2` — `WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe`):** `187` packages, verified **100% unchanged** (`p2_unchanged: True`) vs `benchmarks/reconciliation_env_inventory_2026-11-26.json` (`bcca9025...`). Has `cupy-cuda13x 14.2.0` + `cuda-toolkit 13.5.0` + `nvidia-cuda-runtime 13.5.37` + `nvidia-cuda-nvrtc 13.5.37` + `nvidia-cufft 12.5.0.14` and editable `quantumlab 1.3.0` pointing to production `Kbro1989/quantum-simulation`.
+- **Remediated Epoch (`P2` — `WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe`):** `187` packages, verified **100% unchanged** (`p2_unchanged: True`) vs `benchmarks/reconciliation_env_inventory_2026-11-26.json` (`bcca9025...`). Has `cupy-cuda13x 14.2.0` + `cuda-toolkit 13.5.0` + `nvidia-cuda-runtime 13.5.37` + `nvidia-cuda-nvrtc 13.5.37` + `nvidia-cufft 12.5.0.14` and editable `quantumlab 1.3.0` pointing to production `C:\Users\krist\Desktop\quantum-simulation-main\quantum-simulation-main`.
 - **Historical Local Interpreter (`P1` — `Local\Programs\Python\Python311\python.exe`):** `296` packages in `pip list` (`quantumlab 1.0.0` editable at production, `cupy-cuda13x 14.2.0`, `cuda-toolkit 13.5.0`). Under `python -P`, `importlib.metadata` also picks up `quantumlab 1.3.0` from shared Windows user site-packages (`LocalCache\local-packages\Python311\site-packages`).
-- **Path-Shadowing Hazard Verified:** Executing `import quantumlab` when `sys.path[0]` is `.../benchmarks` (the default when running `python benchmarks/perf_comparison.py`) resolves `quantumlab.__file__` to **`Kbro1989/quantum-simulation/quantumlab/__init__.py`**, silently bypassing the audit repository's `quantumlab/` tree unless `PYTHONPATH` or an audit-bound venv is used.
+- **Path-Shadowing Hazard Verified:** Executing `import quantumlab` when `sys.path[0]` is `.../benchmarks` (the default when running `python benchmarks/perf_comparison.py`) resolves `quantumlab.__file__` to **`C:\Users\krist\Desktop\quantum-simulation-main\quantum-simulation-main\quantumlab\__init__.py`**, silently bypassing the audit repository's `quantumlab/` tree unless `PYTHONPATH` or an audit-bound venv is used.
 
 ---
 
@@ -88,7 +88,7 @@ Do **not** alter `pyproject.toml` or `requirements.txt` until Priority 3 live ve
 
 Once `>= 2 GiB` free space is available on Drive `C:`:
 1. Create clean venv `.venv_p3_audit` (`python -m venv .venv_p3_audit`), confirm `PYTHONNOUSERSITE=1`, capture empty `pip list`, and run `pip install --no-cache-dir --no-user -e ".[gpu,dev]"` with full transcript capture.
-2. Verify `direct_url.json` and `quantumlab.__file__` point exclusively to `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`.
+2. Verify `direct_url.json` and `quantumlab.__file__` point exclusively to `C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20`.
 3. Execute independent capability probes (no CPU fallback): GPU device count/properties, `cudart` DLL load, NVRTC kernel compilation, `cupyx.scipy.fft` cuFFT, `SplitStep3DGPU` (`backend == "cupy"`), `SplitOperatorSolver(backend="cupy")`, and `pytest tests/`.
 4. If bare `cupy-cuda12x` fails with missing CUDA headers/DLLs as structurally predicted, preserve that failed venv as empirical evidence and test `cupy-cuda12x[ctk]` in a second clean venv to test Driver `597.06` CUDA 12 backward compatibility.
 5. Run Priority 2 profiling in the controlled environment (separating H2D transfer, `cp.cuda.Event`-timed pure GPU kernel execution, and D2H transfer with correlated `nvidia-smi` clock/power/temp telemetry) while retaining `P2` as an untouched comparison epoch.
@@ -104,7 +104,7 @@ Once `>= 2 GiB` free space is available on Drive `C:`:
 | Pre-existing remediation epoch `P2` preserved unmodified | **PASS** | `pre_install_env_baseline_2026-11-25.json` (`745abb24...`): `p2_unchanged: True` against `bcca9025...`. |
 | Pre-install dependency resolution captured with hashes | **PASS** | `resolved_pyproject_gpu_dev.txt` (22 pkgs), `resolved_pyproject_full_gpu_dev.txt` (29 pkgs), `resolved_requirements_txt.txt` (24 pkgs) via `https://pypi.org/simple`. |
 | Declared metadata structural gap (`cupy-cuda12x` lacks `[ctk]`) | **PASS** | PyPI wheel metadata + ZIP CD inspection: zero `.dll` files in `cupy_cuda12x` / `cupy_cuda13x` wheels; `cuda-toolkit` gated under `[ctk]`; host has no CUDA Toolkit. |
-| Shared editable install & `benchmarks/` shadowing hazard | **PASS** | `python -P` + simulated `sys.path[0]=.../benchmarks` both resolve `quantumlab` to `Kbro1989/quantum-simulation`. |
+| Shared editable install & `benchmarks/` shadowing hazard | **PASS** | `python -P` + simulated `sys.path[0]=.../benchmarks` both resolve `quantumlab` to `quantum-simulation-main\quantum-simulation-main`. |
 | Isolated venv creation & post-install package inventory | **NOT VERIFIED** | Deferred per user selection; Drive `C:` free space reached `0` bytes vs `505.90 MiB` peak needed for `[gpu,dev]`. |
 | Empirical `cupy-cuda12x` runtime/NVRTC/cuFFT/kernel probes on Driver 597.06 | **NOT VERIFIED** | Deferred pending isolated venv creation after freeing Drive `C:` space. |
 | Isolated `pytest tests/` pass & Priority 2 GPU profiling | **NOT ESTABLISHED** | Cannot execute in controlled Priority 3 venv until space is freed and venv is built. |
