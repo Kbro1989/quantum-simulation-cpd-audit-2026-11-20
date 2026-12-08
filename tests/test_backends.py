@@ -10,7 +10,7 @@ The real CuPy comparison at the end runs only where a CUDA device exists.
 import numpy as np
 import pytest
 from scipy import fft as sp_fft
-import cupy
+cupy = pytest.importorskip('cupy')
 from quantumlab.core.grid import Grid1D, Grid2D, Grid3D
 from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D
 from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer
