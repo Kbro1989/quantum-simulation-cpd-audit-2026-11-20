@@ -4,8 +4,8 @@
 
 <div class="grid" markdown>
 
-![3D double-pinhole interference](images/07_double_slit_3d.gif){ width="49%" }
-![BEC time of flight](images/08_bec_tof_3d.gif){ width="49%" }
+{ width="49%" }
+{ width="49%" }
 
 </div>
 
