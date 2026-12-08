@@ -1,0 +1,21 @@
+[
+  {
+    "N": 32,
+    "grid_points": 32768,
+    "memory_mb": 0.5,
+    "cpu_time_mean": 0.0088,
+    "cpu_time_std": 0.0,
+    "gpu_time_mean": 0.0099,
+    "gpu_time_std": 0.0,
+    "speedup": 0.89,
+    "backend": "cupy",
+    "gpu_status": "ok",
+    "gpu_device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "gpu_cuda_version": "13020",
+    "relative_error": 6.794361744838597e-16,
+    "run_status": "PASSED",
+    "steps": 2,
+    "num_runs": 1,
+    "warmup_steps": 1
+  }
+]
