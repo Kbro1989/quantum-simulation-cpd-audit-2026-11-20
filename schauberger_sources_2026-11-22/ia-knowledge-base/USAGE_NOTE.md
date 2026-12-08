@@ -8,7 +8,7 @@ and is it needed for the Wayback work in this atlas?
 
 | field | value |
 |---|---|
-| local clone | `C:\Users\krist\Desktop\archive-org-api-knowledge-base` |
+| local clone | `archive-org-api-knowledge-base` (external, not in this repo) |
 | remote 1 | `git@github.com:Kbro1989/archive-org-api-knowledge-base.git` |
 | remote 2 | `git@github.com:LARIkoz/archive-org-api-knowledge-base.git` (upstream — it is a fork) |
 | GitHub | <https://github.com/Kbro1989/archive-org-api-knowledge-base> — public, fork, created 2026-07-31 |

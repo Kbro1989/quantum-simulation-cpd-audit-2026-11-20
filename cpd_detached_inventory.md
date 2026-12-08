@@ -1,6 +1,6 @@
 # CPD — Detached Inventory
 
-**Repo:** `C:\Users\krist\Desktop\quantum-simulation-main\quantum-simulation-main`
+**Repo:** `Kbro1989/quantum-simulation`
 **Branch:** `remediation/2026-11-20` · **HEAD:** `44f30e3`
 **Date:** 2026-11-20 · **Method:** static reachability from test imports (`evidence/scan_reachability.py`)
 

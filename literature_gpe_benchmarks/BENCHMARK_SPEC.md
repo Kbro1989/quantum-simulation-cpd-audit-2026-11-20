@@ -6,7 +6,7 @@ specific analytical result in the primary literature rather than from the solver
 behaviour. Closing the research index does **not** close the physics validation; these
 benchmarks are what would.
 
-**Solver under test:** `C:\Users\krist\Desktop\quantum-simulation-main\quantum-simulation-main\quantumlab`
+**Solver under test:** `Kbro1989/quantum-simulation` (quantumlab package)
 (GPE form `i hbar dpsi/dt = -(hbar^2/2m) lap psi + V psi + g |psi|^2 psi`, unit norm).
 
 **Literature base:** `pks_research_index/pks_citation_index.json` (10 records, four
