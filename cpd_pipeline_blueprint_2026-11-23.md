@@ -103,7 +103,7 @@ sends the work back to the stage that produced it.
 
 ## 5. Immediate next actions (Stage 1 start)
 
-1. Confirm authorisation to begin Stage 1 on `remediation/2026-11-20`.
+1. Confirm authorisation to begin Stage 1 on `Kbro1989/quantum-simulation` main.
 2. Start with `CPD-P0-1` and `CPD-V1` — the two P0 producer defects on the physics chain.
 3. For each: write the independent-reference test **first**, watch it fail, then fix minimally.
 4. Record each fix against its defect id and keep the historical artifacts untouched.

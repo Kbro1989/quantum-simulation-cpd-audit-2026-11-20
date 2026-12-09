@@ -113,7 +113,7 @@ upstream repos with attribution. Production fixes (Kbro1989/quantum-simulation) 
 | Gate | Requirement |
 |---|---|
 | G1 | each open defect has a commit or PR with regression test |
-| G2 | regression tests pass against the committed baseline `7cb98a7` and the remediation branch |
+| G2 | regression tests pass against the committed baseline `7cb98a7` and production main |
 | G3 | independent verification for every new test (analytic or second-implementation reference) |
 | G4 | historical `results.json` unchanged (`sha256 148d01cb…`); `validation_report.md` unchanged (`1d0f3db8…`) |
 | G5 | no new mock, placeholder, or fabricated value anywhere in the remediation (verified by `grep -R "Mock\|TODO\|FIXME"` and by reading the tests) |
@@ -133,6 +133,6 @@ upstream repos with attribution. Production fixes (Kbro1989/quantum-simulation) 
 
 ## 5. Sign-off
 
-Pending authorization to (a) apply Phase A–B changes to the remediation branch, and
+Pending authorization to (a) apply Phase A–B changes to Kbro1989/quantum-simulation main, and
 (b) push the upstream PRs in Phase D as separate commits. Until authorization is given,
 this plan is read-only.

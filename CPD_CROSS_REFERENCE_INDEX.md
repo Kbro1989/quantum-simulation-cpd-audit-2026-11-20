@@ -41,7 +41,7 @@ not change scientific meaning depending on which document a reader opens.
 ||| INV-PRODUCER | cpd_producer_inventory.md | production_audit | REPO-FINAL-AUDIT | cpd_relationship_graph.json | 44f30e3 | Static-analysis evidence | STATIC_ANALYSIS | — | — |
 ||| INV-CONSUMER | cpd_consumer_inventory.md | production_audit | INV-PRODUCER | cpd_relationship_graph.json | 44f30e3 | Static-analysis evidence | STATIC_ANALYSIS | — | — |
 ||| INV-DETACHED | cpd_detached_inventory.md | production_audit | INV-PRODUCER | — | 44f30e3 | Static-analysis evidence | STATIC_ANALYSIS | — | — |
-||| SOLVER-API | cpd_solver_api_contract.md | production_audit | INV-PRODUCER | — | remediation/2026-11-20 | NOT_APPLICABLE | SPECIFICATION | — | — |
+||| SOLVER-API | cpd_solver_api_contract.md | production_audit | INV-PRODUCER | — | main (Kbro1989/quantum-simulation) | NOT_APPLICABLE | SPECIFICATION | — | — |
 || SOLVER-USAGE | `cpd_solver_usage_audit.md` | production_audit | SOLVER-API | — | `44f30e3` | R1 | Mixed source analysis and execution evidence | — | — |
 || SOLVER-LIFECYCLE | `cpd_solver_lifecycle_audit.md` | production_audit | SOLVER-USAGE | — | `44f30e3` | R1 | Mixed source analysis and execution evidence | — | — |
 || SOLVER-FIX-EVID | `cpd_solver_fix_evidence.md` | production_audit | SOLVER-LIFECYCLE | — | `44f30e3` | R1 | Separate patch evidence from execution evidence | — | — |

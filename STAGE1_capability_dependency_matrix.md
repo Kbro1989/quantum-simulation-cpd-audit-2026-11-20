@@ -1,7 +1,7 @@
 # Stage 1 — Upstream Capability & Dependency Matrix
 
-**Repository:** `Kbro1989/quantum-simulation` (production fork, auditing Kbro1989/quantum-simulation (fork of rasidi3112/quantum-simulation))
-**Audit workspace:** `quantum-simulation-cpd-audit-2026-11-20` (auditing Kbro1989/quantum-simulation (fork of rasidi3112/quantum-simulation) via Kbro1989 fork)
+**Repository:** `Kbro1989/quantum-simulation` (production fork (Kbro1989/quantum-simulation), auditing rasidi3112/quantum-simulation)
+**Audit workspace:** `quantum-simulation-cpd-audit-2026-11-20` (auditing Kbro1989/quantum-simulation fork of rasidi3112/quantum-simulation)
 **Date:** 2026-11-29
 **Status:** VERIFIED — 465 files, 88 Python modules, 21 test functions
 
