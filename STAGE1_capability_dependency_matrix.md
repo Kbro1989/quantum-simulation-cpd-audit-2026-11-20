@@ -1,7 +1,7 @@
 # Stage 1 — Upstream Capability & Dependency Matrix
 
-**Repository:** `quantum-simulation-main` (rasidi3112/quantum-simulation)
-**Audit workspace:** `quantum-simulation-cpd-audit-2026-11-20`
+**Repository:** `Kbro1989/quantum-simulation` (production fork, auditing Kbro1989/quantum-simulation (fork of rasidi3112/quantum-simulation))
+**Audit workspace:** `quantum-simulation-cpd-audit-2026-11-20` (auditing Kbro1989/quantum-simulation (fork of rasidi3112/quantum-simulation) via Kbro1989 fork)
 **Date:** 2026-11-29
 **Status:** VERIFIED — 465 files, 88 Python modules, 21 test functions
 
@@ -243,7 +243,7 @@ Wavefunction (core/)
 
 ---
 
-## 5. Upstream Features Necessary for Stage 2–5 Progression
+## 5. Production Features Necessary for Stage 2–5 Progression
 
 | Stage | Priority | Capability | Evidence Source |
 |---|---|---|---|
@@ -279,7 +279,7 @@ Wavefunction (core/)
 
 ---
 
-## 7. Evidence Links (Key Files for Audit-to-Upstream Mapping)
+## 7. Evidence Links (Key Files for Audit-to-Production Mapping)
 
 | Audit Finding | Upstream File | Stage |
 |---|---|---|

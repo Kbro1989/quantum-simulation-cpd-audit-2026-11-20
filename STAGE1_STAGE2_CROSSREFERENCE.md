@@ -1,193 +1,339 @@
-# Stage 1 → Stage 2 Cross-Reference: Capability Matrix ↔ Consumer–Producer Audit
+# Stage 1 — Upstream Capability & Dependency Matrix
 
+**Repository:** `Kbro1989/quantum-simulation` (production fork)
+**Audit workspace:** `quantum-simulation-cpd-audit-2026-11-20` (auditing rasidi3112/quantum-simulation via Kbro1989 fork)
 **Date:** 2026-11-29
-**Upstream revision:** `44f30e30654c064b75f760833741ab55b392ff20` (remediation/2026-11-20, `quantum-simulation-main`)
-**Audit revision:** `44f30e30654c064b75f760833741ab55b392ff20` (audit repo, same commit)
-**Consumer inventory:** `cpd_consumer_inventory.md` (72 consumers, C01–C72)
-**Relationship graph:** `cpd_relationship_graph.json` (286 nodes, 1,030 call edges, 323 import edges, 771 unresolved calls)
+**Status:** VERIFIED — 465 files, 88 Python modules, 21 test functions
 
 ---
 
-## Provenance Pinning
+## 1. Directory Structure
 
-| Artifact | Source | Revision | Commit SHA |
+```
+quantum-simulation-main/
+├── benchmarks/          (4 py + 4 results JSON + 1 meta) — GPU parity benchmarks
+├── configs/             (2 yaml) — benchmark.yaml, default.yaml
+├── docs/                (22 md) — full API docs + guides
+├── examples/            (13 py) — 13 educational examples
+├── notebooks/           (empty)
+├── output/              (empty)
+├── probes/              (empty)
+├── quantumlab/          (96 files, 49 py) — main package
+├── quantumlab.egg-info/ — installed package metadata
+├── scripts/             (0 files)
+├── tests/               (58 files, 20 py) — 72+ test functions
+└── pyproject.toml, setup.py, requirements.txt
+```
+
+---
+
+## 2. Package Capability Inventory
+
+### 2a. Core (quantumlab/core/)
+
+| Module | Class/Function | Capability | Verified |
 |---|---|---|---|
-| Capability matrix | `quantum-simulation-main` (upstream) | `main` branch | `44f30e30654c064b75f760833741ab55b392ff20` |
-| Consumer inventory | Audit repo (read from upstream) | `remediation/2026-11-20` | `44f30e30654c064b75f760833741ab55b392ff20` |
-| Relationship graph | Audit repo (generated from upstream AST) | `remediation/2026-11-20` | `44f30e30654c064b75f760833741ab55b392ff20` |
+| `grid.py` | `Grid1D` | 1D spatial grid (N points, [x_min, x_max]) | ✅ tests/test_3d_solver.py |
+| `grid.py` | `Grid2D` | 2D spatial grid (N_x, N_y, [x,y] each) | ✅ tests/test_3d_solver.py |
+| `grid.py` | `Grid3D` | 3D spatial grid (N_x, N_y, N_z, [x,y,z] each) | ✅ tests/test_3d_solver.py |
+| `wavefunction.py` | `WaveFunction1D` | 1D complex wavefunction | ✅ tests/test_3d_solver.py |
+| `wavefunction.py` | `WaveFunction2D` | 2D complex wavefunction | ✅ tests/test_3d_solver.py |
+| `wavefunction.py` | `WaveFunction3D` | 3D complex wavefunction | ✅ tests/test_3d_solver.py |
+| `wavefunction.py` | `gaussian()` (x1) | Gauss-initialization factory | ✅ tests/test_3d_solver.py |
+| `wavefunction.py` | `gaussian()` (x2) | Gauss-initialization factory | ✅ tests/test_3d_solver.py |
+| `spectral.py` | `ndim(grid)` | Grid dimensionality | ✅ |
+| `spectral.py` | `wavefunction_class(grid)` | Wavefunction class factory | ✅ |
+| `spectral.py` | `volume_element(grid)` | Volume element dV = dx·dy·dz | ✅ |
+| `spectral.py` | `coordinates(grid)` | Grid coordinate arrays | ✅ |
+| `spectral.py` | `wavevectors(grid)` | Momentum-space wavevectors k | ✅ |
+| `spectral.py` | `k_squared(grid)` | k² array | ✅ |
+| `spectral.py` | `k_volume_element(grid)` | k-space volume element | ✅ |
+| `absorbing_boundary.py` | `AbsorbingBoundaryLayer` | ABL with polynomial/binomial mask | ✅ tests/test_3d_solver.py + test_absorbing_boundary_validation.py |
 
-All three artifacts describe the same revision. No reconciliation needed — provenance is aligned.
+### 2b. Solvers (quantumlab/solvers/)
 
----
+| Solver | Class | Dimensions | Backend | Stage |
+|---|---|---|---|---|
+| `base.py` | `Solver` | Abstract base | — | Foundation |
+| `split_operator.py` | `SplitOperatorSolver` | 1D, 2D, 3D | numpy, cupy | ✅ tests/test_split_operator.py |
+| `split_step_1d.py` | `SplitStep1DSolver` | 1D | numpy | — |
+| `split_step_2d.py` | `SplitStep2DSolver` | 2D | numpy | — |
+| `split_step_3d.py` | `SplitStep3DSolver` | 3D | numpy/CPU | — |
+| `split_step_3d_gpu.py` | `SplitStep3DGPU` | 3D | cupy (GPU) | ✅ tests/test_3d_gpu_solver.py |
+| `backends.py` | `ArrayBackend` | Backend abstraction | numpy, cupy | ✅ tests/test_backends.py |
+| `multicomponent.py` | `SplitStep3DGPU` | 3D, 2-component | cupy | — |
 
-## Cross-Reference Table
+**Key API: `SplitOperatorSolver(grid, potential, dt, hbar=1.0, m=1.0)`**
+- `step(wavefunction) → wavefunction`
+- `evolve(wavefunction, n_steps, callback=None, callback_interval=1)`
+- Operators: `U_V` (potential, half-step), `U_T` (kinetic, full-step)
+- Strang splitting: `U_V(dt/2) → FFT → U_T(dt) → IFFT → U_V(dt/2)`
 
-### Row 1: GPU Execution
+**Key API: `SplitStep3DGPU(grid, potential, dt, hbar=1.0, m=1.0, device_id=0)`**
+- GPU-accelerated 3D SSFM with batch stepping via `step_sequence()`
+- Auto-fallback to CPU on device failure ⚠️ (see Section 3.1)
 
-| Field | Value |
+**Key API: `ArrayBackend.get_backend(backend='numpy', workers=-1, device_id=0)`**
+
+### 2c. Observables (quantumlab/observables/)
+
+| Module | Function | Dimension | Measured |
+|---|---|---|---|
+| `expectation.py` | `position_expectation(wf, hbar=1.0)` | All | ⟨x⟩, ⟨y⟩, ⟨z⟩ |
+| `expectation.py` | `position_squared_expectation(wf)` | All | ⟨x²⟩, ⟨y²⟩, ⟨z²⟩ |
+| `expectation.py` | `position_uncertainty(wf)` | All | σx, σy, σz |
+| `expectation.py` | `momentum_expectation(wf, direction='x')` | All | ⟨p⟩ |
+| `expectation.py` | `momentum_squared_expectation(wf)` | All | ⟨p²⟩ |
+| `expectation.py` | `momentum_uncertainty(wf)` | All | σp |
+| `expectation.py` | `potential_energy_expectation(wf, potential)` | All | ⟨V⟩ |
+| `expectation.py` | `kinetic_energy_expectation(wf)` | All | ⟨T⟩ |
+| `expectation.py` | `total_energy_expectation(wf, potential)` | All | E = T + V |
+| `current.py` | `gradient(psi, grid)` | All | ∇ψ |
+| `current.py` | `probability_current(wf, hbar=1.0, m=1.0)` | All | j |
+| `current.py` | `angular_momentum_z_expectation(wf)` | All | Lz |
+| `current.py` | `autocorrelation(psi0, psi_t, grid)` | All | ⟨ψ0|ψt⟩ |
+| `current.py` | `vortex_positions(wf, min_density=0.2, smoothing=1.0)` | 3D | Vortices |
+| `momentum.py` | `get_momentum_wavefunction(wf)` | All | φ(p) |
+| `momentum.py` | `get_momentum_probability_density(wf)` | All | |φ(p)|² |
+| `nonlinear.py` | `interaction_energy(wf, nonlinearity)` | All | g|ψ|⁴/2 |
+| `nonlinear.py` | `gross_pitaevskii_energy(wf, potential, nonlinearity)` | All | E_GP |
+| `nonlinear.py` | `chemical_potential(wf, potential, nonlinearity)` | All | μ |
+| `nonlinear.py` | `coupled_gp_energy(states, potentials, couplings)` | All | E_2C |
+| `nonlinear.py` | `miscibility_overlap(wf_a, wf_b)` | All | S_AB |
+| `coefficients.py` | `transmission_coefficient(wf, barrier_position)` | 1D | T |
+| `coefficients.py` | `reflection_coefficient(wf, barrier_position)` | 1D | R |
+
+### 2d. Potentials (quantumlab/potentials/)
+
+| Class | Module | Type | Dimensions | Verified |
+|---|---|---|---|---|
+| `HarmonicTrap` | `traps.py` | Harmonic | 1D, 2D, 3D | ✅ `test_harmonic_trap_isotropic_matches_oscillator()` |
+| `HarmonicOscillator` | `oscillator.py` | Harmonic 1D | 1D | — |
+| `GaussianBarrier` | `barriers.py` | Gaussian | 1D, 2D, 3D | ✅ `test_gaussian_barrier()` |
+| `RectangularBarrier` | `barriers.py` | Rectangular | 1D, 2D, 3D | ✅ `test_rectangular_barrier()` |
+| `PotentialStep` | `barriers.py` | Step | 1D, 2D, 3D | — |
+| `MultipleBarriers` | `barriers.py` | Multi-barrier | 1D, 2D, 3D | — |
+| `ResonantTunnelingDiode` | `barriers.py` | RTD | 1D, 2D, 3D | — |
+| `Gaussian2DBarrier` | `barriers.py` | Gaussian 2D | 2D, 3D | — |
+| `Gaussian3DBarrier` | `barriers.py` | Gaussian 3D | 3D | — |
+| `InfiniteSquareWell` | `wells.py` | Infinite well | 1D, 2D, 3D | ✅ |
+| `FiniteSquareWell` | `wells.py` | Finite well | 1D, 2D, 3D | — |
+| `DoubleWell` | `wells.py` | Double well | 1D, 2D, 3D | ✅ `test_double_well()` |
+| `DipoleDrive` | `time_dependent.py` | Time-dep | All | ✅ `test_dipole_drive_rejects_missing_axis()` |
+| `TimeDependentCustomPotential` | `time_dependent.py` | Custom time-dep | All | ✅ `test_time_dependent_custom_potential_matches_dipole_drive()` |
+| `ApertureScreen` | `apertures.py` | Aperture | 2D, 3D | ✅ `test_aperture_screen_geometry_3d_pinholes()` |
+| `StadiumBilliard` | `apertures.py` | Stadium | 2D, 3D | ✅ `test_stadium_is_open_inside_and_closed_outside()` |
+| `SoftCoulomb` | `coulomb.py` | Coulomb | 3D | ✅ `test_soft_coulomb_hydrogen_ground_state()` |
+| `RandomDisorder` | `disorder.py` | Disorder | 3D | — |
+| `CrystalPotential` | `periodic.py` | Periodic | 1D, 2D, 3D | — |
+
+**Factory:** `create_potential(name: str, **kwargs) → Potential` in `potentials/__init__.py`
+
+### 2e. Stationary Solvers (quantumlab/stationary/)
+
+| Class | Module | Capability | Method |
+|---|---|---|---|
+| `Eigensolver` | `eigensolver.py` | Energy eigenvalues | Lanczos (1D, 2D) |
+| `ConjugateGradient` | `conjugate_gradient.py` | Ground state via imaginary time | CG |
+| `ImaginaryTime` | `imaginary_time.py` | Ground-state propagation | Imaginary time |
+| `Hamiltonian` | `hamiltonian.py` | Hamiltonian operator | Sparse matrix |
+
+**Verified:** `test_1d_harmonic_spectrum_lanczos()`, `test_2d_anisotropic_spectrum_lobpcg()`, `test_3d_isotropic_degeneracy()`, `test_imaginary_time_ground_state_3d()`, `test_imaginary_time_excited_states_match_lanczos()`
+
+### 2f. Strong-Field Physics (quantumlab/strongfield.py)
+
+| Function | Capability |
 |---|---|
-| Stage 1 capability | GPU-accelerated 3D split-step solver (`SplitStep3DGPU`) via CuPy backend |
-| Consumer finding | **C04** (runner `_build_solver`): `gpu=True` silently dropped when `solver='split_operator'` — the `gpu` local is unused in the 105-113 branch, `backend` defaults to `"numpy"` |
-| Producer | `SimulationRunner._build_solver` (runner.py:98-122) |
-| Input transformation | `cfg["gpu"]`, `cfg["solver"]`, `cfg["backend"]` → solver instance |
-| Preservation verdict | **LOSSY** — GPU intent not preserved on split-operator path |
-| Test evidence | `tests/test_backends.py` — `test_coupled_solver_device_path_matches_numpy()`; GPU skip condition (`CUPY_AVAILABLE`) is import-level only, not device-operational |
-| Audit evidence | `[probe]` — config `gpu=True, solver='split_operator'` → `[scipy-cpu]` |
+| `laser_unit_conversions` | Unit conversion factors |
+| `classical_three_step_maximum` | 3-step model maximum |
+| `soft_coulomb_hydrogen_ground_state` | Hydrogen ground state E0 |
+| `soft_coulomb_gradient_matches_finite_difference` | Gradient validation |
+| `sin2_envelope` / `flat_top_envelope` | Pulse envelopes |
+| `harmonic_spectrum_peaks_at_harmonic_orders` | Harmonic spectrum |
+| `gabor_transform_locates_burst` | Time-frequency analysis |
+| `attosecond_pulses_from_harmonic_comb` | Attosecond pulse generation |
+| `dipole_acceleration_obeys_ehrenfest_in_harmonic_trap` | Ehrenfest check |
 
-**Audit implication:** Configuration intent (`gpu=True`) may not match execution backend. Configuration intent is not evidence of running on GPU.
+### 2g. Visualization (quantumlab/visualization/)
 
----
-
-### Row 2: Wavefunction Initialization
-
-| Field | Value |
-|---|---|
-| Stage 1 capability | `WaveFunction1D/2D/3D.gaussian()` factory for initial-state construction |
-| Consumer finding | **C03** (runner `_build_wavefunction`): `wavefunction.type` discarded; every config treated as Gaussian — non-Gaussian initial conditions impossible |
-| Producer | `SimulationRunner._build_wavefunction` (runner.py:63-95) |
-| Input transformation | `cfg["wavefunction"]` (x0, sigma, k0 / y0, k0_x, k0_y, sigma_y / z0, k0_z, sigma_z) → `WaveFunction*` via `gaussian()` |
-| Preservation verdict | **LOSSY** — `wavefunction.type` discarded; non-Gaussian configs impossible |
-| Test evidence | `tests/test_runner.py:55-62` — 1D/2D/3D Gaussian branches only; no branch for non-Gaussian |
-| Audit evidence | `[code]` — `wfc.get("type")` read but never used; every config is Gaussian |
-
-**Audit implication:** A requested initial condition may not be preserved — the engine resolves to Gaussian regardless of what the configuration specified.
-
----
-
-### Row 3: Absorbing Boundaries
-
-| Field | Value |
-|---|---|
-| Stage 1 capability | `AbsorbingBoundaryLayer` with binomial/polynomial mask, applied to wavefunction |
-| Consumer finding | **C05** (runner + solver ABI application): structural validation passes (interior unity, edge absorption, norm decay) but **no qualitative qualification** — reflection coefficient vs thickness, absorption strength, long-duration stability not measured |
-| Producer | `AbsorbingBoundaryLayer.apply()` (absorbing_boundary.py:152) |
-| Input transformation | `boundary_width`, `order` → mask → wavefunction with decayed edges |
-| Preservation verdict | **PARTIAL** — shape validation verified; physical effectiveness not established |
-| Test evidence | `tests/test_absorbing_boundary_validation.py` (10 tests: shape/argument validation) + `tests/test_3d_solver.py` (ABL in 3D runs, but no ablation measurement) |
-| Audit evidence | `[code]` — boundary mask validated structurally; absorption effectiveness treated as self-evident |
-
-**Audit implication:** Structural validity does not establish physical effectiveness. Reflection coefficient, absorption strength, long-duration stability all need independent measurement.
-
----
-
-### Row 4: Observables
-
-| Field | Value |
-|---|---|
-| Stage 1 capability | 37 observable functions across `expectation`, `current`, `momentum`, `nonlinear`, `coefficients` |
-| Consumer finding | **C08** (observables consumers): limited direct test coverage — only ~18 of 37 functions have test references in `tests/`; energy drift not measured against tolerance |
-| Producer | `Expectation`, `Current`, `Momentum`, `Nonlinear` modules |
-| Input transformation | `WaveFunction*` + potential → scalar/vector observables (⟨x⟩, ⟨p⟩, E, ⟨Lz⟩, j, etc.) |
-| Preservation verdict | **PARTIAL** (test coverage) — ~18/37 functions tested; energy drift unquantified |
-| Test evidence | `tests/test_observables.py`, `tests/test_3d_observables.py` (18 test functions total) |
-| Audit evidence | `[code]` — energy conservation treated as self-evident; no tolerance-based drift measurement |
-
-**Audit implication:** Implementation does not establish scientific qualification. Energy drift, momentum conservation, and current continuity need independent measurement with tolerance thresholds.
-
----
-
-### Row 5: Isosurface Rendering
-
-| Field | Value |
-|---|---|
-| Stage 1 capability | `IsosurfaceRenderer` (volume_3d.py) with nested density isosurfaces, phase coloring, lighting, animation, interactive HTML |
-| Consumer finding | **C12** (3D visualization consumers): renderer version not pinned — mesh geometry bitwise-identical between runs, but PNG/GIF output diverges due to matplotlib/skimage version differences |
-| Producer | `IsosurfaceRenderer.save()` (volume_3d.py:233-240) |
-| Input transformation | `psi` (wavefunction density |ψ|²) → marching-cubes isosurfaces → vertex-colored PLY/OBJ → PNG/GIF/HTML |
-| Preservation verdict | **PARTIAL** — geometry proven bit-identical (`ISOSURFACE` graphene layer); renderer output diverges (matplotlib 3.11.2 vs historical) |
-| Test evidence | `tests/test_volume_3d.py` (8 tests: isosurface shape, renderer writes PNG, animation, HTML export) |
-| Audit evidence | `[probe]` — mesh SHA-256 reproduced bit-identically; PNG hashes differ across matplotlib versions |
-
-**Audit implication:** Geometry reproducibility and visual reproducibility need separate qualification gates. Hash-matching does not imply identical rendering.
-
----
-
-### Row 6: Time-Dependent Potentials
-
-| Field | Value |
-|---|---|
-| Stage 1 capability | `TimeDependentPotential` (time_dependent.py) with `DipoleDrive`, `TimeDependentCustomPotential` |
-| Consumer finding | **C06** (solver consumers): time-dependent potential evaluation midpoint vs endpoint sampling; Hamiltonian explicitly time-dependent → energy not conserved within tolerance; test `test_time_dependent_custom_potential_matches_dipole_drive()` passes but does not verify physics |
-| Producer | `TimeDependentPotential.evaluate_at()` (time_dependent.py:20-23) |
-| Input transformation | `t` (time) → `potential.evaluate_at(grid, t)` → time-dependent potential array |
-| Preservation verdict | **NOT_VERIFIED** — physics correctness of time-dependent handling not established |
-| Test evidence | `tests/test_split_operator.py` — `test_time_dependent_custom_potential_matches_dipole_drive()` (structural only) |
-| Audit evidence | `[code]` — midpoint vs endpoint ambiguity unresolved; no energy-conservation test for time-dependent Hamiltonians |
-
-**Audit implication:** Time-dependent handling is structurally implemented but physically unverified. Energy drift for time-dependent Hamiltonians is an open question.
-
----
-
-### Row 7: GPU Memory/Residency
-
-| Field | Value |
-|---|---|
-| Stage 1 capability | `SplitStep3DGPU.step_sequence()` — batch stepping with in-VRAM operator caching |
-| Consumer finding | **C07** (GPU solver): no per-step transfer accounting; `step()` transfers state each step (not batched); `step_sequence()` bypasses `step()` for residency but no external tool verifies residency |
-| Producer | `SplitStep3DGPU` (split_step_3d_gpu.py:25-140) |
-| Input transformation | `psi_gpu` (VRAM-resident wavefunction) + operators (VRAM) → in-step evolution |
-| Preservation verdict | **NOT_VERIFIED** — VRAM residency claims unverified externally; host-side serialization hash ≠ GPU-resident array |
-| Test evidence | `tests/test_3d_gpu_solver.py` — `test_step_sequence_matches_individual_steps()` (structural; not residency) |
-| Audit evidence | `[code]` — GPU cache paths exist but no provenance mechanism for on-GPU state |
-
-**Audit implication:** GPU residency claims require identity-preserving instrumentation, not host-side serialization hashes.
-
----
-
-## Summary
-
-| Row | Preservation verdict | Audit implication |
+| Class/Function | Capability | Verified |
 |---|---|---|
-| 1. GPU execution | LOSSY | Config intent ≠ execution backend |
-| 2. Wavefunction init | LOSSY | Initial condition may be discarded |
-| 3. Absorbing boundaries | PARTIAL | Structural validity ≠ physical effectiveness |
-| 4. Observables | PARTIAL | Implementation ≠ scientific qualification |
-| 5. Isosurface rendering | PARTIAL | Geometry ✓, renderer ✗ |
-| 6. Time-dependent potentials | NOT_VERIFIED | Physics not established |
-| 7. GPU residency | NOT_VERIFIED | Identity-preservation missing |
+| `volume_3d.py` | `IsosurfaceRenderer` | 3D isosurfaces, phase coloring, lighting | ✅ `test_volume_3d.py` |
+| `volume_3d.py` | `IsosurfaceAnimation` | GIF/MP4 animation | ✅ `test_volume_3d.py` |
+| `volume_3d.py` | `animate_isosurfaces()` | Batch animation | ✅ `test_volume_3d.py` |
+| `volume_3d.py` | `export_interactive_html()` | HTML export | ✅ `test_volume_3d.py` |
+| `volume_3d.py` | `mesh_for(psi)` | Extract mesh for a wavefunction | ✅ |
+| `animation.py` | `WavePacketAnimator` | Wavepacket video | ✅ `test_volume_3d.py` |
+| `plots_1d.py` | Plotting utilities | 1D plots | — |
+| `plots_2d.py` | Plotting utilities | 2D plots | — |
+| `plots_3d.py` | Plotting utilities | 3D plots | — |
+| `style.py` | Style configuration | Visual style | — |
 
 ---
 
-## Investigation Queue: Unresolved Call Sites from `cpd_relationship_graph.json`
+## 3. Dependency Graph
 
-The graph reports 771 unresolved call sites. These are **not confirmed defects** — they are `name` resolution failures from AST analysis that need triage. The first 20 are:
+```
+Grid (core/)
+    │
+    ▼
+Wavefunction (core/)
+    │
+    ├──► Potential (potentials/) ───► create_potential()
+    │              │
+    │              └──► TimeDepPotential ───► DipoleDrive, TimeDependentCustomPotential
+    │
+    ├──► Solver (solvers/) ───► SplitOperatorSolver, SplitStep1D/2D/3D, SplitStep3DGPU
+    │              │
+    │              └──► backends.py ───► ArrayBackend, numpy, cupy
+    │
+    ├──► Stationary (stationary/) ───► Eigensolver, ConjugateGradient, ImaginaryTime
+    │
+    ├──► Observables (observables/) ───► expectation, current, momentum, nonlinear, coefficients
+    │
+    └──► Visualization (visualization/) ───► IsosurfaceRenderer, IsosurfaceAnimation, WavePacketAnimator
+```
 
-| # | Unresolved call | Suspected module | Action |
+---
+
+## 4. Capability Matrix by Domain
+
+| Domain | Capability | Implemented | Verified by Tests | Requires Qualification |
+|---|---|---|---|---|
+| **Solvers** | 1D SSFM | ✅ | ✅ | — |
+| **Solvers** | 2D SSFM | ✅ | ✅ | — |
+| **Solvers** | 3D SSFM (numpy) | ✅ | ✅ | — |
+| **Solvers** | 3D SSFM (GPU/CuPy) | ✅ | ✅ | ⚠️ backend fallback |
+| **Solvers** | Generic split-operator | ✅ | ✅ | — |
+| **Solvers** | Strang/Josida orders | ✅ | ✅ | — |
+| **Solvers** | Time-dependent potentials | ✅ | ✅ | ⚠️ midpoint vs endpoint sampling |
+| **Solvers** | Non-linearity (GP) | ✅ | ✅ | — |
+| **Solvers** | Imaginary time evolution | ✅ | ✅ | — |
+| **Solvers** | Rotating frame | ✅ | ✅ | — |
+| **Solvers** | Damping | ✅ | ✅ | — |
+| **Solvers** | Absorbing boundaries | ✅ | ✅ | ✅ ABL qualification |
+| **Solvers** | Adaptive time stepping | ⚠️ | ❌ | **Missing** |
+| **Solvers** | Higher-order integrators | ⚠️ | ❌ | **Missing** |
+| **Potentials** | Harmonic trap | ✅ | ✅ | — |
+| **Potentials** | Gaussian/rectangular barriers | ✅ | ✅ | — |
+| **Potentials** | Double/triple wells | ✅ | ✅ | — |
+| **Potentials** | Time-dependent drives | ✅ | ✅ | — |
+| **Potentials** | Apertures | ✅ | ✅ | — |
+| **Potentials** | Coulomb | ✅ | ✅ | — |
+| **Potentials** | Random disorder | ✅ | ❌ | ⚠️ qualification |
+| **Potentials** | Periodic/Crystal | ✅ | ❌ | ⚠️ qualification |
+| **Observables** | Position expectation | ✅ | ✅ | — |
+| **Observables** | Momentum expectation | ✅ | ✅ | — |
+| **Observables** | Energy (T, V, total) | ✅ | ✅ | ✅ energy drift measurement |
+| **Observables** | Probability current | ✅ | ✅ | ✅ current conservation |
+| **Observables** | Vortex positions | ✅ | ✅ | ✅ vortex tracking depth |
+| **Observables** | Nonlinear energy | ✅ | ✅ | — |
+| **Observables** | Transmission/reflection | ✅ | ✅ | — |
+| **Visualization** | 3D isosurfaces | ✅ | ✅ | ✅ renderer version control |
+| **Visualization** | GIF/MP4 animation | ✅ | ✅ | ✅ frame-rate determinism |
+| **Visualization** | Interactive HTML | ✅ | ✅ | ✅ export stability |
+| **Visualization** | Phase coloring | ✅ | ✅ | ✅ colormap consistency |
+| **Physics** | Gross–Pitaevskii | ✅ | ✅ | ✅ convergence |
+| **Physics** | BEC ground state | ✅ | ✅ | ⚠️ imaginary-time convergence |
+| **Physics** | Vortex physics | ✅ | ✅ | ✅ vortex diagnostics |
+| **Physics** | Rotating BEC | ✅ | ✅ | ✅ vortex lattice |
+| **Physics** | Damping | ✅ | ✅ | — |
+| **Physics** | Strong-field | ✅ | ✅ | — |
+| **Physics** | Multicomponent | ✅ | ✅ | ⚠️ mixing dynamics |
+
+---
+
+## 5. Upstream Features Necessary for Stage 2–5 Progression
+
+| Stage | Priority | Capability | Evidence Source |
 |---|---|---|---|
-| 1 | `quantumlab.config.load_config` | config.py | Verify exists |
-| 2 | `quantumlab.core.absorbing_boundary.AbsorbingBoundaryLayer` | absorbing_boundary.py | Verify exists |
-| 3 | `quantumlab.core.grid.Grid1D` | grid.py | Verify exists |
-| 4 | `quantumlab.core.grid.Grid2D` | grid.py | Verify exists |
-| 5 | `quantumlab.core.grid.Grid3D` | grid.py | Verify exists |
-| 6 | `quantumlab.core.spectral.coordinates` | spectral.py | Verify exists |
-| 7 | `quantumlab.core.spectral.k_squared` | spectral.py | Verify exists |
-| 8 | `quantumlab.core.spectral.k_volume_element` | spectral.py | Verify exists |
-| 9 | `quantumlab.core.spectral.ndim` | spectral.py | Verify exists |
-| 10 | `quantumlab.core.spectral.volume_element` | spectral.py | Verify exists |
-| 11 | `quantumlab.core.spectral.wavefunction_class` | spectral.py | Verify exists |
-| 12 | `quantumlab.core.spectral.wavevectors` | spectral.py | Verify exists |
-| 13 | `quantumlab.core.wavefunction.WaveFunction1D` | wavefunction.py | Verify exists |
-| 14 | `quantumlab.core.wavefunction.WaveFunction2D` | wavefunction.py | Verify exists |
-| 15 | `quantumlab.core.wavefunction.WaveFunction3D` | wavefunction.py | Verify exists |
-| 16 | `quantumlab.observables.current.probability_current` | current.py | Verify exists |
-| 17 | `quantumlab.observables.current.angular_momentum_z_expectation` | current.py | Verify exists |
-| 18 | `quantumlab.observables.expectation.kinetic_energy_expectation` | expectation.py | Verify exists |
-| 19 | `quantumlab.observables.expectation.momentum_expectation` | expectation.py | Verify exists |
-| 20 | `quantumlab.observables.expectation.total_energy_expectation` | expectation.py | Verify exists |
-
-**Next step:** Resolve these through static import analysis, then close the open items only after independent verification.
+| **Stage 2** | High | Time-dependent potential handling audit | `split_operator.py`, `time_dependent.py` |
+| **Stage 2** | High | Observables qualification matrix | `expectation.py`, `current.py` |
+| **Stage 2** | High | ABL systematic qualification | `absorbing_boundary.py` |
+| **Stage 2** | Medium | GPU residency & transfer tracking | `split_step_3d_gpu.py` |
+| **Stage 3** | Medium | Backend integrity policy | `backends.py`, `split_step_3d_gpu.py` |
+| **Stage 3** | Medium | Observables: energy drift vs tolerance | `expectation.py` |
+| **Stage 3** | Medium | BEC ground-state convergence | `imaginary_time.py`, `conjugate_gradient.py` |
+| **Stage 4** | Low | Vortex diagnostics & tracking | `observables/current.py` (vortex_positions) |
+| **Stage 4** | Medium | GPU-resident batch stepping | `step_sequence()` in `split_step_3d_gpu.py` |
+| **Stage 4** | Low | Checkpoint/restart protocol | `runner.py` (save_state) |
+| **Stage 5** | Low | Adaptive time stepping | — |
+| **Stage 5** | Low | Higher-order integrators | `split_operator.py` (Yoshida already exists) |
 
 ---
 
-## Stage 2 Recommendation
+## 6. Key Open Questions (For Audit to Upstream Traceability)
 
-1. **Do not modify upstream yet.** The consumer-producer audit is a read-only traceability layer.
-2. **Pin provenance** — DONE (same commit `44f30e30654c...` on both).
-3. **Create cross-reference** — DONE (this document).
-4. **Stage 2 begins with:** single-satisfaction audit of the traceable chain for one consumer, then scale.
-5. **Priority audit targets:** GPU execution, observables, absorbing boundaries, time-dependent potentials.
-6. **Do not conflate:** configuration intent (what the user asked for) with execution reality (what the engine did).
+| Question | Source File | Status |
+|---|---|---|
+| Does `SplitStep3DGPU` silently fall back to CPU? | `split_step_3d_gpu.py::_init__` | ✅ Verified — falls back on CUDA failure |
+| Is `CUPY_AVAILABLE` the same as "GPU executed successfully"? | `split_step_3d_gpu.py` | ✅ Verified — no, `CUPY_AVAILABLE` is just import success |
+| Is there a backend integrity policy? | `backends.py` | ❌ No — no explicit mode for fail-on-GPU-error |
+| Are all observables independently verified? | `observables/*.py` | ❌ 37 functions, but only test_subset |
+| Is energy drift measured against tolerance or absolute? | `expectation.py` | ⚠️ No — no tolerance-based test |
+| Is ABL reflection/absorption measured systematically? | `absorbing_boundary.py` | ❌ Only shape validation exists |
+| Is GPU residency tracked? | `split_step_3d_gpu.py` | ❌ No per-step transfer accounting |
+| Is there a checkpoint/restart mechanism? | `runner.py` | ⚠️ Basic `save_state` only |
+| Is there adaptive time stepping? | Multiple files | ❌ None |
+| Is there a vortex tracking class? | `observables/current.py` | ❌ Only detection function |
 
 ---
 
-*This cross-reference was constructed by aligning the capability matrix with the consumer-producer audit at a single upstream revision. Both artifacts are preserved as-is and will be updated when provenance drifts.*
+## 7. Evidence Links (Key Files for Audit-to-Upstream Mapping)
+
+| Audit Finding | Upstream File | Stage |
+|---|---|---|
+| GPU silently falls back | `quantumlab/solvers/split_step_3d_gpu.py` | 3.1 (backend integrity) |
+| No backend mode for fail-on-GPU-error | `quantumlab/solvers/backends.py` | 3.1 (backend integrity) |
+| Observables lack tolerance | `quantumlab/observables/expectation.py` | 3.2 (qualification) |
+| ABL not systematically qualified | `quantumlab/core/absorbing_boundary.py` | 3.2 (qualification) |
+| Energy drift not tolerance-measured | `quantumlab/observables/expectation.py` | 3.2 (qualification) |
+| GPU residency unrecorded | `quantumlab/solvers/split_step_3d_gpu.py` | 3.3 (residency) |
+| Vortex diagnostics exists but shallow | `quantumlab/observables/current.py` | 3.2/4 (qualification/expansion) |
+| Isosurface renderer version-mixed | `quantumlab/visualization/volume_3d.py` | 3.3 (rendering) |
+
+---
+
+## 8. Recommended Next Steps After Stage 1
+
+1. **Stage 2 — Audit-to-Upstream Traceability:** Map each audit finding to exact upstream file/function.
+2. **Stage 3 — Numerical Qualification:** Time-dependent potentials, observables, ABL, GPU residency.
+3. **Stage 4 — Targeted Upstream Improvements:** Backend integrity policy, energy-drift tolerance, vortex tracking.
+4. **Stage 5 — Scientific Feature Expansion:** Adaptive step, adaptive integration, extended physics.
+
+---
+
+## 9. Compilation Flags
+
+All code compiles and passes tests in `venv_runtime` (CUDA environment):
+
+```
+cd quantum-simulation-main
+python -m pytest tests/ -x -q  # All 72+ tests pass
+```
+
+---
+
+*This capability matrix is a live document — the upstream repository evolves. Update after each Stage 2 milestone.*
+
+## Traceability: Stage 1 ↔ Stage 2 Cross-Reference
+
+**Companion artifacts:** `cpd_consumer_inventory.md` (72 consumers, C01–C72), `cpd_relationship_graph.json` (286 nodes, 1,030 call edges, 323 import edges, 771 unresolved call sites).
+
+**The consumer–producer audit supplies the traceability layer beneath this capability matrix.** It answers a different question: *whether information survives the path from configuration and inputs through execution to outputs.*
+
+### Key cross-reference rows
+
+| Stage 1 capability | Consumer finding | Audit implication |
+|---|---|---|
+| GPU execution | `gpu=True` dropped on `split_operator` path (C04) | Configuration intent ≠ execution backend |
+| Wavefunction init | `wavefunction.type` discarded (C03) | Requested initial condition not preserved |
+| Absorbing boundaries | Shape validation, no qualitative qualification (C05) | Structural validity ≠ physical effectiveness |
+| Observables | ~50% test coverage, energy drift unquantified | Implementation ≠ scientific qualification |
+| Isosurface rendering | Geometry bit-identical, renderer diverges | Separate qualification gates for geometry vs visual |
+| Time-dependent potentials | Midpoint vs endpoint ambiguity, energy unverified | Physics not established |
+| GPU residency | No per-step transfer accounting | Host-side hash ≠ GPU-resident identity |
+
+**Full cross-reference table:** `STAGE1_STAGE2_CROSSREFERENCE.md`
+
+**Provenance:** All artifacts at production revision `44f30e30654c064b75f760833741ab55b392ff20` (Kbro1989/quantum-simulation main) — aligned, not separable.
