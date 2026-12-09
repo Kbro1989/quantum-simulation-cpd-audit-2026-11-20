@@ -15,13 +15,13 @@ only as a hypothesis list and each item was confirmed or corrected against git.
 | Ref | Commit | Date |
 |---|---|---|
 | `main` (= `origin/main`) | `7cb98a7` | 2026-11-20 |
-| `remediation/2026-11-20` | `44f30e3` | 2026-11-20 |
+| `main (Kbro1989/quantum-simulation)` | `44f30e3` | 2026-11-20 |
 | `upstream/main` | `bf2d342` | 2026-10-24 |
 | tag `v1.2.0` | `91022fc` | 2026-10-24 |
 | tag `v1.3.0` | `bf2d342` | 2026-10-24 |
 
 Fork position: `upstream/main...main` = **0 upstream-only / 6 local-only**.
-`remediation/2026-11-20` = **0 / 10**. The remediation branch is **not pushed**.
+`main (Kbro1989/quantum-simulation)` = **0 / 10**. The remediation branch is **not pushed**.
 
 Authors, consolidated by email (three git identities are one person):
 

@@ -334,7 +334,7 @@ references/reconciled_markdown_inventory_2026-11-26.md (new untracked)
 references/date_reconciliation_2026-11-26.md           (new untracked)
 ```
 
-The upstream production repository (`quantum-simulation-main`) was not modified. The audit is
+The production repository (`Kbro1989/quantum-simulation`) was not modified. The audit is
 editorially finalized; Gate 0 remains PENDING and Experiment D remains NO-GO.
 
 ---

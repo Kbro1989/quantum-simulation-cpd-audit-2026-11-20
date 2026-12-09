@@ -229,7 +229,7 @@ the package. This is a packaging/extension issue, not a data or solver failure.
 
 ## 7. Source References
 
-- Rasidi 3D validation notebook: `notes/gpu_validation.ipynb`
+- Production 3D validation notebook: `notebooks/gpu_validation.ipynb` (in Kbro1989/quantum-simulation)
 - QuantumLab test suite: `tests/test_backends.py`, `tests/test_3d_gpu_solver.py`
 - GPU capability ladder: `README.md` (GPU backend emulation, real CuPy execution, CPU/GPU comparison)
 - WSL2 GPU configuration: NVIDIA CUDA on WSL User Guide, Microsoft CUDA on WSL guide
