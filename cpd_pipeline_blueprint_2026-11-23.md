@@ -1,20 +1,20 @@
 # CPD Audit Workspace — Mission & Pipeline Blueprint
 
-**Written:** 2026-11-23 · **Workspace:** `https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20`
-**Upstream under audit:** `rasidi3112/quantum-simulation` (Ahmad-Rasidi)
-**User's fork:** `Kbro1989/quantum-simulation`, branch `remediation/2026-11-20` @ `44f30e3`
+**Written:** 2026-11-23 · **Workspace:** `https://github.com/Kbro1989/quantum-simulation-cpd-audit-2026-11-20`
+**Upstream under audit:** `rasidi3112/quantum-simulation` (Ahmad Rasidi)
+**Production fork:** `Kbro1989/quantum-simulation` (main branch) @ `44f30e3`
 (baseline `7cb98a7` untouched)
 
 ---
 
 ## 1. Origin of this workspace
 
-1. Began by auditing Rasidi's implementation and how the user's own additions were carried
+1. Began by auditing the rasidi3112/quantum-simulation implementation and how Kbro1989's own additions were carried
    forward by him.
 2. Found **inconsistent, mocked, stubbed and minimum-viable usages**.
 3. This repository was then created to test **proper usages that actually do what they claim**,
    following the **historical usages, measurements and observed values**, in order to correct
-   the quantum-simulation main program.
+   the production quantum-simulation program (Kbro1989/quantum-simulation main).
 
 Grounding facts already established:
 
@@ -61,6 +61,7 @@ Address the 13 open defects, smallest-defensible-correction order (physics chain
   production function.
 - **G1b** historical evidence (`results.json`, `validation_report.md`) stays byte-untouched.
 - **G1c** no working path is changed to fix another.
+- **G1d** no remediation branch — fixes applied directly to production main.
 
 ### Stage 2 — Measurement layer (1-D / 2-D / 3-D × CPU / GPU, actual vs expected)
 Extend `benchmarks/perf_comparison.py` into a **time-resolved** harness that reports, per step

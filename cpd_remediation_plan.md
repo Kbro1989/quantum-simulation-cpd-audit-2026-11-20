@@ -2,7 +2,8 @@
 
 **Status:** AUTHORIZATION-GATING PLAN. No production code has been modified.
 **Input register:** `cpd_defect_register.json` (17 defects; 4 fixed, 13 open).
-**Branch:** `remediation/2026-11-20` @ `44f30e3`; baseline `7cb98a7` untouched.
+**Target:** `Kbro1989/quantum-simulation` main branch @ `44f30e3`; baseline `7cb98a7` untouched.
+**Note:** The remediation branch `remediation/2026-11-20` was an error — fixes target production main directly.
 **Scope:** only the 13 open defects below. Historical evidence (`results.json`
 `148d01cb…`, `validation_report.md` `1d0f3db8…`) is preserved and not touched by
 any item in this plan.
@@ -39,9 +40,9 @@ any item in this plan.
 | CPD-DETACHED-1 | P3 | Detached | 8 unreachable modules (2 user-authored) | mixed |
 | CPD-VERS-1 | P3 | Detached | no version-consistency gate | upstream |
 
-### Fixed (reference only — do not re-mediate)
+### Fixed (reference only — do not re-fix)
 C1 (fbdc676), C4 (78eaff6), C9 (586c52e), D-P2-2 (44f30e3). These are the
-baseline of this plan; the remediation branch already contains them.
+baseline of this plan; already committed to production main.
 
 ---
 
@@ -51,8 +52,8 @@ baseline of this plan; the remediation branch already contains them.
 first because it is the system's fundamental contract; then the time-dependent physics
 gap; then the vortex defects (the two already-known upstream defects, which depended on
 the same line); then the upstream documentation/claim defects; then the detached-code
-cleanup (which is lower scientific risk). Upstream defects are proposed as PRs to the
-upstream repos with attribution, not local patches.
+cleanup (which is lower scientific risk). Upstream defects (rasidi3112/quantum-simulation) are proposed as PRs to the
+upstream repos with attribution. Production fixes (Kbro1989/quantum-simulation) target main directly.
 
 ### Phase A — Fundamental simulation chain (authorize first)
 - **A1 — Hamiltonian → solver → wavefunction.** Ensur the builder wires `hbar`/`m` through
@@ -82,7 +83,7 @@ upstream repos with attribution, not local patches.
 - **Regression:** `tests/test_new_potentials_and_observables.py::test_vortex_on_node` (new)
   + existing tests remain green.
 
-### Phase D — Upstream defects (propose PRs, separate commits)
+### Phase D — Upstream defects (propose PRs to rasidi3112, separate commits)
 - **D1 — 1-D potential axis.** `quantumlab/potentials/*` return 1-D for a `Grid1D` but are
   constructed on 3-D grids; the shape check should be in the *potential* (producer), not
   the solver (consumer). **Acceptance:** `CrystalPotential.evaluate(Grid3D(16,16,16)).shape
