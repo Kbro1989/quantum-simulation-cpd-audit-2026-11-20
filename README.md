@@ -5,8 +5,11 @@ Created 2026-11-20 · first published commit `6734d5a` (2026-11-22) · maintaine
 
 This repository is **not** the simulation. It is the independent record that asks
 whether the simulation's outputs are mathematically and physically defensible, and
-whether each claim can be traced to a source. The production repository under audit is
+whether each claim can be traced to a source. The project under audit is **QuantumLab**, founded by **Ahmad Rasidi**
+([rasidi3112/quantum-simulation](https://github.com/rasidi3112/quantum-simulation)).
+The production branch examined here is
 [Kbro1989/quantum-simulation](https://github.com/Kbro1989/quantum-simulation) (main branch).
+This workspace is an independent audit, not a merge of the two.
 The local checkout this workspace audits is
 `C:\Users\krist\Desktop\quantum-simulation-main\quantum-simulation-main`.
 
@@ -431,8 +434,11 @@ PNAS/EuropePMC return 403 from this host; it is left pending, not fabricated. Se
 
 | repository | role |
 |---|---|
-| [Kbro1989/quantum-simulation](https://github.com/Kbro1989/quantum-simulation) | production QuantumLab code (main branch) |
+| [rasidi3112/quantum-simulation](https://github.com/rasidi3112/quantum-simulation) | upstream QuantumLab — founded by Ahmad Rasidi; original 1D foundation and later physics |
+| [Kbro1989/quantum-simulation](https://github.com/Kbro1989/quantum-simulation) | production branch examined here (not merged with this workspace) |
 | [Kbro1989/archive-org-api-knowledge-base](https://github.com/Kbro1989/archive-org-api-knowledge-base) | archival retrieval methodology (separate reference) |
+
+These entries are lineage references, not a merged codebase.
 
 ---
 

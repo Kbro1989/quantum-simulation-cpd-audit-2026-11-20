@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-12-12T21:51:29.188011+00:00",
+  "environment": {
+    "cupy_version": "14.2.0",
+    "cuda_devices": 1,
+    "device_name": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "solver_backend": "cupy",
+    "array_backend_name": "cupy",
+    "xp_is_cupy": true
+  },
+  "notes": [
+    "SplitOperatorSolver.step() = _download(_advance(_upload(wf))) per the source, so every step() does host->device upload, device compute, device->host download.",
+    "get_backend('cupy') raises (does not silently fall back to numpy) if CuPy/device unavailable."
+  ],
+  "device_residency": {
+    "after_upload_type": "cupy",
+    "after_upload_is_cupy": true,
+    "after_advance_is_cupy": true
+  },
+  "A_full_step_same_loop": {
+    "n": 200,
+    "host_mean_ms": 1.0017,
+    "host_median_ms": 0.6474,
+    "cuda_mean_ms": 0.9521,
+    "cuda_median_ms": 0.5846,
+    "host_minus_cuda_mean_ms": 0.0497,
+    "inversion_count": 0,
+    "inversion_pct": 0.0
+  },
+  "B_compute_only": {
+    "n": 200,
+    "host_mean_ms": 0.6399,
+    "cuda_mean_ms": 0.4674,
+    "host_minus_cuda_mean_ms": 0.1725,
+    "inversion_count": 0
+  },
+  "C_transfer_inclusive_host_ms": {
+    "n": 200,
+    "mean_ms": 1.121
+  },
+  "D_gpu_compute_apps": [
+    "12956, C:\\ProgramData\\Jagex\\launcher\\rs2client.exe, [N/A]",
+    "39572, C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0\\python3.11.exe, [N/A]"
+  ],
+  "E_numpy_cpu_baseline": {
+    "n": 200,
+    "total_ms": 14.25,
+    "per_step_ms": 0.0712
+  },
+  "F_blocking_probe": {
+    "step_without_extra_sync_mean_ms": 1.1041,
+    "step_with_extra_sync_mean_ms": 1.1099,
+    "extra_sync_cost_mean_ms": 0.0057,
+    "interpretation": "step() blocks if extra_sync_cost ~ 0; async if large"
+  },
+  "final_energy": 0.7499948325323964,
+  "final_energy_d273_delta": 1.1102230246251565e-15
+}

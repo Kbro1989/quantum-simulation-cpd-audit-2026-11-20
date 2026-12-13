@@ -1,0 +1,24 @@
+====================================================================================
+Performance attribution (diagnostic only; production untouched)
+====================================================================================
+sanity A(200): final_E=0.7499948325323964 delta=1.110e-15 matches=True
+
+A_transfer_every_step (R=10): energy_matches=10/10
+  host_step: mean=6.4055 median=0.0000 stdev=7.8335 min=0.0000 max=63.0000 (n=2000)
+  advance: mean=3.3680 median=2.6190 stdev=2.4763 min=0.3180 max=51.3794 (n=2000)
+  download: mean=1.1300 median=0.7452 stdev=0.9802 min=0.1407 max=11.3921 (n=2000)
+  init_upload: no data
+
+B_residency_K25 (R=10): energy_matches=10/10
+  host_step: mean=3.2410 median=0.0000 stdev=6.3579 min=0.0000 max=32.0000 (n=2000)
+  advance: mean=2.7155 median=1.9535 stdev=2.1794 min=0.0410 max=20.9961 (n=2000)
+  download: mean=1.0876 median=0.6364 stdev=1.1367 min=0.3513 max=8.5903 (n=80)
+  init_upload: mean=0.5606 median=0.5434 stdev=0.3665 min=0.0086 max=1.1252 (n=10)
+
+B_residency_K200 (R=10): energy_matches=10/10
+  host_step: mean=4.7025 median=0.0000 stdev=7.3702 min=0.0000 max=32.0000 (n=2000)
+  advance: mean=4.0315 median=2.7945 stdev=3.4038 min=0.0328 max=25.3880 (n=2000)
+  download: mean=2.7064 median=1.3372 stdev=2.7781 min=0.5268 max=8.6325 (n=10)
+  init_upload: mean=2.2281 median=1.6501 stdev=2.0501 min=0.7218 max=8.0699 (n=10)
+
+saved: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\performance_attribution_diagnostic.json

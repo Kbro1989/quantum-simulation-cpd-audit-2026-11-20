@@ -1,0 +1,96 @@
+{
+  "record": "vortex_gate_preflight",
+  "date": "2026-12-11",
+  "read_only": true,
+  "derivation_executed": false,
+  "checks": [
+    {
+      "id": "P1",
+      "title": "re-hash all three pinned inputs",
+      "status": "PASS",
+      "detail": "3 pinned inputs re-hashed; all match: True"
+    },
+    {
+      "id": "P2",
+      "title": "derivation reads only pinned inputs; single write",
+      "status": "PASS",
+      "detail": {
+        "read_operations": [
+          [
+            "read_bytes",
+            176
+          ],
+          [
+            "read_bytes",
+            177
+          ]
+        ],
+        "write_operations": [
+          [
+            "write_text",
+            247
+          ]
+        ],
+        "path_like_string_literals": [
+          "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+          "C:/Users/krist/Desktop/quantum-simulation-main/quantum-simulation-main",
+          "cpd_vortex_d3_remediation_v4_2026-11-22.py",
+          "quantum_vortex_gate_derivation.json"
+        ],
+        "text_reads_that_are_not_the_pinned_estimator_or_self": [],
+        "rule": "one write (the pinned output); reads limited to own source and the pinned estimator"
+      }
+    },
+    {
+      "id": "P3",
+      "title": "six derivation profiles are the only holdout consumed",
+      "status": "PASS",
+      "detail": "static single holdout collection: True; prior holdout entries=18; exact 6-profile x 3-L set match: True"
+    },
+    {
+      "id": "P4",
+      "title": "five reserved profiles cannot enter derivation",
+      "status": "PASS",
+      "detail": {
+        "derivation_references_v4_reserved_holdout": false,
+        "reserved_profiles_present_in_prior_output": [],
+        "rule": "the 5 reserved profiles must not appear in any derivation observation"
+      }
+    },
+    {
+      "id": "P5",
+      "title": "two covariance-degenerate records preserved",
+      "status": "PASS",
+      "detail": {
+        "degenerate_records": {
+          "4.69346e+24": {
+            "L": 6.0,
+            "displacement": [
+              -2.0,
+              1.5
+            ],
+            "centre_std": 4.693455336382251e+24,
+            "gate_accept": false
+          },
+          "8.10467e+26": {
+            "L": 6.0,
+            "displacement": [
+              0.0,
+              2.5
+            ],
+            "centre_std": 8.104665339700253e+26,
+            "gate_accept": false
+          }
+        },
+        "rule": "preserved verbatim, not corrected"
+      }
+    }
+  ],
+  "overall": "PASS",
+  "required_procedure_before_run": [
+    "Preserve the pinned output JSON to a new filename (additive copy) before executing the derivation, because the script writes to that same path.",
+    "After execution, compare the new output byte-for-byte with the preserved copy.",
+    "If byte-identical, the pin remains valid; if not, STOP and report \u2014 do not freeze."
+  ],
+  "note": "Check 6 (freeze parameters) is post-execution and is not part of this read-only preflight."
+}

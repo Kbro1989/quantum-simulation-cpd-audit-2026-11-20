@@ -1,0 +1,17 @@
+==========================================================================
+CUDA-event vs host wall-clock diagnostic
+==========================================================================
+backend=cupy xp_is_cupy=True device=NVIDIA RTX A1000 6GB Laptop GPU
+device residency: upload=True advance=True
+
+[A] full solver.step(), SAME loop per-step (n=200):
+    host mean=1.2598 ms | cuda mean=1.1951 ms | host-cuda=0.0647 ms
+    inversions (cuda>host): 0/200 (0.0%)
+[B] compute-only _advance (no transfer): host=0.6258 | cuda=0.4732 | inversions=0/200
+[C] transfer-inclusive step host mean=0.9994 ms
+[D] GPU compute apps: ['12956, C:\\ProgramData\\Jagex\\launcher\\rs2client.exe, [N/A]']
+[E] numpy CPU baseline: 0.0748 ms/step (contrast only)
+[F] blocking probe: step w/o extra sync=1.0430 ms, with extra sync=1.0490 ms, extra cost=0.0060 ms -> step() blocks if extra_sync_cost ~ 0; async if large
+final energy=0.7499999993751316 (D27.3=0.7499948325323975)
+
+saved: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\cuda_host_inversion_diagnostic.json

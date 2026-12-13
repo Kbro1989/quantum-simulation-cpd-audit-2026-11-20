@@ -1,0 +1,19 @@
+============================================================================================
+Checkpoint-cadence diagnostic v4 — synchronized timing + correctness
+============================================================================================
+correctness: all checkpoints match A = True; all finals match D273 = True
+kernel trimmed = 334.168 ms | upload=1.9950 ms | download=1.4584 ms
+
+   K  downloads   trim_total     median        min     trim_ovh   per_step_ms
+   1        200      770.619    778.143    619.354      436.451        3.8531
+   5         40      470.562    477.103    270.233      136.394        2.3528
+  10         20      530.176    542.935    301.985      196.008        2.6509
+  25          8      458.874    442.176    203.239      124.706        2.2944
+  50          4      250.712    233.482    213.919      -83.456        1.2536
+ 100          2      442.344    438.822    203.570      108.176        2.2117
+ 200          1      314.503    343.944    141.190      -19.665        1.5725
+
+fit overhead vs downloads: slope=1.9892 ms/dl, intercept=50.228 ms, R2=0.7422 (download measurement=1.4584 ms)
+overhead scales with downloads: True
+
+saved: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\checkpoint_cadence_final_diagnostic.json

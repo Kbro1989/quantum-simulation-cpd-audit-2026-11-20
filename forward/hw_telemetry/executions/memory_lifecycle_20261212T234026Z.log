@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\diagnose_memory_lifecycle.py", line 132, in <module>
+    run_A(H),
+    ^^^^^^^^
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\diagnose_memory_lifecycle.py", line 72, in run_A
+    cp.cuda.empty_cache()
+    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\krist\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\LocalCache\local-packages\Python311\site-packages\cupy\cuda\__init__.py", line 98, in __getattr__
+    raise AttributeError(
+AttributeError: module 'cupy.cuda' has no attribute 'empty_cache'

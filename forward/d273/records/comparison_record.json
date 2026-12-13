@@ -1,0 +1,163 @@
+{
+  "record": "d273_forward_comparison",
+  "date": "2026-12-11",
+  "tolerance_source": "tolerance_derivation.json (fixed pre-run)",
+  "tolerance": 5.684341886080802e-14,
+  "input_fingerprints": {
+    "EXEC-D273-0001": "78992fe1e3391ecffc08be92bb4c26cc62441f655a99e99a79465cb1b953c488",
+    "EXEC-D273-0002": "78992fe1e3391ecffc08be92bb4c26cc62441f655a99e99a79465cb1b953c488",
+    "EXEC-D273-0003": "78992fe1e3391ecffc08be92bb4c26cc62441f655a99e99a79465cb1b953c488"
+  },
+  "input_fingerprints_match": true,
+  "comparisons": {
+    "A_vs_B": {
+      "label": "independent reproduction",
+      "left": "EXEC-D273-0001",
+      "right": "EXEC-D273-0002",
+      "quantities": [
+        {
+          "quantity": "ke",
+          "max_abs_diff": 2.7755575615628914e-15,
+          "final_abs_diff": 2.7200464103316335e-15,
+          "tolerance": 5.684341886080802e-14,
+          "within_tolerance": true,
+          "checkpoints_compared": 200
+        },
+        {
+          "quantity": "pe",
+          "max_abs_diff": 2.7755575615628914e-15,
+          "final_abs_diff": 2.6645352591003757e-15,
+          "tolerance": 5.684341886080802e-14,
+          "within_tolerance": true,
+          "checkpoints_compared": 200
+        },
+        {
+          "quantity": "total",
+          "max_abs_diff": 5.440092820663267e-15,
+          "final_abs_diff": 5.440092820663267e-15,
+          "tolerance": 5.684341886080802e-14,
+          "within_tolerance": true,
+          "checkpoints_compared": 200
+        }
+      ],
+      "all_within_tolerance": true
+    },
+    "A_vs_C": {
+      "label": "backend comparison (numpy vs cupy)",
+      "left": "EXEC-D273-0001",
+      "right": "EXEC-D273-0003",
+      "quantities": [
+        {
+          "quantity": "ke",
+          "max_abs_diff": 2.4424906541753444e-15,
+          "final_abs_diff": 2.4424906541753444e-15,
+          "tolerance": 5.684341886080802e-14,
+          "within_tolerance": true,
+          "checkpoints_compared": 200
+        },
+        {
+          "quantity": "pe",
+          "max_abs_diff": 1.887379141862766e-15,
+          "final_abs_diff": 1.3877787807814457e-15,
+          "tolerance": 5.684341886080802e-14,
+          "within_tolerance": true,
+          "checkpoints_compared": 200
+        },
+        {
+          "quantity": "total",
+          "max_abs_diff": 1.9984014443252818e-15,
+          "final_abs_diff": 1.1102230246251565e-15,
+          "tolerance": 5.684341886080802e-14,
+          "within_tolerance": true,
+          "checkpoints_compared": 200
+        }
+      ],
+      "all_within_tolerance": true
+    }
+  },
+  "conservation": {
+    "EXEC-D273-0001": {
+      "max_abs_residual": 0.0,
+      "residual_definition": "total is defined as KE+PE by the observable, so ke+pe-total is identically 0; this is NOT an independent conservation test.",
+      "energy_drift_vs_initial": {
+        "max_abs_drift": 6.249214877129816e-06,
+        "final_drift": 5.1668427341056145e-06,
+        "initial_total": 0.7499999993751316,
+        "final_total": 0.7499948325323975,
+        "note": "Reported as supplementary evidence. Drift includes Trotter/splitting bias, which is method error, not floating-point accumulation; it is not covered by the pre-registered floating-point tolerance and is not used to change PASS/FAIL."
+      },
+      "tolerance": 5.684341886080802e-14,
+      "within_tolerance": true,
+      "all_finite": true
+    },
+    "EXEC-D273-0002": {
+      "max_abs_residual": 0.0,
+      "residual_definition": "total is defined as KE+PE by the observable, so ke+pe-total is identically 0; this is NOT an independent conservation test.",
+      "energy_drift_vs_initial": {
+        "max_abs_drift": 6.249214880016396e-06,
+        "final_drift": 5.166842739323663e-06,
+        "initial_total": 0.7499999993751314,
+        "final_total": 0.7499948325323921,
+        "note": "Reported as supplementary evidence. Drift includes Trotter/splitting bias, which is method error, not floating-point accumulation; it is not covered by the pre-registered floating-point tolerance and is not used to change PASS/FAIL."
+      },
+      "tolerance": 5.684341886080802e-14,
+      "within_tolerance": true,
+      "all_finite": true
+    },
+    "EXEC-D273-0003": {
+      "max_abs_residual": 0.0,
+      "residual_definition": "total is defined as KE+PE by the observable, so ke+pe-total is identically 0; this is NOT an independent conservation test.",
+      "energy_drift_vs_initial": {
+        "max_abs_drift": 6.249214878906173e-06,
+        "final_drift": 5.1668427352158375e-06,
+        "initial_total": 0.7499999993751316,
+        "final_total": 0.7499948325323964,
+        "note": "Reported as supplementary evidence. Drift includes Trotter/splitting bias, which is method error, not floating-point accumulation; it is not covered by the pre-registered floating-point tolerance and is not used to change PASS/FAIL."
+      },
+      "tolerance": 5.684341886080802e-14,
+      "within_tolerance": true,
+      "all_finite": true
+    }
+  },
+  "acceptance": {
+    "A_new_execution_pass": true,
+    "B_independent_reproduction_pass": true,
+    "C_backend_comparison_pass": true,
+    "VALIDATED_requires_A_and_B": true,
+    "VALIDATED": true,
+    "status_detail": "VALIDATED: new execution A and independent reproduction B both within tolerance",
+    "backend_comparison_note": "C is a backend comparison, not an independent reproduction; it does not substitute for B."
+  },
+  "status_register": {
+    "record": "d273_status_register",
+    "date": "2026-12-11",
+    "statuses": [
+      {
+        "id": "numerical_cross_implementation_agreement",
+        "status": "PASS",
+        "evidence": "A (production numpy) vs B (independent, no quantumlab import): max |delta| 2.78e-15 (KE), 2.78e-15 (PE), 5.44e-15 (total) over 200 checkpoints; tolerance 5.6843418860808015e-14.",
+        "scope": "numerical reproducibility of the pinned configuration across two independent implementations"
+      },
+      {
+        "id": "gpu_device_execution",
+        "status": "PASS",
+        "evidence": "C (production cupy) executed on the NVIDIA RTX A1000 6GB Laptop (device_count 1); explicit stream synchronization before readback; max |delta| vs A: 2.44e-15 (KE), 1.89e-15 (PE), 2.00e-15 (total).",
+        "scope": "device residency, kernel execution, synchronization and readback for this pinned configuration"
+      },
+      {
+        "id": "contract_e1_environment_qualification",
+        "status": "NOT_PASS",
+        "reason": "The contract E1 interpreter (.venv_p3_cu12_runtime\\Scripts\\python.exe) is not runnable (site-packages carry CuPy bytecode without __init__.py/dist-info). All executions used host Python 3.11.9 with CuPy 14.2.0 from the WindowsApps site-packages and the system CUDA 13.5 runtime. GPU success does not repair the environment contract.",
+        "residual": "Contract E1 remains unqualified; GPU result is evidence of device execution, not E1 qualification."
+      },
+      {
+        "id": "physical_model_correctness",
+        "status": "NOT_ESTABLISHED",
+        "reason": "Cross-implementation agreement shows the three paths compute the pinned model consistently. It does not validate the model against an independent physical reference or experiment, and the tautological conservation residual (total is defined as KE+PE) cannot serve as that evidence."
+      }
+    ],
+    "preregistration_validated_flag": true,
+    "preregistration_note": "The pre-registration's VALIDATED flag is satisfied by A and B passing. It does not assert physical-model correctness and does not qualify contract E1.",
+    "historical_record": "cpd_d273_energy_reconciliation.md is FROZEN; not read, not substituted, no status inherited."
+  }
+}

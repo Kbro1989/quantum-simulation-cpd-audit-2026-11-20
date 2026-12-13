@@ -1,0 +1,19 @@
+====================================================================================
+Long-run residency stability (diagnostic only; production untouched)
+====================================================================================
+E0=0.7500000000001005 norm0=1.0
+sanity A(200) final=0.7499948325323964 delta_vs_D273=1.110e-15 matches=True
+
+Horizon 2000:
+  A (reference): final_E=0.7499947905609174 drift=-5.209e-06 norm=[1.000000,1.000000]
+  B K=25  vs A: max_dE=0.0 over 8 shared ckpts; final_dE=0.000e+00; drift=-5.209e-06 norm=[1.000000,1.000000]
+  B K=200 vs A: max_dE=0.0 over 2 shared ckpts; final_dE=0.000e+00; drift=-5.209e-06 norm=[1.000000,1.000000]
+
+Horizon 5000 (residency only):
+  B K=25 : final_E=0.7499995704166063 drift=-4.296e-07 norm=[1.000000,1.000000]
+  B K=200: final_E=0.7499995704166063 drift=-4.296e-07 norm=[1.000000,1.000000]
+  B25 vs B200: max_dE=0.0 over 25 shared ckpts
+
+summary: sanity200=True h2000_B_vs_A=True h5000_B25_vs_B200=True
+
+saved: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\longrun_residency_stability_diagnostic.json

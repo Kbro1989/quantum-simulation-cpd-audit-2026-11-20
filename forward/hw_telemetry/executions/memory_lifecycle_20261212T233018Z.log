@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\diagnose_memory_lifecycle.py", line 130, in <module>
+    out["baseline"] = snap()
+                      ^^^^^^
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\diagnose_memory_lifecycle.py", line 55, in snap
+    "pool_allocated_bytes": int(pool.used_bytes),
+                            ^^^^^^^^^^^^^^^^^^^^
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'builtin_function_or_method'

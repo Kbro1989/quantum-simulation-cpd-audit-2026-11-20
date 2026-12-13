@@ -1,0 +1,43 @@
+{
+  "workspace": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20",
+  "audit_date": "2026-12-09T19:57:25.813473",
+  "git": {
+    "branch": "remediation/2026-11-20",
+    "head": "06a4cac"
+  },
+  "totals": {
+    "files": 24261,
+    "size_mb": 1171,
+    "tools": 1000
+  },
+  "classifications": {
+    "UNKNOWN": 64,
+    "ASSET": 90,
+    "DOC": 84,
+    "VALIDATOR": 154,
+    "DATA_ASSET": 175,
+    "SCRIPT": 92,
+    "BUILDER": 5,
+    "SOLVER": 15,
+    "RENDERER": 185,
+    "LIBRARY": 40,
+    "DECODER": 96
+  },
+  "cpu_gpu": {
+    "gpu_hybrid": 146,
+    "cpu_only": 56,
+    "unknown": 798
+  },
+  "discrepancies": 6,
+  "artifacts": [
+    "tool_registry_raw.jsonl",
+    "tool_registry_enriched.jsonl",
+    "tool_dependency_graph.json",
+    "tool_consumer_producer_matrix.csv",
+    "tool_execution_capability_matrix.csv",
+    "tool_registry_discrepancies.json",
+    "workspace_integrity_manifest.json",
+    "workspace_integrity_manifest_full.jsonl",
+    "tool_registry_audit_report.md"
+  ]
+}

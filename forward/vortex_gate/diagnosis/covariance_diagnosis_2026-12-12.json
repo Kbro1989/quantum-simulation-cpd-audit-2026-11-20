@@ -1,0 +1,4475 @@
+{
+  "record": "vortex_gate_covariance_diagnosis",
+  "date": "2026-12-12",
+  "read_only": true,
+  "summary": {
+    "total_observations": 39,
+    "valid_jacobian": 39,
+    "direct_inverse_ok": 36,
+    "degenerate_condition": 39,
+    "rank_deficient": 39
+  },
+  "observations": [
+    {
+      "profile": {
+        "tag": "development",
+        "L": 6.0,
+        "displacement": [
+          1.5,
+          -1.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 16,
+        "n": 3,
+        "singular_values": [
+          5.65685424949238,
+          2.1662839043860457e-13,
+          2.6306832628331425e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          32.0,
+          -4.970157193051196e-21,
+          -3.552715485209907e-15
+        ],
+        "cond_J": 2.150336503604835e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.0064539063162578,
+          3.9999947933832694,
+          4.0
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          2.7406098679526255e-11,
+          1.5259991434958467e-16
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 1.1350273785875106e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          1.190928483654714e+20,
+          -125099989649180.45,
+          44876740429478.27
+        ],
+        "pinv_JtJ_diag": [
+          4.0676666737336265e-08,
+          0.015624959323333265,
+          0.015624999999999995
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.1662839043860457e-13,
+            "right_singular_vector": [
+              0.9999985762453153,
+              -0.0016859009569668258,
+              -7.242448063718193e-05
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 2.6306832628331425e-16,
+            "right_singular_vector": [
+              0.0012433237738024897,
+              0.7071056918108485,
+              0.7071067774775566
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.1036376609644724e+24,
+            "cov_diag": [
+              1.218017366154296e+48,
+              -1.2794551645185293e+42,
+              4.5897507641903804e+41
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 12641363278745.072,
+            "cov_diag": [
+              4.16018989917038e+20,
+              1.5980364952621446e+26,
+              1.598040655452043e+26
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.668404993453118e+26,
+            "cov_diag": [
+              2.1793943238624122e+53,
+              6.1944273883946845e+47,
+              1.1431621357646174e+45
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0177
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 6.0,
+        "displacement": [
+          -2.0,
+          1.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 16,
+        "n": 3,
+        "singular_values": [
+          5.656854249492381,
+          2.3521571117335e-13,
+          4.856675005337217e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          31.999999999999993,
+          4.798936645216088e-15,
+          -6.575293484616343e-15
+        ],
+        "cond_J": 1.1647586555155144e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.9999984667395023,
+          0.0035022966229256718,
+          4.0
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          5.48362173841856e-11,
+          4.129786165721063e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 4.194044771483853e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          11643167845191.12,
+          -2.9514790517935283e+20,
+          -13593586600775.896
+        ],
+        "pinv_JtJ_diag": [
+          0.015624988021404645,
+          1.1978595346634998e-08,
+          0.01562499999999999
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.3521571117335e-13,
+            "right_singular_vector": [
+              -0.0005336267850993986,
+              -0.999999799157195,
+              0.00034194739932669194
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 4.856675005337217e-16,
+            "right_singular_vector": [
+              -0.7071068508772246,
+              0.00013553788617692852,
+              -0.7071066985059438
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              2.5705714256915153e+41,
+              -6.516257272028525e+48,
+              -3.0011836772627056e+41
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 18573308473104.598,
+            "cov_diag": [
+              3.449675231744088e+26,
+              2.6446269028663856e+20,
+              3.4496778763709906e+26
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 6.317029519697766e+26,
+            "cov_diag": [
+              1.136321188284907e+47,
+              3.99048505895211e+53,
+              4.665997197972121e+46
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 4.693455336382251e+24,
+        "original_error_vs_true": 0.0897
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 6.0,
+        "displacement": [
+          0.0,
+          2.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.0990195135927845,
+          5.438959822042075e-16,
+          4.6344319228237373e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          26.0,
+          -1.1137253209222598e-16,
+          -7.882233245208904e-15
+        ],
+        "cond_J": 1.1002469339297095e+32,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.492319133329992,
+          0.8964971115275567,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.5700924586837752e-16,
+          1.2325951644078312e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 1.4052065573379047e+32,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          143723916556791.56,
+          2251799813685248.0,
+          -206304575949425.38
+        ],
+        "pinv_JtJ_diag": [
+          0.018041853445299925,
+          0.0011889157854693083,
+          0.019230769230769242
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 5.438959822042075e-16,
+            "right_singular_vector": [
+              0.6849001310978107,
+              0.1758175486753299,
+              -0.7071067811865477
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 4.6344319228237373e-32,
+            "right_singular_vector": [
+              0.24864356183984343,
+              -0.9685950542696344,
+              0.0
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.0940185087430125e+27,
+            "cov_diag": [
+              7.180883899409798e+52,
+              1.125067658478187e+54,
+              -1.030760393468967e+53
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 3.0997220951160663e+18,
+            "cov_diag": [
+              9.01425858859559e+36,
+              5.940184783551446e+35,
+              9.608277066950739e+36
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 3.0997220951160663e+18,
+            "cov_diag": [
+              9.01425858859559e+36,
+              5.940184783551446e+35,
+              9.608277066950739e+36
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 8.104665339700253e+26,
+        "original_error_vs_true": 0.083
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 6.0,
+        "displacement": [
+          2.25,
+          0.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.0990195135927845,
+          2.643697902050562e-16,
+          5.583510438975455e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          26.00000000000001,
+          -1.6113050810138616e-15,
+          -2.829587017486765e-15
+        ],
+        "cond_J": 9.132282583371382e+31,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          2.3936364086759596,
+          2.6963873503376425,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.7320508075688776,
+          1.5700924586837754e-16,
+          2.8906918923103203e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 5.991820893040853e+31,
+        "direct_inverse_ok": false,
+        "cov_direct_diag": null,
+        "pinv_JtJ_diag": [
+          0.008475584699614125,
+          0.01075518453115511,
+          0.01923076923076923
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.643697902050562e-16,
+            "right_singular_vector": [
+              -0.8440108504641627,
+              -0.5039895269193242,
+              -0.18341276142732488
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 5.583510438975455e-32,
+            "right_singular_vector": [
+              -0.2593848147228236,
+              0.6829053806682177,
+              -0.6829053806682176
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": null,
+            "cov_diag": null
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.3397667634271387e+24,
+            "cov_diag": [
+              7.911000489565186e+47,
+              1.0038749314275122e+48,
+              1.7949749803840302e+48
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.3397667634271387e+24,
+            "cov_diag": [
+              7.911000489565186e+47,
+              1.0038749314275122e+48,
+              1.7949749803840302e+48
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.2663
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 6.0,
+        "displacement": [
+          -1.25,
+          -2.25
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 12,
+        "n": 3,
+        "singular_values": [
+          4.898979485566357,
+          1.250486333161312e-12,
+          1.9234943206258345e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          23.999999999999996,
+          -1.3234889800848443e-23,
+          -3.552713678800501e-15
+        ],
+        "cond_J": 2.5469165326011508e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.00030196425461687755,
+          3.464101601976708,
+          3.4641016151377544
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          3.3812538782596877e-09,
+          8.092284267183863e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 2.1403731633511136e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          2.645238414811201e+22,
+          -0.0,
+          -281474975641257.38
+        ],
+        "pinv_JtJ_diag": [
+          6.395022771646042e+23,
+          349247415203167.44,
+          7813976241435519.0
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 1.250486333161312e-12,
+            "right_singular_vector": [
+              0.999999993617518,
+              2.3369291717074304e-05,
+              0.00011053886291627938
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 1.9234943206258345e-16,
+            "right_singular_vector": [
+              -9.468736390045992e-05,
+              0.7071067834868672,
+              0.7071067725465228
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 5.505752840100379e+24,
+            "cov_diag": [
+              3.031331433627339e+49,
+              -0.0,
+              -3.2255842674269184e+41
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 2.7071065442426758e+25,
+            "cov_diag": [
+              7.328425837879296e+50,
+              4.002227783668497e+41,
+              8.954486548227183e+42
+            ],
+            "truncated_singular_values": 1
+          },
+          "svd_rank_truncated": {
+            "centre_std": 2.7071065442426758e+25,
+            "cov_diag": [
+              7.328425837879296e+50,
+              4.002227783668497e+41,
+              8.954486548227183e+42
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.2012
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 6.0,
+        "displacement": [
+          0.75,
+          -2.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 11,
+        "n": 3,
+        "singular_values": [
+          4.69041575982343,
+          2.7461426260674936e-16,
+          6.456593138004517e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          22.0,
+          6.15259189523575e-16,
+          -2.3916160289238264e-15
+        ],
+        "cond_J": 7.2645366675110895e+31,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.202992414914486,
+          0.8607203901385583,
+          3.3166247903554
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          0.0,
+          0.0
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": "non_finite",
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -59837838495768.62,
+          3002399751580330.5,
+          -181220823855659.12
+        ],
+        "pinv_JtJ_diag": [
+          0.02119661241735481,
+          0.0015306603099179185,
+          0.02272727272727273
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.7461426260674936e-16,
+            "right_singular_vector": [
+              0.6974327267881014,
+              0.45181320025016114,
+              -0.5562844808950016
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 6.456593138004517e-32,
+            "right_singular_vector": [
+              -0.21739852442716237,
+              0.8730351111275616,
+              0.4365175555637809
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 7.798186475730403e+29,
+            "cov_diag": [
+              -1.2366235706688372e+58,
+              6.20483358809334e+59,
+              -3.7451543690332457e+58
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 2.167227352066893e+21,
+            "cov_diag": [
+              4.380544349957811e+42,
+              3.1633004558906596e+41,
+              4.696874395546877e+42
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 2.167227352066893e+21,
+            "cov_diag": [
+              4.380544349957811e+42,
+              3.1633004558906596e+41,
+              4.696874395546877e+42
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": null,
+        "original_error_vs_true": 0.3908
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 6.0,
+        "displacement": [
+          -2.75,
+          -0.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 11,
+        "n": 3,
+        "singular_values": [
+          4.690415759823429,
+          2.9130580526792824e-16,
+          6.301744774680658e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          22.0,
+          2.437394823644366e-16,
+          -9.125523679365806e-15
+        ],
+        "cond_J": 7.443043042093238e+31,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.8290473944742887,
+          3.211336235543608,
+          3.3166247903554
+        ],
+        "scaled_singular_values": [
+          1.7320508075688776,
+          1.433291761649753e-16,
+          5.229458395263149e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 3.312103618871453e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          9008381347995156.0,
+          -140737488355328.0,
+          426606403134002.5
+        ],
+        "pinv_JtJ_diag": [
+          0.0014200817815797672,
+          0.021307190945692958,
+          0.022727272727272742
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.9130580526792824e-16,
+            "right_singular_vector": [
+              0.44232897573201024,
+              -0.6970383452876735,
+              0.5643426462943346
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 6.301744774680658e-32,
+            "right_singular_vector": [
+              -0.8792629174673043,
+              -0.2130242812295744,
+              0.426048562459149
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.1232632316189539e+31,
+            "cov_diag": [
+              1.2817449239360063e+62,
+              -2.002463642895077e+60,
+              6.069909461118645e+60
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.798254200785511e+22,
+            "cov_diag": [
+              2.0205434747930097e+43,
+              3.031663823163436e+44,
+              3.2337181706427393e+44
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.798254200785511e+22,
+            "cov_diag": [
+              2.0205434747930097e+43,
+              3.031663823163436e+44,
+              3.2337181706427393e+44
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 1.4283063564133648e+31,
+        "original_error_vs_true": 0.5473
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 8.0,
+        "displacement": [
+          1.5,
+          -1.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129181,
+          5.301202913060693e-16,
+          2.339571483909455e-31
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          27.999999999999993,
+          4.174587655750094e-15,
+          -6.218739769495964e-16
+        ],
+        "cond_J": 2.261740091517533e+31,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          2.399809629421876,
+          2.8706991731168974,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": false,
+        "cov_direct_diag": null,
+        "pinv_JtJ_diag": [
+          0.00734577328758413,
+          0.010511369569558726,
+          0.017857142857142867
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 5.301202913060693e-16,
+            "right_singular_vector": [
+              -0.8558792512844761,
+              0.4863909740492109,
+              0.17576839188029392
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 2.339571483909455e-31,
+            "right_singular_vector": [
+              -0.24857404363362043,
+              -0.6849127480313209,
+              0.6849127480313206
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": null,
+            "cov_diag": null
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.3033460897798666e+18,
+            "cov_diag": [
+              6.98787381914801e+35,
+              9.999236478296674e+35,
+              1.6987110297444693e+36
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.3033460897798666e+18,
+            "cov_diag": [
+              6.98787381914801e+35,
+              9.999236478296674e+35,
+              1.6987110297444693e+36
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0238
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 8.0,
+        "displacement": [
+          -2.0,
+          1.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.29150262212918,
+          5.661048867003678e-16,
+          2.34750823340068e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.0,
+          2.9290686033333258e-15,
+          -1.1527117639330761e-15
+        ],
+        "cond_J": 2.25409331768934e+32,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.64907406796138,
+          0.8271991577194621,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -127613668189660.88,
+          1501199875790165.2,
+          165941338885233.8
+        ],
+        "pinv_JtJ_diag": [
+          0.016984364226362538,
+          0.0008727786307803419,
+          0.01785714285714286
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 5.661048867003678e-16,
+            "right_singular_vector": [
+              0.6896101785343299,
+              0.15632594686055645,
+              0.7071067811865477
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 2.34750823340068e-32,
+            "right_singular_vector": [
+              0.22107827420101483,
+              -0.9752560672337809,
+              -1.1102230246251565e-16
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.193421836090571e+29,
+            "cov_diag": [
+              -1.3232113908343776e+57,
+              1.5565768179412274e+58,
+              1.7206265828587694e+57
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.303006535563386e+20,
+            "cov_diag": [
+              1.761089116018658e+41,
+              9.049740849146332e+39,
+              1.8515865245101194e+41
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.303006535563386e+20,
+            "cov_diag": [
+              1.761089116018658e+41,
+              9.049740849146332e+39,
+              1.8515865245101194e+41
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 1.6006210302791153e+29,
+        "original_error_vs_true": 0.0329
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 8.0,
+        "displacement": [
+          0.0,
+          2.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129181,
+          2.88207357979624e-13,
+          2.606160325539028e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          27.999999999999986,
+          1.7763572330970944e-15,
+          -3.952540529778406e-22
+        ],
+        "cond_J": 2.0303826170152244e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.001423498048083953,
+          3.741657115991965,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.653112898978685e-10,
+          5.024185948152699e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 3.447425762984988e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -219312112471622.06,
+          -281474976710656.0,
+          -1001574121621861.0
+        ],
+        "pinv_JtJ_diag": [
+          2.5846258837995216e-09,
+          0.017857140272516975,
+          0.017857142857142867
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.88207357979624e-13,
+            "right_singular_vector": [
+              0.9999997810055926,
+              -0.0006177853351808135,
+              -0.00023733951759666636
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 2.606160325539028e-16,
+            "right_singular_vector": [
+              -0.000604664570014733,
+              -0.7071065624860261,
+              -0.7071067413551884
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -8.930606557654002e+41,
+              -1.146193999272593e+42,
+              -4.078509079014109e+42
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 8527370952006.327,
+            "cov_diag": [
+              1.052485273467466e+19,
+              7.271604482826857e+25,
+              7.271605535312133e+25
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 2.2141349781877832e+26,
+            "cov_diag": [
+              4.902391830593203e+52,
+              1.8710414122845547e+46,
+              2.761520812841048e+45
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": null,
+        "original_error_vs_true": 0.0008
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 8.0,
+        "displacement": [
+          2.25,
+          0.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          2.934464802829693e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.0,
+          -8.291773769988744e-16,
+          -5.38807156090202e-15
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          1.023265867658943,
+          3.5990174998302242,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.6342040436300988e-16,
+          0.0
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": "non_finite",
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -2702779105055102.0,
+          -137609988614098.5,
+          -195362678528088.28
+        ],
+        "pinv_JtJ_diag": [
+          0.0013355523417293495,
+          0.01652159051541351,
+          0.01785714285714286
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.934464802829693e-16,
+            "right_singular_vector": [
+              0.17941858040641304,
+              0.7330726195735465,
+              0.6560590731302524
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.9645794458915895,
+              0.0,
+              0.2637925180202696
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -2.5056380516197115e+58,
+              -1.2757269845306539e+57,
+              -1.8111289978185157e+57
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.068739433086839e+20,
+            "cov_diag": [
+              1.238136983191842e+40,
+              1.531650359116397e+41,
+              1.6554640574355812e+41
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.068739433086839e+20,
+            "cov_diag": [
+              1.238136983191842e+40,
+              1.531650359116397e+41,
+              1.6554640574355812e+41
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 1.820352475374332e+29,
+        "original_error_vs_true": 0.0146
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 8.0,
+        "displacement": [
+          -1.25,
+          -2.25
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          0.0,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.000000000000004,
+          2.3361916542785503e-15,
+          3.283436048218242e-16
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": 8.52765200503729e+16,
+        "col_norms": [
+          1.5325934725751043,
+          3.41337915383278,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.6342040436300988e-16,
+          0.0
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": "non_finite",
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -241165343909424.94,
+          0.0,
+          -717951268153334.8
+        ],
+        "pinv_JtJ_diag": [
+          0.0029959728981885435,
+          0.01486116995895431,
+          0.017857142857142863
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              0.0,
+              -0.7387721859803128,
+              0.6739552338411432
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              0.9571377951218523,
+              -0.1951996372208446,
+              -0.21397276176684227
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -1.3999003559426585e+58,
+              0.0,
+              -4.1675151974357036e+58
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.0181156168464404e+21,
+            "cov_diag": [
+              1.7390821826140471e+41,
+              8.626511910052031e+41,
+              1.0365594092666084e+42
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.0181156168464404e+21,
+            "cov_diag": [
+              1.7390821826140471e+41,
+              8.626511910052031e+41,
+              1.0365594092666084e+42
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 7.625091914014616e+29,
+        "original_error_vs_true": 0.0534
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 8.0,
+        "displacement": [
+          0.75,
+          -2.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          5.661048867003676e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.0,
+          3.127500396704373e-15,
+          -1.5731881622291696e-15
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.9053039578391501,
+          3.63048546945457,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -175502882857891.1,
+          -78187493530737.78,
+          90838032020951.88
+        ],
+        "pinv_JtJ_diag": [
+          0.001045376602141875,
+          0.016811766255000984,
+          0.017857142857142853
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 5.661048867003676e-16,
+            "right_singular_vector": [
+              0.171086366668921,
+              -0.6860972636150267,
+              0.7071067811865477
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.9702880553114394,
+              -0.24195266008032432,
+              2.7755575615628914e-17
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -1.6809541845681798e+60,
+              -7.488742765428694e+59,
+              8.700402384113418e+59
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.3078013985797781e+22,
+            "cov_diag": [
+              1.001254307168801e+43,
+              1.6102190674103437e+44,
+              1.7103444981272232e+44
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.3078013985797781e+22,
+            "cov_diag": [
+              1.001254307168801e+43,
+              1.6102190674103437e+44,
+              1.7103444981272232e+44
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0461
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 8.0,
+        "displacement": [
+          -2.75,
+          -0.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          1.97053095837504e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          27.999999999999996,
+          3.479005737952911e-15,
+          -1.7026488985526615e-15
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.62500767949823,
+          0.9269947807721773,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          1046021341148.5234,
+          -1801439850948198.5,
+          136974036267513.83
+        ],
+        "pinv_JtJ_diag": [
+          0.01676107229135351,
+          0.0010960705657893598,
+          0.01785714285714286
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 1.97053095837504e-16,
+            "right_singular_vector": [
+              0.12189807196982627,
+              -0.9845354357045245,
+              0.12582064970481233
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.7182136422347747,
+              0.0,
+              0.695822652769985
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              9.825130891967696e+57,
+              -1.692067038530881e+61,
+              1.2865777993131468e+60
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.2951047204577869e+22,
+            "cov_diag": [
+              1.5743438749678286e+44,
+              1.0295236198421372e+43,
+              1.6772962369520414e+44
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.2951047204577869e+22,
+            "cov_diag": [
+              1.5743438749678286e+44,
+              1.0295236198421372e+43,
+              1.6772962369520414e+44
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 6.358411669626659e+30,
+        "original_error_vs_true": 0.0461
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 12.0,
+        "displacement": [
+          1.5,
+          -1.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          8.485355383697746e-16,
+          8.284608838331498e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.000000000000007,
+          3.1196190312565076e-16,
+          -4.7528540016262785e-15
+        ],
+        "cond_J": 6.387148416285249e+31,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.627244414886568,
+          0.918203656426069,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688779,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909053e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -148970762047284.53,
+          -5003999585967217.0,
+          -244834743583237.3
+        ],
+        "pinv_JtJ_diag": [
+          0.016781762812915574,
+          0.0010753800442272997,
+          0.017857142857142853
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 8.485355383697746e-16,
+            "right_singular_vector": [
+              -0.7280724225753776,
+              -0.16950761192784303,
+              -0.6642121024068598
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 8.284608838331498e-32,
+            "right_singular_vector": [
+              -0.004603121069984154,
+              0.9701322220502501,
+              -0.24253305551256232
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -2.2290876689759008e+60,
+              -7.487612749876083e+61,
+              -3.6635249787138956e+60
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.6346284054520932e+22,
+            "cov_diag": [
+              2.5110981534802666e+44,
+              1.6091187043058613e+43,
+              2.6720100239108497e+44
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.6346284054520932e+22,
+            "cov_diag": [
+              2.5110981534802666e+44,
+              1.6091187043058613e+43,
+              2.6720100239108497e+44
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0085
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 12.0,
+        "displacement": [
+          -2.0,
+          1.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          2.8778190111559123e-16,
+          3.557378161439082e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          27.99999999999999,
+          1.868178528361332e-15,
+          -2.583551426548816e-16
+        ],
+        "cond_J": 1.48747262224958e+32,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.3961772672172039,
+          3.72062408379835,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688779,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909053e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -1.2101280353690898e+16,
+          80421421917330.31,
+          125877693532016.66
+        ],
+        "pinv_JtJ_diag": [
+          0.00020019952431083143,
+          0.017656943332832034,
+          0.01785714285714285
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.8778190111559123e-16,
+            "right_singular_vector": [
+              0.2205061361979006,
+              -0.6798696584312309,
+              -0.6993956615848244
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 3.557378161439082e-32,
+            "right_singular_vector": [
+              -0.9725078185898401,
+              -0.20828546330770256,
+              -0.10414273165385121
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -1.4439344774373001e+55,
+              9.595948563868062e+52,
+              1.501982735039507e+53
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.615981594141171e+18,
+            "cov_diag": [
+              2.3887967807537687e+35,
+              2.106840639937468e+37,
+              2.130728607745004e+37
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.615981594141171e+18,
+            "cov_diag": [
+              2.3887967807537687e+35,
+              2.106840639937468e+37,
+              2.130728607745004e+37
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0394
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 12.0,
+        "displacement": [
+          0.0,
+          2.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129179,
+          6.364327528852222e-16,
+          1.8696833914041809e-31
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          27.999999999999996,
+          4.563601456267959e-16,
+          -4.0090738244273e-15
+        ],
+        "cond_J": 2.830159719264085e+31,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          2.302431065423766,
+          2.949374711523034,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -449645234001812.8,
+          -750599937895082.6,
+          -674688354084676.2
+        ],
+        "pinv_JtJ_diag": [
+          0.0067617204222301395,
+          0.011095422434912737,
+          0.01785714285714288
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 6.364327528852222e-16,
+            "right_singular_vector": [
+              -0.8856378055859487,
+              -0.12345157354573066,
+              -0.44766660173167766
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 1.8696833914041809e-31,
+            "right_singular_vector": [
+              0.1622267101757957,
+              0.8210285505459155,
+              -0.54735236703061
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -1.9935756397479784e+54,
+              -3.327907510697532e+54,
+              -2.991341096077194e+54
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 8.897896471557671e+18,
+            "cov_diag": [
+              2.997919269948289e+37,
+              4.919336891907555e+37,
+              7.917256161855846e+37
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 8.897896471557671e+18,
+            "cov_diag": [
+              2.997919269948289e+37,
+              4.919336891907555e+37,
+              7.917256161855846e+37
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 9.479942357856417e+26,
+        "original_error_vs_true": 0.0143
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 12.0,
+        "displacement": [
+          2.25,
+          0.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129179,
+          3.687986585394985e-16,
+          1.3775471687871175e-31
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.0,
+          1.7763568394002505e-15,
+          2.220446049250313e-16
+        ],
+        "cond_J": 3.8412496806103295e+31,
+        "cond_JtJ": 1.2610078956637389e+17,
+        "col_norms": [
+          0.9830188722707804,
+          3.61021798465958,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -5412917832178368.0,
+          -562949953421312.0,
+          197199750860225.06
+        ],
+        "pinv_JtJ_diag": [
+          0.0012325588051537233,
+          0.016624584051989164,
+          0.017857142857142877
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 3.687986585394985e-16,
+            "right_singular_vector": [
+              -0.7028856332490442,
+              0.4105917554462871,
+              -0.5808323311693544
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 1.3775471687871175e-31,
+            "right_singular_vector": [
+              0.6866149867486043,
+              0.6049182233193514,
+              -0.403278815546234
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -2.418325701818982e+53,
+              -2.515087764871315e+52,
+              8.810280160961945e+51
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 8.931978417082811e+17,
+            "cov_diag": [
+              5.506694780746344e+34,
+              7.427354366248681e+35,
+              7.978023844323311e+35
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 8.931978417082811e+17,
+            "cov_diag": [
+              5.506694780746344e+34,
+              7.427354366248681e+35,
+              7.978023844323311e+35
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 2.2158678413430265e+26,
+        "original_error_vs_true": 0.0169
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 12.0,
+        "displacement": [
+          -1.25,
+          -2.25
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          6.153868948632645e-13,
+          2.808454664699675e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          28.0,
+          3.552755717738475e-15,
+          -4.2039009998027423e-20
+        ],
+        "cond_J": 1.8841331813682784e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.013238069319804428,
+          3.7416339684048046,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          3.795580163116029e-11,
+          7.3195903565551e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 2.3663220524598476e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -254942211817222.53,
+          1688849860263936.0,
+          616010032032521.0
+        ],
+        "pinv_JtJ_diag": [
+          2.2352867259687166e-07,
+          0.01785691932847026,
+          0.017857142857142863
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 6.153868948632645e-13,
+            "right_singular_vector": [
+              0.9999945105327948,
+              0.0033052569856866503,
+              0.0002327671264031766
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 2.808454664699675e-16,
+            "right_singular_vector": [
+              -0.0021725794447734234,
+              0.7071034818745353,
+              -0.7071067428751228
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.6528198745250275e+21,
+            "cov_diag": [
+              -4.857039337985035e+41,
+              3.217517471423431e+42,
+              1.1735933946946534e+42
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 5832717229157.81,
+            "cov_diag": [
+              4.258563335713713e+20,
+              3.4020164418980786e+25,
+              3.4020590275314368e+25
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 7.09278312437002e+25,
+            "cov_diag": [
+              5.0307022852987254e+51,
+              5.495963608885485e+46,
+              2.7256913442771896e+44
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": null,
+        "original_error_vs_true": 0.02
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 12.0,
+        "displacement": [
+          0.75,
+          -2.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.29150262212918,
+          5.572588933915743e-16,
+          4.205119351115952e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.000000000000007,
+          3.48049315985208e-15,
+          -1.7041363204518305e-15
+        ],
+        "cond_J": 1.2583477852358515e+32,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.6273659017404216,
+          0.9177236048456532,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688779,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909053e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -197223175065782.2,
+          9007199254740992.0,
+          188467157525999.84
+        ],
+        "pinv_JtJ_diag": [
+          0.01678288697080244,
+          0.0010742558863404362,
+          0.017857142857142867
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 5.572588933915743e-16,
+            "right_singular_vector": [
+              0.7177401539551306,
+              0.0020053958452246334,
+              -0.6963081572033817
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 4.205119351115952e-32,
+            "right_singular_vector": [
+              -0.12218116146934198,
+              0.9848435477627762,
+              -0.12310544347034691
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 4.2056923732427675e+28,
+            "cov_diag": [
+              -3.959662975044629e+55,
+              1.8083814635856843e+57,
+              3.783867820902357e+55
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 5.987646118375388e+19,
+            "cov_diag": [
+              3.36951152573626e+39,
+              2.1567907815332517e+38,
+              3.5851906038895836e+39
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 5.987646118375388e+19,
+            "cov_diag": [
+              3.36951152573626e+39,
+              2.1567907815332517e+38,
+              3.5851906038895836e+39
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.014
+      }
+    },
+    {
+      "profile": {
+        "tag": "development",
+        "L": 12.0,
+        "displacement": [
+          -2.75,
+          -0.75
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 15,
+        "n": 3,
+        "singular_values": [
+          5.477225575051661,
+          4.703423776784592e-12,
+          3.1420201099782e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          29.999999999999986,
+          9.62200583402342e-18,
+          -1.2224091047988682e-17
+        ],
+        "cond_J": 1.7432178609097646e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.06688080726569048,
+          3.8724058358621822,
+          3.872983346207417
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          5.742054892295091e-11,
+          1.0472178649090912e-16
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 1.6539546025785534e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -1.0431911376607862e+18,
+          562949953421312.0,
+          -311082544648639.6
+        ],
+        "pinv_JtJ_diag": [
+          4.518997689165964e+22,
+          1.3493640755881675e+19,
+          3550731564128.6245
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 4.703423776784592e-12,
+            "right_singular_vector": [
+              0.9998507343430648,
+              0.017277411700959224,
+              8.862842481379904e-06
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 3.1420201099782e-16,
+            "right_singular_vector": [
+              -0.012223241016634592,
+              0.7070011262067404,
+              0.7071067811310043
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -8.485083382214075e+44,
+              4.578909005596433e+41,
+              -2.5302758380538934e+41
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 6.063620359232142e+24,
+            "cov_diag": [
+              3.6756516435317197e+49,
+              1.0975425577333492e+46,
+              2.8880856347235925e+39
+            ],
+            "truncated_singular_values": 1
+          },
+          "svd_rank_truncated": {
+            "centre_std": 6.063620359232142e+24,
+            "cov_diag": [
+              3.6756516435317197e+49,
+              1.0975425577333492e+46,
+              2.8880856347235925e+39
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 3.373293766891187e+22,
+        "original_error_vs_true": 0.001
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 6.0,
+        "displacement": [
+          2.0,
+          2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 15,
+        "n": 3,
+        "singular_values": [
+          5.477225575051662,
+          2.0932341212122498e-14,
+          4.887348932900559e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          30.000000000000004,
+          5.489357594198708e-15,
+          -1.9366439153982138e-15
+        ],
+        "cond_J": 1.1206946036081408e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          2.6620046970680913,
+          2.8131354380454954,
+          3.872983346207417
+        ],
+        "scaled_singular_values": [
+          1.732050807568877,
+          7.664418915517885e-15,
+          1.203917554192585e-16
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 1.43867892077584e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          409521402563703.5,
+          -1125899906842624.0,
+          -215432569448485.2
+        ],
+        "pinv_JtJ_diag": [
+          0.007873632230236191,
+          0.008793034436430472,
+          0.016666666666666666
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.0932341212122498e-14,
+            "right_singular_vector": [
+              0.7246365400265105,
+              -0.6891267763213834,
+              -0.0024841528346400965
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 4.887348932900559e-16,
+            "right_singular_vector": [
+              -0.4885620922168664,
+              -0.5111880799314321,
+              -0.7071024176063139
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              4.038791646581524e+44,
+              -1.110387664765714e+45,
+              -2.1246441735234796e+44
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 128207017576140.23,
+            "cov_diag": [
+              7.765152170474487e+27,
+              8.671887185294247e+27,
+              1.6437039355768737e+28
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.744257766638875e+28,
+            "cov_diag": [
+              1.1818971730936905e+57,
+              1.0689010025376385e+57,
+              1.3889795706343044e+52
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.2384
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 6.0,
+        "displacement": [
+          -2.0,
+          -2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.099019513592785,
+          8.944913670117647e-16,
+          1.4182293435444568e-31
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          26.000000000000007,
+          5.577855200877235e-15,
+          -2.913319941776865e-15
+        ],
+        "cond_J": 3.5953419923249164e+31,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          2.57141194216391,
+          2.5274177778311264,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.5700924586837752e-16,
+          1.2325951644078315e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 1.4052065573379045e+32,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -435302528083883.8,
+          562949953421312.0,
+          595359120655988.2
+        ],
+        "pinv_JtJ_diag": [
+          0.00978130085251948,
+          0.009449468378249743,
+          0.019230769230769232
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 8.944913670117647e-16,
+            "right_singular_vector": [
+              0.8282205055232138,
+              -0.04586283700120625,
+              0.5585225102116054
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 1.4182293435444568e-31,
+            "right_singular_vector": [
+              -0.24441148104245314,
+              0.8673006528002315,
+              0.4336503264001157
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 3.5842300280252265e+28,
+            "cov_diag": [
+              -4.380976038517895e+57,
+              5.665646527897667e+57,
+              5.991819191558548e+57
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.399346533523976e+20,
+            "cov_diag": [
+              9.844106545635519e+40,
+              9.5101433763939e+40,
+              1.935424992202943e+41
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.399346533523976e+20,
+            "cov_diag": [
+              9.844106545635519e+40,
+              9.5101433763939e+40,
+              1.935424992202943e+41
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 3.816465416245028e+28,
+        "original_error_vs_true": 0.2188
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 6.0,
+        "displacement": [
+          1.0,
+          -2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129183,
+          1.3976357750721619e-12,
+          8.494236402037879e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          27.99999999999999,
+          3.565535694255056e-15,
+          -4.057759107038091e-17
+        ],
+        "cond_J": 6229521256153976.0,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.2557603123612042,
+          3.7329059273735923,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          4.462027912127391e-12,
+          8.664743251798075e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 1.9989637975821716e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -2.6261787145719427e+17,
+          -2251799813685248.0,
+          54052216984365.5
+        ],
+        "pinv_JtJ_diag": [
+          5.095547532157017e+23,
+          2.3768753973867577e+21,
+          2.390498037875147e+16
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 1.3976357750721619e-12,
+            "right_singular_vector": [
+              0.9976757984186893,
+              0.06813922918541784,
+              0.00021609175888782223
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 8.494236402037879e-16,
+            "right_singular_vector": [
+              0.04802926846152241,
+              -0.7054737671003077,
+              0.7071067481677376
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -3.617953711373221e+44,
+              -3.102190817398345e+42,
+              7.4465008021516575e+40
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 2.655677571304994e+25,
+            "cov_diag": [
+              7.019878351443818e+50,
+              3.2745011288574067e+48,
+              3.2932683522912867e+43
+            ],
+            "truncated_singular_values": 1
+          },
+          "svd_rank_truncated": {
+            "centre_std": 2.655677571304994e+25,
+            "cov_diag": [
+              7.019878351443818e+50,
+              3.2745011288574067e+48,
+              3.2932683522912867e+43
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 8.501613671842694e+21,
+        "original_error_vs_true": 0.1165
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 6.0,
+        "displacement": [
+          -2.0,
+          1.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129181,
+          5.024152499908378e-13,
+          4.488655060112559e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          28.0,
+          2.421286393257142e-15,
+          -6.44929553856892e-16
+        ],
+        "cond_J": 1.1788614966542984e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.722442717674547,
+          0.3787086130942029,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.0831698361971582e-12,
+          1.2421728747444226e-16
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 1.3943717841409532e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          653482285048657.8,
+          1.8014398509481984e+16,
+          306087277723865.7
+        ],
+        "pinv_JtJ_diag": [
+          0.01767420891118401,
+          0.0001829339459588451,
+          0.01785714285714287
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 5.024152499908378e-13,
+            "right_singular_vector": [
+              0.10151022522621045,
+              0.9948344513495132,
+              -0.00029762835524216325
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 4.488655060112559e-16,
+            "right_singular_vector": [
+              0.7034328856837531,
+              -0.07198794288814037,
+              -0.707106718549161
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 6.415410012045351e+21,
+            "cov_diag": [
+              1.4407467054014877e+42,
+              3.971673891725024e+43,
+              6.748373246462735e+41
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 6274554481122.0625,
+            "cov_diag": [
+              3.896671545957814e+25,
+              4.033184769908113e+23,
+              3.937003393656898e+25
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 9.345748196774045e+25,
+            "cov_diag": [
+              9.000109067226712e+49,
+              8.644299845078266e+51,
+              7.737074851505056e+44
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.1165
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 6.0,
+        "displacement": [
+          2.5,
+          0.25
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.099019513592786,
+          8.380779201871937e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          26.000000000000004,
+          -4.429907441861109e-16,
+          -3.664834446926981e-15
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.8474817337356317,
+          3.504536304703441,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.5700924586837754e-16,
+          2.8906918923103203e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 5.991820893040852e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -4745328152436679.0,
+          -234562480592213.34,
+          -267624214598831.5
+        ],
+        "pinv_JtJ_diag": [
+          0.0010624634452892768,
+          0.018168305785479944,
+          0.019230769230769208
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 8.380779201871937e-16,
+            "right_singular_vector": [
+              0.15726253438836046,
+              0.7263773465475922,
+              0.6690623630874993
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.9734703106413819,
+              5.551115123125783e-17,
+              0.22881336127895036
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -1.0570428680240735e+60,
+              -5.224983167680789e+58,
+              -5.961447939211066e+58
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 2.0697195557697723e+21,
+            "cov_diag": [
+              2.3666843921060138e+41,
+              4.047070600325222e+42,
+              4.2837390395358204e+42
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 2.0697195557697723e+21,
+            "cov_diag": [
+              2.3666843921060138e+41,
+              4.047070600325222e+42,
+              4.2837390395358204e+42
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 1.913450815863582e+29,
+        "original_error_vs_true": 0.4737
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 6.0,
+        "displacement": [
+          -0.5,
+          2.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 12,
+        "n": 3,
+        "singular_values": [
+          4.898979485566357,
+          4.79761303851533e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          24.0,
+          2.367230157204871e-16,
+          -1.1249014354206123e-15
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          2.846314478577576,
+          1.974460404525668,
+          3.4641016151377544
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.5032490816276445e-16,
+          0.0
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": "non_finite",
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          31962847006257.12,
+          0.0,
+          -368097110848890.75
+        ],
+        "pinv_JtJ_diag": [
+          0.0140651147759728,
+          0.006768218557360524,
+          0.020833333333333332
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 4.79761303851533e-16,
+            "right_singular_vector": [
+              -0.8103506064271792,
+              -0.20537299397718234,
+              -0.5487748427250934
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.07595485527440339,
+              -0.8918434212170853,
+              0.4459217106085427
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.6593417105766982e+29,
+            "cov_diag": [
+              2.753414912459603e+58,
+              0.0,
+              -3.1709442968150534e+59
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.2363563388601725e+21,
+            "cov_diag": [
+              1.211628512379955e+43,
+              5.830429906001214e+42,
+              1.794671502980077e+43
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.2363563388601725e+21,
+            "cov_diag": [
+              1.211628512379955e+43,
+              5.830429906001214e+42,
+              1.794671502980077e+43
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 6.091860104385943e+29,
+        "original_error_vs_true": 0.2195
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 8.0,
+        "displacement": [
+          2.0,
+          2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.0990195135927845,
+          1.1931939778132554e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          26.0,
+          3.0201736074999247e-15,
+          -3.020173607499926e-15
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.505647722354214,
+          0.8428724973284567,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.5988815906132939e-16,
+          8.546918144096067e-17
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.026520879652184e+16,
+        "direct_inverse_ok": false,
+        "cov_direct_diag": null,
+        "pinv_JtJ_diag": [
+          0.01817983129178593,
+          0.0010509379389832983,
+          0.019230769230769235
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 1.1931939778132554e-16,
+            "right_singular_vector": [
+              0.11523191881125003,
+              0.9862431817693009,
+              0.1185157850273254
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.7169700072531928,
+              1.1102230246251565e-16,
+              0.6971040156959051
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": null,
+            "cov_diag": null
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 3.844820814339592e+16,
+            "cov_diag": [
+              1.397479357153459e+33,
+              8.078535228443718e+31,
+              1.478264709437897e+33
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 3.844820814339592e+16,
+            "cov_diag": [
+              1.397479357153459e+33,
+              8.078535228443718e+31,
+              1.478264709437897e+33
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0335
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 8.0,
+        "displacement": [
+          -2.0,
+          -2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.0990195135927845,
+          1.3140187739998381e-11,
+          3.687285168096608e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          26.0,
+          4.547081246006415e-16,
+          -1.3428865443007671e-15
+        ],
+        "cond_J": 1.382865517891289e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          2.990757608850106,
+          2.0137946581280812,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          5.692042831673326e-12,
+          7.995935678970557e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 2.1661640077023124e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -758112663920741.2,
+          0.0,
+          628844535762372.0
+        ],
+        "pinv_JtJ_diag": [
+          1.8066792630357844e+21,
+          3.984898067534972e+21,
+          27607833899.889145
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 1.3140187739998381e-11,
+            "right_singular_vector": [
+              0.5585243349710121,
+              -0.8294881356839419,
+              -2.18332172863267e-06
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 3.687285168096608e-16,
+            "right_singular_vector": [
+              -0.5865375479318012,
+              -0.3949350641193016,
+              -0.7071067811831768
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -1.4569128862667637e+49,
+              0.0,
+              1.2084901772679317e+49
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.054990008010061e+28,
+            "cov_diag": [
+              3.4720094056402165e+55,
+              7.658029764370472e+55,
+              5.305571438767843e+44
+            ],
+            "truncated_singular_values": 1
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.054990008010061e+28,
+            "cov_diag": [
+              3.4720094056402165e+55,
+              7.658029764370472e+55,
+              5.305571438767843e+44
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0335
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 8.0,
+        "displacement": [
+          1.0,
+          -2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129181,
+          2.8305244335018383e-16,
+          1.9434168431126886e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.000000000000007,
+          -8.647642245359785e-16,
+          -5.352484713364899e-15
+        ],
+        "cond_J": 2.7227831439672023e+32,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.27595543717865,
+          1.807793122461649,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          2185428156030787.8,
+          4503599627370496.0,
+          -25549526270915.53
+        ],
+        "pinv_JtJ_diag": [
+          0.013688627584668829,
+          0.00416851527247403,
+          0.017857142857142853
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 2.8305244335018383e-16,
+            "right_singular_vector": [
+              0.6190973852074704,
+              0.3416407874204612,
+              0.7071067811865475
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 1.9434168431126886e-32,
+            "right_singular_vector": [
+              0.48315303502983964,
+              -0.875535918590125,
+              0.0
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 2.6111068264631763e+28,
+            "cov_diag": [
+              2.227526167596807e+56,
+              4.590352691605792e+56,
+              -2.6041688069733393e+54
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.266277755914404e+19,
+            "cov_diag": [
+              1.3952312300541136e+39,
+              4.248813590068904e+38,
+              1.8201125890610035e+39
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.266277755914404e+19,
+            "cov_diag": [
+              1.3952312300541136e+39,
+              4.248813590068904e+38,
+              1.8201125890610035e+39
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": null,
+        "original_error_vs_true": 0.0248
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 8.0,
+        "displacement": [
+          -2.0,
+          1.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129181,
+          6.288075032699523e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          27.999999999999996,
+          1.39821890357649e-15,
+          -6.595127402630266e-17
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          1.8091641710532766,
+          3.2751984676011783,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.732050807568878,
+          1.634204043630099e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909053e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          436681064061179.75,
+          -140737488355328.0,
+          -68752801883878.44
+        ],
+        "pinv_JtJ_diag": [
+          0.0041748405584475625,
+          0.013682302298695295,
+          0.017857142857142846
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 6.288075032699523e-16,
+            "right_singular_vector": [
+              -0.2694336009444046,
+              0.7854269766417064,
+              0.5572342407332842
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              0.9002832882185471,
+              0.0,
+              0.4353044922286013
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 5.495615965302763e+27,
+            "cov_diag": [
+              4.4564413587958406e+55,
+              -1.4362618749867788e+55,
+              -7.016398352585453e+54
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.268918903625694e+19,
+            "cov_diag": [
+              4.260531005859567e+38,
+              1.3963137599873232e+39,
+              1.8223668605732788e+39
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.268918903625694e+19,
+            "cov_diag": [
+              4.260531005859567e+38,
+              1.3963137599873232e+39,
+              1.8223668605732788e+39
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0248
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 8.0,
+        "displacement": [
+          2.5,
+          0.25
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129182,
+          8.541481022814639e-16,
+          2.6254613155304895e-32
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.000000000000014,
+          6.343277493010864e-16,
+          -1.855573076388766e-15
+        ],
+        "cond_J": 2.0154563279329843e+32,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.8678303693753677,
+          3.6396250424995453,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          1.6342040436300988e-16,
+          0.0
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": "non_finite",
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          6384185583395188.0,
+          -93824992236885.34,
+          -8440687667023.1455
+        ],
+        "pinv_JtJ_diag": [
+          0.0009606244260334012,
+          0.016896518431109453,
+          0.017857142857142846
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 8.541481022814639e-16,
+            "right_singular_vector": [
+              0.05138464578965112,
+              0.7217963083713869,
+              -0.690195412472808
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 2.6254613155304895e-32,
+            "right_singular_vector": [
+              -0.9851203653605669,
+              -0.0768607386795927,
+              -0.1537214773591853
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.9134591274609612e+28,
+            "cov_diag": [
+              3.7159369891420996e+56,
+              -5.461115667843688e+54,
+              -4.912931039671706e+53
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 3.223943376296776e+19,
+            "cov_diag": [
+              5.591347229402668e+37,
+              9.834676170627589e+38,
+              1.0393810893567852e+39
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 3.223943376296776e+19,
+            "cov_diag": [
+              5.591347229402668e+37,
+              9.834676170627589e+38,
+              1.0393810893567852e+39
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0696
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 8.0,
+        "displacement": [
+          -0.5,
+          2.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          3.4041779271465593e-12,
+          4.720362702577569e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          28.0,
+          1.0626427222549724e-17,
+          -1.3228512436514987e-17
+        ],
+        "cond_J": 1.1209949225384182e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.07063629960352687,
+          3.7409905791352003,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688776,
+          3.9349436141093944e-11,
+          7.807148786753239e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 2.2185446375861708e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -9.542361028199624e+17,
+          562949953421312.0,
+          222767596233414.62
+        ],
+        "pinv_JtJ_diag": [
+          8.6262010513336e+22,
+          3.0975098750211863e+19,
+          395664690613957.3
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 3.4041779271465593e-12,
+            "right_singular_vector": [
+              0.9998205052573402,
+              0.018946046601481067,
+              6.771359926903073e-05
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 4.720362702577569e-16,
+            "right_singular_vector": [
+              -0.013444750240889694,
+              0.7069789553275908,
+              0.7071067779443698
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -2.4339162883577213e+44,
+              1.435884742898755e+41,
+              5.682007622521294e+40
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 4.691509977542312e+24,
+            "cov_diag": [
+              2.2002365225381334e+49,
+              7.900643997731206e+45,
+              1.0091996439533403e+41
+            ],
+            "truncated_singular_values": 1
+          },
+          "svd_rank_truncated": {
+            "centre_std": 4.691509977542312e+24,
+            "cov_diag": [
+              2.2002365225381334e+49,
+              7.900643997731206e+45,
+              1.0091996439533403e+41
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0449
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 12.0,
+        "displacement": [
+          2.0,
+          2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.0990195135927845,
+          5.300305408975571e-09,
+          5.182315280508044e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          26.0,
+          4.463879021847433e-16,
+          -3.555012371135194e-15
+        ],
+        "cond_J": 9839269202264564.0,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          1.1008752159365836,
+          3.4333764371150126,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.7320508075688772,
+          3.949921826387729e-09,
+          1.758441681185566e-16
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 9849918971444672.0,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          2677589179927394.0,
+          -140737488355328.0,
+          -115083188960171.38
+        ],
+        "pinv_JtJ_diag": [
+          3.2277336634042176e+16,
+          3318418484893330.0,
+          55.30377724973097
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 5.300305408975571e-09,
+            "right_singular_vector": [
+              0.9522472796585174,
+              0.30532788667750577,
+              3.940966747384422e-08
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 5.182315280508044e-16,
+            "right_singular_vector": [
+              -0.21589944569114794,
+              0.6733405003044569,
+              0.7071067811865466
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.3634275869029647e+25,
+            "cov_diag": [
+              1.962063325307744e+50,
+              -1.0312854057970256e+49,
+              -8.432977923235264e+48
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 5.107209145523541e+25,
+            "cov_diag": [
+              2.365193993276576e+51,
+              2.4316453233535417e+50,
+              4.052507901739739e+36
+            ],
+            "truncated_singular_values": 1
+          },
+          "svd_rank_truncated": {
+            "centre_std": 5.107209145523541e+25,
+            "cov_diag": [
+              2.365193993276576e+51,
+              2.4316453233535417e+50,
+              4.052507901739739e+36
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0029
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 12.0,
+        "displacement": [
+          -2.0,
+          -2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 13,
+        "n": 3,
+        "singular_values": [
+          5.099019513592785,
+          9.763347357735122e-09,
+          5.207625482053685e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          26.0,
+          1.7763568394002505e-15,
+          9.71445146547012e-17
+        ],
+        "cond_J": 9791448196812206.0,
+        "cond_JtJ": 2.676424921408752e+17,
+        "col_norms": [
+          0.28931183481401584,
+          3.5939252443862197,
+          3.605551275463989
+        ],
+        "scaled_singular_values": [
+          1.732050807568877,
+          2.7554718022659664e-08,
+          9.559759859049107e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 1.81181413875093e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          1.1225229960664018e+16,
+          562949953421312.0,
+          633409098564396.4
+        ],
+        "pinv_JtJ_diag": [
+          1.042310812979164e+16,
+          67544781426319.586,
+          5.01068856626962
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 9.763347357735122e-09,
+            "right_singular_vector": [
+              0.996775517389642,
+              0.08024068751332417,
+              2.181285149033263e-08
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 5.207625482053685e-16,
+            "right_singular_vector": [
+              -0.05673874964202298,
+              0.7048267264293117,
+              0.7071067811865475
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 1.493065266426971e+25,
+            "cov_diag": [
+              2.1227853225780415e+50,
+              1.0645856723260063e+49,
+              1.197829837189679e+49
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 1.4084994246112545e+25,
+            "cov_diag": [
+              1.971097343315068e+50,
+              1.2773285815166627e+48,
+              9.475633177903787e+34
+            ],
+            "truncated_singular_values": 1
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.4084994246112545e+25,
+            "cov_diag": [
+              1.971097343315068e+50,
+              1.2773285815166627e+48,
+              9.475633177903787e+34
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": null,
+        "original_error_vs_true": 0.0049
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 12.0,
+        "displacement": [
+          1.0,
+          -2.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129181,
+          8.699764675972024e-16,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          27.99999999999999,
+          -1.5153104180394042e-16,
+          -3.6232272419216076e-15
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          0.8336083601768366,
+          3.6476152623108833,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688776,
+          1.6342040436300988e-16,
+          1.232595164407831e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 1.4052065573379054e+32,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -1769214398878186.2,
+          62549994824590.23,
+          -433774222124768.06
+        ],
+        "pinv_JtJ_diag": [
+          0.0008863557374447886,
+          0.016970787119698086,
+          0.017857142857142846
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 8.699764675972024e-16,
+            "right_singular_vector": [
+              0.14990244264243038,
+              -0.7244432073312951,
+              0.6728382398774457
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.9760693095479331,
+              -2.7755575615628914e-17,
+              0.21745965823255864
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -5.9539055144127545e+56,
+              2.1049837676471374e+55,
+              -1.4597726170193688e+56
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 7.752052817108987e+19,
+            "cov_diag": [
+              2.9828370808253075e+38,
+              5.711148579842207e+39,
+              6.009432287924728e+39
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 7.752052817108987e+19,
+            "cov_diag": [
+              2.9828370808253075e+38,
+              5.711148579842207e+39,
+              6.009432287924728e+39
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 2.3525815344410853e+28,
+        "original_error_vs_true": 0.0393
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 12.0,
+        "displacement": [
+          -2.0,
+          1.0
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.2915026221291805,
+          9.883446339709704e-17,
+          0.0
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.0,
+          1.7763568394002505e-15,
+          8.881784197001252e-16
+        ],
+        "cond_J": "non_finite",
+        "cond_JtJ": 3.152519739159347e+16,
+        "col_norms": [
+          3.648367585416309,
+          0.8303095577455278,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688779,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909053e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          79870874378390.2,
+          -6755399441055744.0,
+          -636924429913049.6
+        ],
+        "pinv_JtJ_diag": [
+          0.016977788314179117,
+          0.0008793545429637422,
+          0.017857142857142863
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 9.883446339709704e-17,
+            "right_singular_vector": [
+              0.1095453885843256,
+              -0.9876123089537794,
+              0.1123464954633383
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 0.0,
+            "right_singular_vector": [
+              -0.7159760715574887,
+              1.1102230246251565e-16,
+              0.6981248204705991
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              2.680020298997151e+55,
+              -2.2667346226976788e+57,
+              -2.1371625318728173e+56
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 7.74071020617922e+19,
+            "cov_diag": [
+              5.696797195247348e+39,
+              2.9506225435736745e+38,
+              5.991859449604717e+39
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 7.74071020617922e+19,
+            "cov_diag": [
+              5.696797195247348e+39,
+              2.9506225435736745e+38,
+              5.991859449604717e+39
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": false,
+        "original_centre_std": 4.159218369291057e+28,
+        "original_error_vs_true": 0.0393
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 12.0,
+        "displacement": [
+          2.5,
+          0.25
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 15,
+        "n": 3,
+        "singular_values": [
+          5.477225575051662,
+          7.557570222337952e-13,
+          2.1814783669725398e-16
+        ],
+        "rank": 2,
+        "eigenvalues_JtJ": [
+          30.0,
+          1.4521707607464604e-15,
+          -4.116706019846837e-15
+        ],
+        "cond_J": 2.5107861063288776e+16,
+        "cond_JtJ": "non_finite",
+        "col_norms": [
+          3.7695038437632555,
+          0.8892922870766619,
+          3.872983346207417
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          6.948954648328804e-13,
+          8.856281179699803e-17
+        ],
+        "scaled_rank": 2,
+        "scaled_cond_J": 1.9557314999653024e+16,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -369881039527301.75,
+          -3002399751580330.5,
+          -268810529872440.38
+        ],
+        "pinv_JtJ_diag": [
+          0.015787954697939945,
+          0.000878711968726712,
+          0.016666666666666656
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 7.557570222337952e-13,
+            "right_singular_vector": [
+              0.22954730169307702,
+              0.9732975041320292,
+              -6.881707826167371e-05
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 2.1814783669725398e-16,
+            "right_singular_vector": [
+              0.6882364385494485,
+              -0.16226709274699358,
+              0.7071067778378382
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -5.0940323384370856e+42,
+              -4.1349298269009454e+43,
+              -3.702080901017762e+42
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 15150403128357.246,
+            "cov_diag": [
+              2.174330208757551e+26,
+              1.2101694075981937e+25,
+              2.29534714951737e+26
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 1.5528075066264576e+26,
+            "cov_diag": [
+              1.270514511645301e+51,
+              2.284159701470946e+52,
+              1.1418990346673687e+44
+            ],
+            "rank_used": 2
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.02
+      }
+    },
+    {
+      "profile": {
+        "tag": "derivation_holdout",
+        "L": 12.0,
+        "displacement": [
+          -0.5,
+          2.5
+        ]
+      },
+      "diagnosis": {
+        "valid": true,
+        "m": 14,
+        "n": 3,
+        "singular_values": [
+          5.291502622129181,
+          8.495438227144139e-16,
+          7.288742919259349e-33
+        ],
+        "rank": 1,
+        "eigenvalues_JtJ": [
+          28.000000000000014,
+          5.3366985285388004e-15,
+          2.70664591809988e-17
+        ],
+        "cond_J": 7.259828863146242e+32,
+        "cond_JtJ": 1.0344906887435272e+18,
+        "col_norms": [
+          0.23962628728992774,
+          3.7339763312639844,
+          3.7416573867739413
+        ],
+        "scaled_singular_values": [
+          1.7320508075688774,
+          1.6342040436300986e-16,
+          6.038458424442251e-32
+        ],
+        "scaled_rank": 1,
+        "scaled_cond_J": 2.868365873909052e+31,
+        "direct_inverse_ok": true,
+        "cov_direct_diag": [
+          -1.3122160504679606e+16,
+          -79164837199872.0,
+          107217948004787.5
+        ],
+        "pinv_JtJ_diag": [
+          7.324076219433034e-05,
+          0.017783902094948536,
+          0.017857142857142853
+        ],
+        "weak_parameter_directions": [
+          {
+            "singular_value": 8.495438227144139e-16,
+            "right_singular_vector": [
+              0.015026222423115899,
+              -0.7082340260119468,
+              -0.7058178072552435
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          },
+          {
+            "singular_value": 7.288742919259349e-33,
+            "right_singular_vector": [
+              -0.9988610870878142,
+              0.021337894468528074,
+              -0.042675788937056106
+            ],
+            "parameter_names": [
+              "cx",
+              "cy",
+              "r"
+            ]
+          }
+        ],
+        "param_names": [
+          "cx",
+          "cy",
+          "r"
+        ],
+        "cov_methods": {
+          "direct": {
+            "centre_std": 0.0,
+            "cov_diag": [
+              -4.921399228404921e+57,
+              -2.969036757120232e+55,
+              4.021154339590237e+55
+            ]
+          },
+          "svd_pseudoinverse": {
+            "centre_std": 8.183660647079384e+19,
+            "cov_diag": [
+              2.746857351900425e+37,
+              6.669761585136573e+39,
+              6.697230158655572e+39
+            ],
+            "truncated_singular_values": 2
+          },
+          "svd_rank_truncated": {
+            "centre_std": 8.183660647079384e+19,
+            "cov_diag": [
+              2.746857351900425e+37,
+              6.669761585136573e+39,
+              6.697230158655572e+39
+            ],
+            "rank_used": 1
+          }
+        },
+        "original_gate_accept": true,
+        "original_centre_std": 0.0,
+        "original_error_vs_true": 0.0478
+      }
+    }
+  ]
+}

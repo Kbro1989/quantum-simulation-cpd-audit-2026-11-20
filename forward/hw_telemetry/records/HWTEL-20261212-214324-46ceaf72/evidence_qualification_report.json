@@ -1,0 +1,42 @@
+{
+  "run_id": "HWTEL-20261212-214324-46ceaf72",
+  "date": "2026-12-12T21:44:38.382994+00:00",
+  "total_phase_samples": 22,
+  "evidence_classification": {
+    "OBSERVED": 88,
+    "SAMPLED": 22,
+    "DERIVED": 22,
+    "UNSUPPORTED": 0,
+    "INDEPENDENTLY_VERIFIED": 22
+  },
+  "cross_verification_results": {
+    "gpu_identity_verified": 22,
+    "total_checked": 22
+  },
+  "derived_metrics_sample": {
+    "power_draw_w": 13.02,
+    "memory_used_mb": 1745.0,
+    "memory_utilization_pct": 28.401692708333332,
+    "gpu_utilization_pct": 18.0,
+    "cpu_load_pct": 7
+  },
+  "solver_correlation": {
+    "status": "NOT_ESTABLISHED",
+    "reason": "no solver_correlation/correlation.json present; telemetry not time-aligned to solver execution in this run",
+    "cpu_total_sec": null,
+    "cpu_avg_step_sec": null,
+    "gpu_total_sec": null,
+    "gpu_avg_step_sec": null,
+    "speedup": null
+  },
+  "phase_sample_counts": {
+    "idle_baseline": 4,
+    "cpu_workload": 8,
+    "gpu_workload": 6,
+    "cooldown": 4
+  },
+  "total_samples": 22,
+  "producer": "qualify_evidence",
+  "script_sha256": "0b39c8dec0eb23e629a396e4ee0d4e4e118192f8a31b9b869dd27c62191c72f4",
+  "produced_at_utc": "2026-12-12T21:44:38.386158+00:00"
+}

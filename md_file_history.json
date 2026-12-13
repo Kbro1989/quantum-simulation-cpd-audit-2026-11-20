@@ -1,0 +1,828 @@
+[
+  {
+    "path": "CUSTOM-INSTRUCTIONS.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "cpd_backend_independence_audit.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_consumer_inventory.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_detached_inventory.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "8ff638c72395fa58eae34d046264d1925eb61464",
+    "last_date": "2026-12-08 11:18:49 -0600"
+  },
+  {
+    "path": "cpd_domain_variable_evidence_matrix.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "cpd_final_audit.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_independent_physics_validation.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_mathematical_validation_report.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_physics_validation_matrix.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_producer_authenticity_audit.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "f4fc14fc40bf7eb4d4400c70acd23357a15dffe1",
+    "last_date": "2026-12-08 21:56:44 -0600"
+  },
+  {
+    "path": "cpd_producer_inventory.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_rasidi_kingwen_lineage_2026-11-22.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "f4fc14fc40bf7eb4d4400c70acd23357a15dffe1",
+    "last_date": "2026-12-08 21:56:44 -0600"
+  },
+  {
+    "path": "cpd_remediation_plan.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "8120eccd4fb4737a0417ad33ce1ba95071774bc4",
+    "last_date": "2026-12-08 21:57:44 -0600"
+  },
+  {
+    "path": "cpd_schauberger_research_atlas_2026-11-22.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_solver_api_contract.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_solver_fix_evidence.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_solver_lifecycle_audit.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_solver_usage_audit.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_vortex_provenance_2026-11-22.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6db90df0fdbb3309d9c8f33e23b489e1f31d33c8",
+    "last_date": "2026-11-22 03:24:47 -0600"
+  },
+  {
+    "path": "evidence/_refs.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/README.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "b17836bdcfd87201158d83fc16f351066788f9a6",
+    "last_date": "2026-11-22 21:46:33 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_printed_math_recovery_2026-11-22.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "1f75a65bb63c38939a6a9582de8b561f3f5ac796",
+    "last_date": "2026-11-22 01:12:01 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_reconstruction_report.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "b17836bdcfd87201158d83fc16f351066788f9a6",
+    "last_date": "2026-11-22 21:46:33 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/08934dd2cd.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/29570614a4.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "b17836bdcfd87201158d83fc16f351066788f9a6",
+    "last_date": "2026-11-22 21:46:33 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/456a21e654.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/46ab54e425.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/667aad42ae.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/8960ab9db4.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/a209c26d9c.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/ad001f5397.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/ad421afec0.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/c6a8f4c65d.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_temporal_content_diffs/d0c815fcb7.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/ia-knowledge-base/README.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/ia-knowledge-base/SKILL.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/ia-knowledge-base/USAGE_NOTE.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "8ff638c72395fa58eae34d046264d1925eb61464",
+    "last_date": "2026-12-08 11:18:49 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/ia-knowledge-base/bots_automated_access.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/ia-knowledge-base/save_page_now.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/ia-knowledge-base/wayback_availability.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/ia-knowledge-base/wayback_cdx.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/pks_ei-kurve_extracted_text.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/pks_patent_inventory_extracted.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/pks_viktor_biography_extracted.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "schauberger_sources_2026-11-22/pks_walter_biography_extracted.md",
+    "first_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "first_date": "2026-11-22 00:49:40 -0600",
+    "last_commit": "6734d5ae8fe9f0838a4afde5b9ebe5ff0a8c6022",
+    "last_date": "2026-11-22 00:49:40 -0600"
+  },
+  {
+    "path": "README.md",
+    "first_commit": "1f75a65bb63c38939a6a9582de8b561f3f5ac796",
+    "first_date": "2026-11-22 01:12:01 -0600",
+    "last_commit": "8120eccd4fb4737a0417ad33ce1ba95071774bc4",
+    "last_date": "2026-12-08 21:57:44 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_detector_v3_2026-11-22.md",
+    "first_commit": "1f75a65bb63c38939a6a9582de8b561f3f5ac796",
+    "first_date": "2026-11-22 01:12:01 -0600",
+    "last_commit": "1f75a65bb63c38939a6a9582de8b561f3f5ac796",
+    "last_date": "2026-11-22 01:12:01 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_regularized_2026-11-22.md",
+    "first_commit": "0848997654b5014ddfd1fa409ba019f2134b52d7",
+    "first_date": "2026-11-22 01:42:34 -0600",
+    "last_commit": "0848997654b5014ddfd1fa409ba019f2134b52d7",
+    "last_date": "2026-11-22 01:42:34 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_gate1_d3_2026-11-22.md",
+    "first_commit": "b7b33915b3c3f70dad3ebe9ad6f4a59d06786985",
+    "first_date": "2026-11-22 01:52:17 -0600",
+    "last_commit": "b7b33915b3c3f70dad3ebe9ad6f4a59d06786985",
+    "last_date": "2026-11-22 01:52:17 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_d3_remediation_2026-11-22.md",
+    "first_commit": "895bec221a61a79122a2ffa601335d4cedb27a19",
+    "first_date": "2026-11-22 02:15:17 -0600",
+    "last_commit": "895bec221a61a79122a2ffa601335d4cedb27a19",
+    "last_date": "2026-11-22 02:15:17 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_d3_remediation_v2_2026-11-22.md",
+    "first_commit": "7938fd7f043987c1701ed46127bfd22530af3f97",
+    "first_date": "2026-11-22 02:30:42 -0600",
+    "last_commit": "7938fd7f043987c1701ed46127bfd22530af3f97",
+    "last_date": "2026-11-22 02:30:42 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_d3_remediation_v3_2026-11-22.md",
+    "first_commit": "9e06858b7420d8f9202739f906c9ce41fa66382d",
+    "first_date": "2026-11-22 02:39:47 -0600",
+    "last_commit": "9e06858b7420d8f9202739f906c9ce41fa66382d",
+    "last_date": "2026-11-22 02:39:47 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_d3_remediation_v4_2026-11-22.md",
+    "first_commit": "2a55c5a2199e7080186b96af7d1024262ba7c9d4",
+    "first_date": "2026-11-22 02:57:43 -0600",
+    "last_commit": "2a55c5a2199e7080186b96af7d1024262ba7c9d4",
+    "last_date": "2026-11-22 02:57:43 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_vortex_gate_derivation_2026-11-22.md",
+    "first_commit": "6db90df0fdbb3309d9c8f33e23b489e1f31d33c8",
+    "first_date": "2026-11-22 03:24:47 -0600",
+    "last_commit": "6db90df0fdbb3309d9c8f33e23b489e1f31d33c8",
+    "last_date": "2026-11-22 03:24:47 -0600"
+  },
+  {
+    "path": "pks_research_index/pks_citation_index.md",
+    "first_commit": "1a4132aa8a3268ee0f4ecbe46cfe565cafc6108a",
+    "first_date": "2026-11-22 04:01:27 -0600",
+    "last_commit": "c708ff897befad48e12aa9dd90802ebba5042240",
+    "last_date": "2026-11-22 04:11:01 -0600"
+  },
+  {
+    "path": "CPD_CROSS_REFERENCE_INDEX.md",
+    "first_commit": "b17836bdcfd87201158d83fc16f351066788f9a6",
+    "first_date": "2026-11-22 21:46:33 -0600",
+    "last_commit": "8120eccd4fb4737a0417ad33ce1ba95071774bc4",
+    "last_date": "2026-12-08 21:57:44 -0600"
+  },
+  {
+    "path": "MULTI_ENVIRONMENT_EXECUTION_CONTRACT.md",
+    "first_commit": "d9cd130b0c0c041bb59fae45ca6fcb477a48248d",
+    "first_date": "2026-11-29 19:16:49 -0600",
+    "last_commit": "d9cd130b0c0c041bb59fae45ca6fcb477a48248d",
+    "last_date": "2026-11-29 19:16:49 -0600"
+  },
+  {
+    "path": "environment_contract.md",
+    "first_commit": "d9cd130b0c0c041bb59fae45ca6fcb477a48248d",
+    "first_date": "2026-11-29 19:16:49 -0600",
+    "last_commit": "d9cd130b0c0c041bb59fae45ca6fcb477a48248d",
+    "last_date": "2026-11-29 19:16:49 -0600"
+  },
+  {
+    "path": "environment_qualification_matrix_2026-11-29.md",
+    "first_commit": "d9cd130b0c0c041bb59fae45ca6fcb477a48248d",
+    "first_date": "2026-11-29 19:16:49 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_artifact_recovery_and_pipeline_readiness_assessment.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_d273_energy_reconciliation.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_domain_certification_matrix.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_evidence_classification_corrected.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_phase2_revised_assessment.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_phase35_1_audit_report_2026-11-28.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_phase35_acceptance_criteria.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_pipeline_blueprint_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "8120eccd4fb4737a0417ad33ce1ba95071774bc4",
+    "last_date": "2026-12-08 21:57:44 -0600"
+  },
+  {
+    "path": "cpd_progression_audit_execution_verified_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_progression_audit_report_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_stage1_cpd_v1_reproduction_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_stage1_cupy_conditional_failures_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_stage1_qualifications_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_stage1_remediation_evidence_cpd_p0_1_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_v1_b_mechanism_isolated_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_v1_nested_contour_surface_2026-11-24.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_vortex_fluid_vs_quantum_comparison_2026-11-23.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "cpd_web2_environment_qualification.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "f4fc14fc40bf7eb4d4400c70acd23357a15dffe1",
+    "last_date": "2026-12-08 21:56:44 -0600"
+  },
+  {
+    "path": "scripts/independent_verification_report.md",
+    "first_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "first_date": "2026-11-29 19:19:52 -0600",
+    "last_commit": "67b981519cedc0070d7da1fe8c1360a7df60f7bd",
+    "last_date": "2026-11-29 19:19:52 -0600"
+  },
+  {
+    "path": "STAGE1_STAGE2_CROSSREFERENCE.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "8120eccd4fb4737a0417ad33ce1ba95071774bc4",
+    "last_date": "2026-12-08 21:57:44 -0600"
+  },
+  {
+    "path": "STAGE1_capability_dependency_matrix.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "8120eccd4fb4737a0417ad33ce1ba95071774bc4",
+    "last_date": "2026-12-08 21:57:44 -0600"
+  },
+  {
+    "path": "TEST_CLASSIFICATION_R9.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "census_reconciliation_2026-11-29.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "gate_0_readiness_audit.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "literature_gpe_benchmarks/BENCHMARK_SPEC.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "8ff638c72395fa58eae34d046264d1925eb61464",
+    "last_date": "2026-12-08 11:18:49 -0600"
+  },
+  {
+    "path": "p3_execution_audit_report_2026-11-26.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "phase37_g2_acceptance_report.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "phase38_attribution_report.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "0480d2fff18bb0d2142d058daaf28fb7c4e00dc5",
+    "last_date": "2026-12-08 03:29:23 -0600"
+  },
+  {
+    "path": "phase39_vortex_line_report.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "quantum-simulation-audit-provSKILL.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "references/date_reconciliation_2026-11-26.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "references/reconciled_markdown_inventory_2026-11-26.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "f4fc14fc40bf7eb4d4400c70acd23357a15dffe1",
+    "last_date": "2026-12-08 21:56:44 -0600"
+  },
+  {
+    "path": "source_level_evidence_audit.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "usage_registry_schema.md",
+    "first_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "first_date": "2026-11-29 19:20:57 -0600",
+    "last_commit": "19fadbf20009202b52393a7710a40396d8e7329f",
+    "last_date": "2026-11-29 19:20:57 -0600"
+  },
+  {
+    "path": "cdp_artifact_classification_forensics.md",
+    "first_commit": "299c8ecc748a0bfb0e43c846c052aeb1b59ca707",
+    "first_date": "2026-12-08 03:26:15 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "implementation_plan.md",
+    "first_commit": "299c8ecc748a0bfb0e43c846c052aeb1b59ca707",
+    "first_date": "2026-12-08 03:26:15 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "cpd_mock_fixture_forensics.md",
+    "first_commit": "8ff638c72395fa58eae34d046264d1925eb61464",
+    "first_date": "2026-12-08 11:18:49 -0600",
+    "last_commit": "8ff638c72395fa58eae34d046264d1925eb61464",
+    "last_date": "2026-12-08 11:18:49 -0600"
+  },
+  {
+    "path": "benchmarks/manifest_integrity_audit_report_2026-11-26.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/PRIORITY2_PROFILING_PROTOCOL.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/audit_priority2_deliverables_2026-11-26.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/cuda12_runtime_verification_record_2026-11-26.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/clock_state_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/crossover_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/experiment_a_summary_2026-11-26.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/independent_physics_validation_matrix.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/independent_physics_validation_matrix_v2.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/pre_experiment_d_audit_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/priority2_methodology_comparison.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority2/reports/remediation_acceptance_spec.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/priority3/priority3_dependency_compatibility_report_2026-11-25.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "8ff638c72395fa58eae34d046264d1925eb61464",
+    "last_date": "2026-12-08 11:18:49 -0600"
+  },
+  {
+    "path": "benchmarks/priority3/priority3_execution_audit_report_2026-11-25.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "benchmarks/reconciliation_audit_report_2026-11-26.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "834a6d2b7b72b8c78e681085bd4d7313c7723672",
+    "last_date": "2026-12-08 03:28:01 -0600"
+  },
+  {
+    "path": "benchmarks/results_g9k_reconciliation.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/results_g9l_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/results_g9m_audit_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/results_g9n_audit_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/results_g9o_audit_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "benchmarks/validation_report.md",
+    "first_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "first_date": "2026-12-08 12:18:55 -0600",
+    "last_commit": "6a243ad888b42d43db6eadbeca841f9ec0efe8d4",
+    "last_date": "2026-12-08 12:18:55 -0600"
+  },
+  {
+    "path": "ALL-FILES.md",
+    "first_commit": "06a4cac1ddfc3de0e353601d82eb5486b6899b70",
+    "first_date": "2026-12-08 22:11:51 -0600",
+    "last_commit": "06a4cac1ddfc3de0e353601d82eb5486b6899b70",
+    "last_date": "2026-12-08 22:11:51 -0600"
+  }
+]

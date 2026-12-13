@@ -1,0 +1,162 @@
+{
+  "pin_id": "VORTEX_GATE_INPUT_PIN_2026-12-11",
+  "date": "2026-12-11",
+  "scope": "Inputs for the vortex gate derivation (L = 6, 8, 12 development observations and its holdout).",
+  "status": "PINNED \u2014 consumption-locked for the next experiment",
+  "rule": "The next vortex-gate experiment must consume exactly the inputs listed here, unmodified. Any change to a pinned input, threshold, grid rule, or profile set requires a new pin (new pin_id) and re-recording of the derivation output. The previous derivation output may not be reused with substituted inputs.",
+  "pinned_constants": {
+    "estimator": {
+      "source": "cpd_vortex_d3_remediation_v4_2026-11-22.py",
+      "SIGMA": 1.0,
+      "R_LOOP": 2.0,
+      "ANGLES": {
+        "n": 36,
+        "first": 0,
+        "last": 350,
+        "step": 10
+      },
+      "GRIDS": [
+        48,
+        64
+      ],
+      "DTS": [
+        0.005,
+        0.0025
+      ],
+      "TIME_FRAMES": [
+        0,
+        100,
+        200
+      ],
+      "DEV_PROFILES": [
+        [
+          1.5,
+          -1.0
+        ],
+        [
+          -2.0,
+          1.5
+        ],
+        [
+          0.0,
+          2.5
+        ],
+        [
+          2.25,
+          0.75
+        ],
+        [
+          -1.25,
+          -2.25
+        ],
+        [
+          0.75,
+          -2.75
+        ],
+        [
+          -2.75,
+          -0.75
+        ]
+      ],
+      "RESERVED_HOLDOUT_PROFILES_FINAL_VALIDATION_ONLY": [
+        [
+          1.75,
+          2.25
+        ],
+        [
+          -2.5,
+          -1.75
+        ],
+        [
+          2.75,
+          -2.25
+        ],
+        [
+          -1.75,
+          2.75
+        ],
+        [
+          0.5,
+          1.25
+        ]
+      ],
+      "note": "The 5 reserved holdout profiles are NOT consumed by the derivation script (per its docstring: reserved for final validation). They are pinned here only so they cannot be substituted accidentally."
+    },
+    "gate_derivation": {
+      "source": "cpd_vortex_gate_derivation_2026-11-22.py",
+      "DX_TARGET": 0.1875,
+      "domains_L": [
+        6.0,
+        8.0,
+        12.0
+      ],
+      "N_rule": "N = max(8, int(round(2*L/DX_TARGET)))",
+      "gate_thresholds": {
+        "min_coverage": 0.9,
+        "max_gap_deg": 40.0,
+        "max_centre_std": 0.25
+      },
+      "holdout_profiles_used": [
+        [
+          2.0,
+          2.0
+        ],
+        [
+          -2.0,
+          -2.0
+        ],
+        [
+          1.0,
+          -2.0
+        ],
+        [
+          -2.0,
+          1.0
+        ],
+        [
+          2.5,
+          0.25
+        ],
+        [
+          -0.5,
+          2.5
+        ]
+      ],
+      "note": "This is a second, distinct holdout set (6 profiles x 3 L = 18 observations), not the v4 reserved set."
+    }
+  },
+  "inputs": [
+    {
+      "id": "estimator_v4",
+      "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\cpd_vortex_d3_remediation_v4_2026-11-22.py",
+      "sha256": "0b108d82e7ad83b098f34149494cd8943c80ee7c3d00708006ba629247edca69",
+      "bytes": 13686,
+      "role": "frozen estimator + development/reserved profile constants"
+    },
+    {
+      "id": "gate_derivation",
+      "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\cpd_vortex_gate_derivation_2026-11-22.py",
+      "sha256": "c1aec197c4b007f6f851917739092186c3c4d1728da0a9a634b7aaf3c9cf0605",
+      "bytes": 11152,
+      "role": "gate implementation, thresholds, N rule, holdout set used"
+    },
+    {
+      "id": "gate_output_json",
+      "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\pks_research_index\\quantum_vortex_gate_derivation.json",
+      "sha256": "966404b0ac3797a5aa5918312ca1f38d0968bd152978ff8eb181539438398595",
+      "bytes": 29184,
+      "role": "prior derivation output (21 development + 18 holdout observations)"
+    }
+  ],
+  "recorded_hashes_reverified": {
+    "json_frozen_estimator_sha256": "0b108d82e7ad83b098f34149494cd8943c80ee7c3d00708006ba629247edca69",
+    "json_gate_implementation_sha256": "c1aec197c4b007f6f851917739092186c3c4d1728da0a9a634b7aaf3c9cf0605",
+    "match_current_files": true
+  },
+  "observations_preserved_not_corrected": [
+    "Two development entries carry centre_std of 4.693455336382251e+24 and 8.104665339700253e+26 (numerical degeneracy in the Gauss-Newton covariance), both with gate_accept=false. Preserved as-is; not corrected, not re-fit."
+  ],
+  "holdout_sets_distinct": true,
+  "holdout_note": "Do not merge the v4 reserved 5-profile set with the derivation 6-profile set. They answer different questions and must never be reported as one holdout.",
+  "verification_command": "sha256sum <paths above>  (or: python -c \"import hashlib;print(hashlib.sha256(open(p,'rb').read()).hexdigest())\")"
+}

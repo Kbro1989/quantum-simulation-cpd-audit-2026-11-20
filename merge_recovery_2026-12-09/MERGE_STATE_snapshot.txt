@@ -1,0 +1,26 @@
+MERGE STATE SNAPSHOT (read-only capture)
+captured: 2026-12-09
+
+HEAD          : 06a4cac1ddfc3de0e353601d82eb5486b6899b70
+MERGE_HEAD    : df55185ce2c67ae2e4a3d28a89441f8d4df1a52f
+merge base    : 124e5e6cda29db5d096d949d009be1861ea6377f
+MERGE_MSG     : 'Update LICENSE'
+
+git status --short:
+M ALL-FILES.md
+DU LICENSE
+?? gpu_execution_path_trace_2026-12-09.md
+?? merge_recovery_2026-12-09/
+?? phantom_artifact_warning_index_2026-12-09.md
+?? recovered_producer_reproduction_report.md
+?? reproduction_amendment_addendum.md
+?? task_register_2026-12-09.md
+
+index stages for LICENSE:
+100644 17456c868c2531cb4c559bd79fe0e831a71388d5 1	LICENSE
+100644 85c9c8f17a1ed121ae9e5308a98048081e43583f 3	LICENSE
+
+LICENSE in HEAD: False
+LICENSE in MERGE_HEAD: True
+
+No git command in this capture modified the index, worktree, or refs.

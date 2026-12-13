@@ -1,0 +1,306 @@
+{
+  "artifact": "recovery_manifest_26",
+  "date": "2026-12-09",
+  "scope": "Paths that existed in some commit on main, are absent at HEAD, exist in both origin/main and backup-pre-rebase-20261208, and are not in the production repo.",
+  "repo": {
+    "head": "06a4cac1ddfc3de0e353601d82eb5486b6899b70",
+    "merge_head": "df55185ce2c67ae2e4a3d28a89441f8d4df1a52f",
+    "merge_base": "124e5e6cda29db5d096d949d009be1861ea6377f"
+  },
+  "counts": {
+    "selected": 26,
+    "sources_identical": 25,
+    "sources_divergent": 1
+  },
+  "divergent_paths": [
+    "tests/test_usage_acceptance.py"
+  ],
+  "entries": [
+    {
+      "path": "README_MAIN_REPO_backup.md",
+      "bytes": 35343,
+      "origin_main_sha256": "fe73e782e8c94b6dd1ea7b5f99ef45ad8d263d25c366c899ef4d2d71b5217cd6",
+      "backup_sha256": "fe73e782e8c94b6dd1ea7b5f99ef45ad8d263d25c366c899ef4d2d71b5217cd6",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/def002_baseline.json",
+      "bytes": 3200,
+      "origin_main_sha256": "3ae8b8f93335df9f48e7e889bc39a2d84baa96c0921a086f13359cf38dd1fe6c",
+      "backup_sha256": "3ae8b8f93335df9f48e7e889bc39a2d84baa96c0921a086f13359cf38dd1fe6c",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/def002_baseline.md",
+      "bytes": 2735,
+      "origin_main_sha256": "1f948ca6247df085595d751bfc3876eb51eb365328ea30ce2c4290d945a13b89",
+      "backup_sha256": "1f948ca6247df085595d751bfc3876eb51eb365328ea30ce2c4290d945a13b89",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/def002_test_pattern.md",
+      "bytes": 4297,
+      "origin_main_sha256": "3088fbb260aa8a02f4260796c5573293588aa1cef9c69ac7042a7a573a739bc3",
+      "backup_sha256": "3088fbb260aa8a02f4260796c5573293588aa1cef9c69ac7042a7a573a739bc3",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/def002_verification_status.md",
+      "bytes": 4158,
+      "origin_main_sha256": "ec910edb38522eb42387085296ee878c51c5fdd714cfc2a7d4de7e50e6b51de0",
+      "backup_sha256": "ec910edb38522eb42387085296ee878c51c5fdd714cfc2a7d4de7e50e6b51de0",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/environment_matrix_2026-11-30.json",
+      "bytes": 2730,
+      "origin_main_sha256": "b6c8825f3ff169c111a3bbb1dbc9decb054a34ad2a077654e5f790207976c251",
+      "backup_sha256": "b6c8825f3ff169c111a3bbb1dbc9decb054a34ad2a077654e5f790207976c251",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/execution_reality_audit_2026-11-30.json",
+      "bytes": 4453,
+      "origin_main_sha256": "5eaa83414feed723a421474f246fca0167f3bbcfedbf7882f59afaa4ed99380a",
+      "backup_sha256": "5eaa83414feed723a421474f246fca0167f3bbcfedbf7882f59afaa4ed99380a",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/existing_test_coverage_map.md",
+      "bytes": 18755,
+      "origin_main_sha256": "b29b5df94ab0d997a1c3f59dccc9d7c5221afed31e525d026cdea05fdc286f2c",
+      "backup_sha256": "b29b5df94ab0d997a1c3f59dccc9d7c5221afed31e525d026cdea05fdc286f2c",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/manifest_reconciliation/combined_asset_integrity_report.json",
+      "bytes": 5664,
+      "origin_main_sha256": "f397a96d73ea58c8fbac2e5d2e13fc0a5daf72fe640359a4803383dc24b0be48",
+      "backup_sha256": "f397a96d73ea58c8fbac2e5d2e13fc0a5daf72fe640359a4803383dc24b0be48",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/manifest_reconciliation/manifest_reconciliation_report.json",
+      "bytes": 5513,
+      "origin_main_sha256": "0df5dcd4c9805fc6aa76f927c68f20a4bb7aaaf67cde63c021d30431b6c92505",
+      "backup_sha256": "0df5dcd4c9805fc6aa76f927c68f20a4bb7aaaf67cde63c021d30431b6c92505",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/manifest_reconciliation/manifest_reconciliation_report.md",
+      "bytes": 2957,
+      "origin_main_sha256": "3795a61579e2ca1a7b966052330d351a087aa54b2a5a24a21a1b9898a50e1c29",
+      "backup_sha256": "3795a61579e2ca1a7b966052330d351a087aa54b2a5a24a21a1b9898a50e1c29",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/manifest_reconciliation/qc_manifest_candidate_corrected.json",
+      "bytes": 8849,
+      "origin_main_sha256": "7ba541eb69f6a57e8d969f9ad28aebc1cdabac33bbc6d1ac26a222231861f91f",
+      "backup_sha256": "7ba541eb69f6a57e8d969f9ad28aebc1cdabac33bbc6d1ac26a222231861f91f",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/phase33_1_lineage_evidence_closure.json",
+      "bytes": 9903,
+      "origin_main_sha256": "d717e070e67ca794bdc349c25899a0cbe5d043075e7b6f78206bb7687132d8d5",
+      "backup_sha256": "d717e070e67ca794bdc349c25899a0cbe5d043075e7b6f78206bb7687132d8d5",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/phase34_live_numerical_lineage.md",
+      "bytes": 3498,
+      "origin_main_sha256": "0a5ad57a8c39b464cf22a82ee402341ea8c30ce14d23ffbbb7f0ed09f592035e",
+      "backup_sha256": "0a5ad57a8c39b464cf22a82ee402341ea8c30ce14d23ffbbb7f0ed09f592035e",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/qualification_gap_matrix.json",
+      "bytes": 10317,
+      "origin_main_sha256": "33a08cf21a8988fc73bc2b08088ae3ef675babbde8661ca7e9065d81b84d5f38",
+      "backup_sha256": "33a08cf21a8988fc73bc2b08088ae3ef675babbde8661ca7e9065d81b84d5f38",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/recommended_verification_suite.md",
+      "bytes": 11574,
+      "origin_main_sha256": "829d670a184d3c9844e35983682162f84a35538eae02f801a090f515dc8d16b2",
+      "backup_sha256": "829d670a184d3c9844e35983682162f84a35538eae02f801a090f515dc8d16b2",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/repository_environment_and_artifact_contract.md",
+      "bytes": 10567,
+      "origin_main_sha256": "09f79a00ac02b45717c862cc1b4c632fb20aa51ffb0a65c9cd95c16c1cd292e7",
+      "backup_sha256": "09f79a00ac02b45717c862cc1b4c632fb20aa51ffb0a65c9cd95c16c1cd292e7",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/scientific_qualification_inventory.md",
+      "bytes": 11786,
+      "origin_main_sha256": "e57a022f5c050cc73ccfde48e396c6fc13396b091905f83bac5410d261d289fb",
+      "backup_sha256": "e57a022f5c050cc73ccfde48e396c6fc13396b091905f83bac5410d261d289fb",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/scientific_software_comparison.md",
+      "bytes": 8540,
+      "origin_main_sha256": "12034d72ec181902c197ad8a4d319047de9f0fb4855d23ea0ccf6e694faaabbe",
+      "backup_sha256": "12034d72ec181902c197ad8a4d319047de9f0fb4855d23ea0ccf6e694faaabbe",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/topology_validation/mesh_topology_validation_report.json",
+      "bytes": 2587,
+      "origin_main_sha256": "215419a0d7f72a009784d9f5dfae70697024de8ebeb7f505e0ec015a1b324730",
+      "backup_sha256": "215419a0d7f72a009784d9f5dfae70697024de8ebeb7f505e0ec015a1b324730",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "docs/topology_validation/mesh_topology_validation_report.md",
+      "bytes": 1795,
+      "origin_main_sha256": "40543a193d2f4e98ec338085198f8ca955e0f9665e16ef7cd715a3400f00eb2b",
+      "backup_sha256": "40543a193d2f4e98ec338085198f8ca955e0f9665e16ef7cd715a3400f00eb2b",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "quantumlab/solvers/environment.py",
+      "bytes": 24297,
+      "origin_main_sha256": "992a4e27d15e140e442a21581f843d5f55e45234198e45bbe8995b03d1dc66af",
+      "backup_sha256": "992a4e27d15e140e442a21581f843d5f55e45234198e45bbe8995b03d1dc66af",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "tests/test_backends.py.bak",
+      "bytes": 2729,
+      "origin_main_sha256": "9fe9957e4ae20498dcd5c32247f328034d96a50cfbdd387ae21539867007c3a2",
+      "backup_sha256": "9fe9957e4ae20498dcd5c32247f328034d96a50cfbdd387ae21539867007c3a2",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "tests/test_def002_regression.py",
+      "bytes": 4773,
+      "origin_main_sha256": "578405a195e7eabf05e27c59bd428d11521050f2817cdc77f7b56bf4a1537392",
+      "backup_sha256": "578405a195e7eabf05e27c59bd428d11521050f2817cdc77f7b56bf4a1537392",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "tests/test_usage_acceptance.py",
+      "bytes": 2740,
+      "origin_main_sha256": "f57c37196b9ca2c71a4fd6ec662140200600cb26403007bb6d3fb734e818dc59",
+      "backup_sha256": "74534851a156459116d5c483eb2413beb1b330169327d5b0883951b94ffdba1b",
+      "sources_identical": false,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    },
+    {
+      "path": "tests/test_usage_parser.py",
+      "bytes": 2694,
+      "origin_main_sha256": "2c83d8c37d85080bf1f9631c8b11fc605327bb3804a8f504ff565459e854f3cb",
+      "backup_sha256": "2c83d8c37d85080bf1f9631c8b11fc605327bb3804a8f504ff565459e854f3cb",
+      "sources_identical": true,
+      "in_production": false,
+      "production_path_exists": false,
+      "production_mentions": [],
+      "production_mention_count": 0
+    }
+  ]
+}

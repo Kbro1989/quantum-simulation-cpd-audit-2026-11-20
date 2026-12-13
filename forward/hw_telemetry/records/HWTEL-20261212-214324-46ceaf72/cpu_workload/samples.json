@@ -1,0 +1,474 @@
+[
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:43:39.469101+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 18, 3, 60, 1297, 5501, 1297, 13.01, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:39.469101+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  22\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:39.548785+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:43.273780+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:46.648276+00:00"
+      }
+    }
+  },
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:43:46.648276+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 18, 3, 60, 1297, 5501, 1297, 13.03, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:46.648276+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  23\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:46.824176+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:51.185621+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:54.554536+00:00"
+      }
+    }
+  },
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:43:54.554536+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 18, 3, 60, 1297, 5501, 1297, 13.06, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:54.554536+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  20\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:54.642123+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:56.463351+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:57.289531+00:00"
+      }
+    }
+  },
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:43:57.289531+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 17, 3, 60, 1297, 5501, 1297, 13.28, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:57.289531+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  18\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:57.379775+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:59.202065+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:59.981875+00:00"
+      }
+    }
+  },
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:43:59.981875+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 18, 3, 60, 1297, 5501, 1297, 13.11, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:43:59.981875+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  26\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:00.067413+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:01.884487+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:02.656527+00:00"
+      }
+    }
+  },
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:44:02.656527+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 17, 3, 60, 1297, 5501, 1297, 13.13, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:02.656527+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  35\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:02.740829+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:04.514966+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:05.286424+00:00"
+      }
+    }
+  },
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:44:05.286424+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 18, 3, 60, 1297, 5501, 1297, 13.14, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:05.286424+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  28\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:05.358279+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:07.180636+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:07.985094+00:00"
+      }
+    }
+  },
+  {
+    "phase": "cpu_workload",
+    "timestamp_utc": "2026-12-12T21:44:07.985094+00:00",
+    "nvidia_smi": {
+      "source": "nvidia_smi",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 18, 3, 60, 1297, 5501, 1297, 13.13, [N/A], 6144, 1745, 4257, P0, [N/A]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:07.985094+00:00",
+        "cmd": [
+          "C:\\Windows\\system32\\nvidia-smi.exe",
+          "--query-gpu=index,name,uuid,pci.bus_id,utilization.gpu,utilization.memory,temperature.gpu,clocks.current.graphics,clocks.current.memory,clocks.current.sm,power.draw,power.limit,memory.total,memory.used,memory.free,pstate,fan.speed",
+          "--format=csv,noheader,nounits"
+        ]
+      }
+    },
+    "wmi_cpu": {
+      "source": "wmi_cpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"CurrentClockSpeed\":  2400,\n    \"LoadPercentage\":  29\n}\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:08.070556+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, CurrentClockSpeed, LoadPercentage | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "wmi_gpu": {
+      "source": "wmi_gpu",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"CurrentHorizontalResolution\":  null,\n        \"CurrentVerticalResolution\":  null,\n        \"CurrentRefreshRate\":  null,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"CurrentHorizontalResolution\":  1920,\n        \"CurrentVerticalResolution\":  1200,\n        \"CurrentRefreshRate\":  60,\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:09.831294+00:00",
+        "cmd": [
+          "powershell",
+          "-Command",
+          "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, CurrentHorizontalResolution, CurrentVerticalResolution, CurrentRefreshRate, PNPDeviceID | ConvertTo-Json -Depth 3"
+        ]
+      }
+    },
+    "cupy": {
+      "source": "cupy",
+      "evidence_class": "OBSERVED",
+      "sample": {
+        "exit_code": 0,
+        "stdout": "{\"name\": \"NVIDIA RTX A1000 6GB Laptop GPU\", \"total_global_mem\": 6441926656, \"multi_processor_count\": 20, \"clock_rate_khz\": 1297000, \"compute_capability\": \"8.6\"}",
+        "stderr": "",
+        "timestamp": "2026-12-12T21:44:10.595773+00:00"
+      }
+    }
+  }
+]

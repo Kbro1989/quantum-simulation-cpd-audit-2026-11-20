@@ -1,0 +1,111 @@
+{
+  "timestamp_utc": "2026-12-12T22:14:36.203313+00:00",
+  "environment": {
+    "cupy": "14.2.0",
+    "device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "solver_backend": "cupy",
+    "xp_is_cupy": true
+  },
+  "config": {
+    "N": 256,
+    "dt": 0.01,
+    "steps": 200,
+    "cadence": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      100,
+      200
+    ],
+    "trials": 7,
+    "trim": 2,
+    "warmup": 10
+  },
+  "note": "diagnostic only; production solver untouched. Trimmed means over interleaved trials.",
+  "transfers": {
+    "upload_ms": 0.2908,
+    "download_ms": 0.1114
+  },
+  "kernel_trials_ms": [
+    160.525,
+    363.298,
+    360.285,
+    572.367,
+    419.848,
+    471.795,
+    310.749
+  ],
+  "kernel_trimmed_ms": 381.144,
+  "timing": {
+    "1": {
+      "n_downloads": 200,
+      "trimmed_total_ms": 719.453,
+      "median_total_ms": 704.623,
+      "min_total_ms": 635.924,
+      "trimmed_paired_overhead_vs_kernel_ms": 338.309,
+      "per_step_ms": 3.5973
+    },
+    "5": {
+      "n_downloads": 40,
+      "trimmed_total_ms": 507.81,
+      "median_total_ms": 536.324,
+      "min_total_ms": 203.869,
+      "trimmed_paired_overhead_vs_kernel_ms": 126.667,
+      "per_step_ms": 2.5391
+    },
+    "10": {
+      "n_downloads": 20,
+      "trimmed_total_ms": 455.824,
+      "median_total_ms": 451.65,
+      "min_total_ms": 222.364,
+      "trimmed_paired_overhead_vs_kernel_ms": 74.68,
+      "per_step_ms": 2.2791
+    },
+    "25": {
+      "n_downloads": 8,
+      "trimmed_total_ms": 424.149,
+      "median_total_ms": 424.226,
+      "min_total_ms": 201.035,
+      "trimmed_paired_overhead_vs_kernel_ms": 43.005,
+      "per_step_ms": 2.1207
+    },
+    "50": {
+      "n_downloads": 4,
+      "trimmed_total_ms": 464.137,
+      "median_total_ms": 479.821,
+      "min_total_ms": 176.441,
+      "trimmed_paired_overhead_vs_kernel_ms": 82.994,
+      "per_step_ms": 2.3207
+    },
+    "100": {
+      "n_downloads": 2,
+      "trimmed_total_ms": 257.546,
+      "median_total_ms": 273.736,
+      "min_total_ms": 189.014,
+      "trimmed_paired_overhead_vs_kernel_ms": -123.597,
+      "per_step_ms": 1.2877
+    },
+    "200": {
+      "n_downloads": 1,
+      "trimmed_total_ms": 401.427,
+      "median_total_ms": 408.773,
+      "min_total_ms": 201.145,
+      "trimmed_paired_overhead_vs_kernel_ms": 20.283,
+      "per_step_ms": 2.0071
+    }
+  },
+  "fit_overhead_vs_downloads": {
+    "slope_ms_per_download": 1.6808,
+    "intercept_ms": 14.301,
+    "r_squared": 0.7663,
+    "download_measurement_ms": 0.1114
+  },
+  "summary": {
+    "correctness_from_v1_v2": "all checkpoints == A exactly (0.0); finals == D273 within tol",
+    "kernel_trimmed_ms": 381.144,
+    "overhead_scales_with_downloads": true,
+    "note": "trimmed means reduce contention outliers; slope vs download count is the cadence-cost basis"
+  }
+}

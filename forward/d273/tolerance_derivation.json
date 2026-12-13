@@ -1,0 +1,29 @@
+{
+  "record": "tolerance_derivation",
+  "date": "2026-12-11",
+  "stage": "PRE-RUN (fixed before any execution)",
+  "working_dtype": "float64",
+  "eps": 2.220446049250313e-16,
+  "eps_derivation": "2^-52, IEEE-754 binary64 machine epsilon",
+  "scale_basis": {
+    "S": 1.0,
+    "justification": "Design upper bound, fixed before execution: KE ~ 0.25 (Gaussian k0=0.5, sigma=1 gives <p^2>/2 = 0.25), PE ~ 0.5 (<x^2> = sigma^2 + x0^2 = 1), total ~ 0.75. S = max bound = 1.0 is used so the tolerance does not depend on measured magnitudes.",
+    "S_source": "analytic estimate from the pinned initial condition, not measured output"
+  },
+  "operation_count": {
+    "n_terms_direct_sum": 256,
+    "n_terms_spectral_sum": 256,
+    "note": "Energy evaluation sums 256 terms (PE over real space, KE over k-space). The FFT used to build phi_hat is O(N log N) and is excluded from the summation bound; the bound is deliberately conservative (worst-case summation count).",
+    "C": 256,
+    "C_basis": "worst-case summation bound = n terms, stated explicitly"
+  },
+  "tolerance_formula": "tol = C * eps * S",
+  "tolerance": 5.6843418860808015e-14,
+  "comparison_pairs": [
+    {"id": "A_vs_C", "left": "EXEC-D273-0001 (production, numpy)", "right": "EXEC-D273-0002 (independent reproduction)", "quantities": ["ke", "pe", "total"]},
+    {"id": "A_vs_B", "left": "EXEC-D273-0001 (production, numpy)", "right": "EXEC-D273-0003 (production, cupy)", "quantities": ["ke", "pe", "total"]}
+  ],
+  "conservation_residual_tolerance": 5.6843418860808015e-14,
+  "relaxation_rule": "If an observed residual exceeds tol, the run fails. tol is not relaxed after the outcome is known.",
+  "precedence": "Pre-registration section 3 governs; this file records the computed constants required by it."
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\diagnose_cuda_host_inversion.py", line 225, in <module>
+    out["final_energy"] = float(total_energy_expectation(final_wf, V, hbar=1.0, m=1.0))
+                                ^^^^^^^^^^^^^^^^^^^^^^^^
+NameError: name 'total_energy_expectation' is not defined

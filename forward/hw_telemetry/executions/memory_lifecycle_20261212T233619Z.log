@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\diagnose_memory_lifecycle.py", line 132, in <module>
+    run_A(H),
+    ^^^^^^^^
+  File "C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\diagnose_memory_lifecycle.py", line 72, in run_A
+    cp.get_default_memory_pool().free_all()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'cupy.cuda.memory.MemoryPool' object has no attribute 'free_all'

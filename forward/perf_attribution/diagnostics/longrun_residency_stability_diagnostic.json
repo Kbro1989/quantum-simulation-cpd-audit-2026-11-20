@@ -1,0 +1,94 @@
+{
+  "timestamp_utc": "2026-12-12T23:12:33.451651+00:00",
+  "environment": {
+    "cupy": "14.2.0",
+    "device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "solver_backend": "cupy",
+    "xp_is_cupy": true
+  },
+  "config": {
+    "N": 256,
+    "dt": 0.01,
+    "H2": 2000,
+    "H5": 5000,
+    "D273_200step": 0.7499948325323975
+  },
+  "note": "diagnostic only; production solver untouched. Long-run numerical equivalence + conservation.",
+  "E0": 0.7500000000001005,
+  "norm0": 1.0,
+  "sanity_200step": {
+    "final_energy": 0.7499948325323964,
+    "delta_vs_D273": 1.1102230246251565e-15,
+    "matches_D273": true
+  },
+  "horizon_2000": {
+    "A_reference": {
+      "mode": "A_transfer_every_step",
+      "n_records": 8,
+      "final_step": 2000,
+      "final_energy": 0.7499947905609174,
+      "drift_from_E0_final": -5.209439183029296e-06,
+      "max_drift_over_records": -2.7447409456371474e-08,
+      "norm_min": 1.000000000000008,
+      "norm_max": 1.0000000000001128
+    },
+    "B_K25_vs_A": {
+      "max_delta_energy_vs_A": 0.0,
+      "n_shared_checkpoints": 8,
+      "mode": "B_K25",
+      "n_records": 80,
+      "final_step": 2000,
+      "final_energy": 0.7499947905609174,
+      "drift_from_E0_final": -5.209439183029296e-06,
+      "max_drift_over_records": -6.869391611097342e-09,
+      "norm_min": 1.0000000000000007,
+      "norm_max": 1.0000000000001128
+    },
+    "B_K200_vs_A": {
+      "max_delta_energy_vs_A": 0.0,
+      "n_shared_checkpoints": 2,
+      "mode": "B_K200",
+      "n_records": 10,
+      "final_step": 2000,
+      "final_energy": 0.7499947905609174,
+      "drift_from_E0_final": -5.209439183029296e-06,
+      "max_drift_over_records": -4.878603209190757e-07,
+      "norm_min": 1.0000000000000058,
+      "norm_max": 1.0000000000001128
+    },
+    "final_delta_B25_vs_A": 0.0,
+    "final_delta_B200_vs_A": 0.0
+  },
+  "horizon_5000": {
+    "B_K25": {
+      "mode": "B_K25",
+      "n_records": 200,
+      "final_step": 5000,
+      "final_energy": 0.7499995704166063,
+      "drift_from_E0_final": -4.295834942213972e-07,
+      "max_drift_over_records": -4.99766117378897e-10,
+      "norm_min": 1.0000000000000007,
+      "norm_max": 1.0000000000002844
+    },
+    "B_K200": {
+      "mode": "B_K200",
+      "n_records": 25,
+      "final_step": 5000,
+      "final_energy": 0.7499995704166063,
+      "drift_from_E0_final": -4.295834942213972e-07,
+      "max_drift_over_records": -4.99766117378897e-10,
+      "norm_min": 1.0000000000000058,
+      "norm_max": 1.0000000000002844
+    },
+    "B25_vs_B200": {
+      "max_delta_energy": 0.0,
+      "n_shared_checkpoints": 25
+    }
+  },
+  "summary": {
+    "sanity_200_matches_D273": true,
+    "h2000_B_vs_A_checkpoints_match": true,
+    "h5000_B25_vs_B200_match": true,
+    "note": "equivalence is cadence-independent; conservation reported separately"
+  }
+}

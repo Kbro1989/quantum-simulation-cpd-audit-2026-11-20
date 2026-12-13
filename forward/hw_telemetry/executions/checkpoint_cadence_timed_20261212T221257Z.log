@@ -1,0 +1,18 @@
+====================================================================================
+Checkpoint-cadence diagnostic v2 — clean timing (interleaved paired medians)
+====================================================================================
+correctness: all checkpoints match A exactly = True; all finals match D273 = True
+kernel median = 168.109 ms | upload=0.3584 ms | download=0.2245 ms
+
+   K  downloads   med_total_ms        min        max   paired_ovh_vs_kernel   per_step_ms
+   1        200        213.073    146.107   1402.009                 59.440        1.0654
+   5         40        152.341    119.041    596.201                  2.304        0.7617
+  10         20        135.450    121.851    595.002                  6.980        0.6773
+  25          8        135.330    120.681    503.910                  3.754        0.6767
+  50          4        155.921    100.064    426.516                -24.199        0.7796
+ 100          2        144.992    106.538    178.968                -61.571        0.7250
+ 200          1        143.153     96.700    154.008                -71.409        0.7158
+
+overhead increases with download count: False
+
+saved: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\checkpoint_cadence_timed_diagnostic.json

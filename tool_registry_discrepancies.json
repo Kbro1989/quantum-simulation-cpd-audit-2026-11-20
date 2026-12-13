@@ -1,0 +1,111 @@
+{
+  "generated": "2026-12-09T19:55:36.582014",
+  "total_discrepancies": 6,
+  "discrepancies": [
+    {
+      "id": "DISC-001",
+      "type": "count_mismatch",
+      "description": "Old relationship graph has 286 module nodes; new workspace inventory has 1000 tools (incl. scripts, assets, validators)",
+      "old_value": 286,
+      "new_value": 1000,
+      "source": "cpd_relationship_graph.json vs tool_registry_enriched.jsonl",
+      "severity": "info",
+      "note": "Old graph was module-level AST analysis; new registry includes scripts, assets, docs, validators"
+    },
+    {
+      "id": "DISC-002",
+      "type": "classification_schema_change",
+      "description": "Old graph used module types; new registry uses 13-class taxonomy",
+      "old_classifications": [
+        "unknown"
+      ],
+      "new_classifications": [
+        "UNKNOWN",
+        "DECODER",
+        "LIBRARY",
+        "ASSET",
+        "DATA_ASSET",
+        "BUILDER",
+        "VALIDATOR",
+        "RENDERER",
+        "SOLVER",
+        "DOC",
+        "SCRIPT"
+      ],
+      "severity": "info",
+      "note": "New taxonomy: SOLVER, VALIDATOR, DECODER, RENDERER, BUILDER, ADAPTER, DATA_ASSET, SCRIPT, ASSET, DOC, LIBRARY, UNKNOWN, EXECUTABLE"
+    },
+    {
+      "id": "DISC-003",
+      "type": "gpu_capability_evidence",
+      "description": "New registry identifies 146 tools with GPU/hybrid capability; 56 CPU-only; 798 unknown",
+      "gpu_hybrid_count": 146,
+      "cpu_only_count": 56,
+      "unknown_count": 798,
+      "severity": "warning",
+      "note": "Unknown count is high because many tools are small scripts/assets without GPU indicators"
+    },
+    {
+      "id": "DISC-004",
+      "type": "defect_registry_alignment",
+      "description": "Defect register lists 10 defects; new registry has 15 SOLVER tools",
+      "solver_tools": [
+        "cpd_solver_api_contract.md",
+        "cpd_solver_fix_evidence.md",
+        "cpd_solver_lifecycle_audit.md",
+        "cpd_solver_usage_audit.md",
+        "test_runner_fix.py",
+        "test_solver.py",
+        "test_solver2.py",
+        "artifacts\\solver",
+        "artifacts\\solver.json",
+        "benchmarks\\gpu_split_operator.py",
+        "benchmarks\\priority3\\resolver_transcript.log",
+        "C-gpu_parity_files\\runner-5Y86U5Vz.js.download",
+        "C-gpu_parity_files\\runner.html",
+        "p3_isolated_env\\Lib\\site-packages\\kiwisolver\\_cext.cp311-win_amd64.pyd",
+        "scripts\\phase37_instrument_solver.py"
+      ],
+      "defects": [
+        "DEF-001",
+        "DEF-002",
+        "DEF-003",
+        "DEF-004",
+        "DEF-005",
+        "DEF-006",
+        "DEF-007",
+        "DEF-008",
+        "DEF-009",
+        "DEF-010"
+      ],
+      "severity": "info",
+      "note": "Check if defect-related solvers are present in new registry"
+    },
+    {
+      "id": "DISC-005",
+      "type": "evidence_register_coverage",
+      "description": "Authoritative evidence register has 32357 file entries; new registry has 1000 tools",
+      "evidence_a_count": 31315,
+      "evidence_b_count": 0,
+      "severity": "info",
+      "note": "Evidence register was focused on specific audit artifacts, not comprehensive tool inventory"
+    },
+    {
+      "id": "DISC-006",
+      "type": "defect_solver_coverage",
+      "description": "Defect register references split_step, split_operator, backends, runner",
+      "defect_keywords": [
+        "runner",
+        "split_operator"
+      ],
+      "registry_has": [
+        "test_runner_fix.py",
+        "benchmarks\\gpu_split_operator.py",
+        "C-gpu_parity_files\\runner-5Y86U5Vz.js.download",
+        "C-gpu_parity_files\\runner.html",
+        "p3_isolated_env\\Lib\\site-packages\\matplotlib\\backends\\_backend_agg.cp311-win_amd64.pyd"
+      ],
+      "severity": "info"
+    }
+  ]
+}

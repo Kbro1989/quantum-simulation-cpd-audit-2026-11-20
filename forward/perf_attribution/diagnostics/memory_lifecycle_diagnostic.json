@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-12T23:43:59.273761+00:00",
+  "environment": {
+    "cupy": "14.2.0",
+    "device": "NVIDIA RTX A1000 6GB Laptop GPU"
+  },
+  "config": {
+    "N": 256,
+    "dt": 0.01,
+    "H": 400,
+    "K_values": [
+      25,
+      200
+    ],
+    "D273_config": true
+  },
+  "note": "diagnostic only; production solver untouched. Memory lifecycle: peak, retained, cleanup.",
+  "baseline": {
+    "device_free_bytes": 5409603584,
+    "device_total_bytes": 6441926656,
+    "device_used_bytes": 1032323072,
+    "pool_allocated_bytes": 10240,
+    "pool_reserved_bytes": 10240
+  },
+  "runs": [
+    {
+      "mode": "A_transfer_every_step",
+      "steps": 400,
+      "uploads": 400,
+      "downloads": 400,
+      "total_transfers": 800,
+      "peak_device_used_bytes": 1040711680,
+      "min_free_bytes": 5401214976,
+      "after_del": {
+        "device_free_bytes": 5401214976,
+        "device_total_bytes": 6441926656,
+        "device_used_bytes": 1040711680,
+        "pool_allocated_bytes": 10240,
+        "pool_reserved_bytes": 14336
+      },
+      "after_free_all": {
+        "device_free_bytes": 5401214976,
+        "device_total_bytes": 6441926656,
+        "device_used_bytes": 1040711680,
+        "pool_allocated_bytes": 10240,
+        "pool_reserved_bytes": 10240
+      }
+    },
+    {
+      "mode": "B_residency_K25",
+      "steps": 400,
+      "uploads": 1,
+      "downloads": 17,
+      "total_transfers": 18,
+      "peak_device_used_bytes": 1040711680,
+      "min_free_bytes": 5401214976,
+      "after_del": {
+        "device_free_bytes": 5401214976,
+        "device_total_bytes": 6441926656,
+        "device_used_bytes": 1040711680,
+        "pool_allocated_bytes": 10240,
+        "pool_reserved_bytes": 14336
+      },
+      "after_free_all": {
+        "device_free_bytes": 5401214976,
+        "device_total_bytes": 6441926656,
+        "device_used_bytes": 1040711680,
+        "pool_allocated_bytes": 10240,
+        "pool_reserved_bytes": 10240
+      }
+    },
+    {
+      "mode": "B_residency_K200",
+      "steps": 400,
+      "uploads": 1,
+      "downloads": 3,
+      "total_transfers": 4,
+      "peak_device_used_bytes": 1040711680,
+      "min_free_bytes": 5401214976,
+      "after_del": {
+        "device_free_bytes": 5401214976,
+        "device_total_bytes": 6441926656,
+        "device_used_bytes": 1040711680,
+        "pool_allocated_bytes": 10240,
+        "pool_reserved_bytes": 14336
+      },
+      "after_free_all": {
+        "device_free_bytes": 5401214976,
+        "device_total_bytes": 6441926656,
+        "device_used_bytes": 1040711680,
+        "pool_allocated_bytes": 10240,
+        "pool_reserved_bytes": 10240
+      }
+    }
+  ],
+  "summary": {
+    "peak_A_vs_B25_delta_bytes": 0,
+    "peak_A_vs_B200_delta_bytes": 0,
+    "transfers_A": 800,
+    "transfers_B25": 18,
+    "transfers_B200": 4,
+    "allocated_after_del_A": 10240,
+    "allocated_after_del_B25": 10240,
+    "reserved_after_del_A": 14336,
+    "reserved_after_free_all_A": 10240,
+    "reserved_after_free_all_B25": 10240,
+    "note": "allocated after del should drop; reserved may stay (caching allocator) until free_all"
+  }
+}

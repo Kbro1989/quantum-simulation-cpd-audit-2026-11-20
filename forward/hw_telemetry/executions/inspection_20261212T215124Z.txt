@@ -1,0 +1,45 @@
+==============================================================================
+EXECUTION INSPECTION — provenance_all.py
+==============================================================================
+
+HWTEL:   HWTEL-20261212-215131-21c43a80
+PERFATT: PERFATT-20261212-215131-df0e48e6
+Script SHA-256: 44ed449f7314cb5684f8f41d224c365a9c35cf5988c65b8b1e45eb4d3d3d577a
+
+ID       STATUS                 DETAIL
+--------------------------------------------------------------------------------------------------------------
+C0a script present PASS                   C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\hw_telemetry\provenance_all.py
+C0b hw run dir PASS                   C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\hw_telemetry\records\HWTEL-20261212-215131-21c43a80
+C0c perf run dir PASS                   C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\records\PERFATT-20261212-215131-df0e48e6
+C1a HWTEL id pattern PASS                   HWTEL-20261212-215131-21c43a80
+C1b PERFATT id pattern PASS                   PERFATT-20261212-215131-df0e48e6
+C1c distinct run ids PASS                   HWTEL-20261212-215131-21c43a80 != PERFATT-20261212-215131-df0e48e6
+C2a PERFATT references current HWTEL PASS                   reference=HWTEL-20261212-215131-21c43a80 hw=HWTEL-20261212-215131-21c43a80
+C2b PERFATT run_id == dir PASS                   PERFATT-20261212-215131-df0e48e6
+C2c source_identity run_id == hw dir PASS                   HWTEL-20261212-215131-21c43a80
+C2d env identity run_id == perf dir PASS                   PERFATT-20261212-215131-df0e48e6
+C2e env reference == hw PASS                   HWTEL-20261212-215131-21c43a80
+C3a CuPy available PASS                   True
+C3b GPU identity captured PASS                   NVIDIA RTX A1000 6GB Laptop GPU
+C3c total == sum(phases) PASS                   total=17 sum=17
+C3d all phases non-empty PASS                   {'idle_baseline': 3, 'cpu_workload': 6, 'gpu_workload': 5, 'cooldown': 3}
+C3e cross-verification PASS                   {'gpu_identity_verified': 17, 'total_checked': 17}
+C3f sample rate ~1Hz NOT_ESTABLISHED        17 samples / 50s = 0.34 Hz (intended 1.0; per-sample subprocess overhead > interval)
+C4a CPU baseline >0 PASS                   7.757849991321564e-05 s/step
+C5a host wallclock >0 PASS                   0.0010674699954688548 s/step
+C5b cuda events >0 PASS                   0.0010866211216896773 s/step
+C5c host final energy == D27.3 PASS                   final=0.7499948325323964 delta=1.110e-15 tol=5.684e-14 n=200
+C5c cuda final energy == D27.3 PASS                   final=0.7499948325323964 delta=1.110e-15 tol=5.684e-14 n=200
+C5d cuda<=host (co-located, no inversion) PASS                   same-loop host=1.1053 cuda=1.0517 ms, inversions=0/200
+C7 no phase omitted/zero PASS                   missing/zero=none
+C6 solver correlation NOT_ESTABLISHED (not zeros) PASS                   no solver_correlation/correlation.json present; telemetry not time-aligned to solver execu
+C8a script sha256 PASS                   44ed449f7314cb5684f8f41d224c365a9c35cf5988c65b8b1e45eb4d3d3d577a
+C8b execution log present PASS                   C:\Users\krist\Desktop\quantum-simulation-cpd-audit-2026-11-20\forward\hw_telemetry\executions\execution_20261212T215124Z.log
+C9 producer source_identity.json PASS                   acquire_source_identity @ 44ed449f7314
+C9 producer evidence_qualification_report.json PASS                   qualify_evidence @ 44ed449f7314
+C9 producer environment_identity.json PASS                   build_environment_identity @ 44ed449f7314
+C9 producer performance_attribution_report.json PASS                   run_performance_attribution @ 44ed449f7314
+C9 manifest script hash PASS                   44ed449f7314cb56
+C9 manifest artifact hashes PASS                   4 entries, all match on-disk sha256
+--------------------------------------------------------------------------------------------------------------
+TOTAL: 33  FAIL: 0  NOT_ESTABLISHED: 1  PASS: 32

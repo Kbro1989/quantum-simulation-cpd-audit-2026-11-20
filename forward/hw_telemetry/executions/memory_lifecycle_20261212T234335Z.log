@@ -1,0 +1,26 @@
+====================================================================================
+Memory lifecycle (diagnostic only; production untouched)
+====================================================================================
+baseline: used=984.50 MiB pool_alloc=0.01 MiB pool_res=0.01 MiB
+
+A_transfer_every_step (steps=400, transfers=800 [400 up + 400 down])
+  peak device used=992.50 MiB  min_free=5151.00 MiB
+  after del: alloc=0.01 MiB reserved=0.01 MiB
+  after free_all: alloc=0.01 MiB reserved=0.01 MiB
+
+B_residency_K25 (steps=400, transfers=18 [1 up + 17 down])
+  peak device used=992.50 MiB  min_free=5151.00 MiB
+  after del: alloc=0.01 MiB reserved=0.01 MiB
+  after free_all: alloc=0.01 MiB reserved=0.01 MiB
+
+B_residency_K200 (steps=400, transfers=4 [1 up + 3 down])
+  peak device used=992.50 MiB  min_free=5151.00 MiB
+  after del: alloc=0.01 MiB reserved=0.01 MiB
+  after free_all: alloc=0.01 MiB reserved=0.01 MiB
+
+peak A vs B25 delta=0.00 MiB  A vs B200 delta=0.00 MiB
+transfers: A=800  B25=18  B200=4
+allocated after del: A=0.01 MiB B25=0.01 MiB
+reserved after del: A=0.01 MiB -> after free_all: A=0.01 MiB B25=0.01 MiB
+
+saved: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\memory_lifecycle_diagnostic.json

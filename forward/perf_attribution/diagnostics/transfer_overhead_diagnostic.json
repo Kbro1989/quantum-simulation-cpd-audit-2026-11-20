@@ -1,0 +1,73 @@
+{
+  "timestamp_utc": "2026-12-12T21:56:00.666176+00:00",
+  "environment": {
+    "cupy": "14.2.0",
+    "device": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "solver_backend": "cupy",
+    "xp_is_cupy": true
+  },
+  "config": {
+    "N": 256,
+    "dt": 0.01,
+    "steps": 200,
+    "checkpoint_every": 25,
+    "warmup": 10
+  },
+  "modes": {
+    "A_transfer_every_step": {
+      "total_ms": 241.6494,
+      "per_step_ms": 1.2082,
+      "final_energy": 0.7499948325323964,
+      "checkpoints": {
+        "25": 0.7499996174520496,
+        "50": 0.749998563469765,
+        "75": 0.7499970961069744,
+        "100": 0.7499955746281963,
+        "125": 0.7499943715475388,
+        "150": 0.7499937814235086,
+        "175": 0.7499939487402285,
+        "200": 0.7499948325323964
+      },
+      "note": "production-equivalent: upload+advance+download each step via solver.step()"
+    },
+    "B_resident_checkpoint": {
+      "total_ms": 104.4065,
+      "per_step_ms": 0.522,
+      "final_energy": 0.7499948325323964,
+      "checkpoints": {
+        "25": 0.7499996174520496,
+        "50": 0.749998563469765,
+        "75": 0.7499970961069744,
+        "100": 0.7499955746281963,
+        "125": 0.7499943715475388,
+        "150": 0.7499937814235086,
+        "175": 0.7499939487402285,
+        "200": 0.7499948325323964
+      },
+      "note": "upload once; 200 device-resident advances; download at checkpoints only"
+    },
+    "C_resident_no_transfer": {
+      "total_ms": 87.2021,
+      "per_step_ms": 0.436,
+      "final_energy": 0.7499948325323964,
+      "checkpoints": {},
+      "note": "upload once, 200 device-resident advances, single download at end"
+    }
+  },
+  "agreement": {
+    "A_vs_B_final_delta": 0.0,
+    "B_vs_C_final_delta": 0.0,
+    "A_vs_D273_delta": 1.1102230246251565e-15,
+    "all_final_match_within_tol": true,
+    "checkpoint_A_vs_B_max_delta": 0.0
+  },
+  "transfer_analysis": {
+    "A_per_step_ms": 1.2082,
+    "B_per_step_ms": 0.522,
+    "C_per_step_ms": 0.436,
+    "estimated_per_step_transfer_overhead_ms": 0.7722,
+    "residency_savings_total_ms": 137.2429,
+    "residency_speedup_A_vs_B": 2.315,
+    "compute_to_transfer_ratio_A": 2.771
+  }
+}

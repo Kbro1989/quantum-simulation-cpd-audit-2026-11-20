@@ -1,0 +1,18 @@
+============================================================================================
+Checkpoint-cadence diagnostic v3 — trimmed statistics (R=7)
+============================================================================================
+kernel trimmed = 381.144 ms | upload=0.2908 ms | download=0.1114 ms
+
+   K  downloads   trim_total     median        min     trim_ovh_vs_kernel   per_step_ms
+   1        200      719.453    704.623    635.924                338.309        3.5973
+   5         40      507.810    536.324    203.869                126.667        2.5391
+  10         20      455.824    451.650    222.364                 74.680        2.2791
+  25          8      424.149    424.226    201.035                 43.005        2.1207
+  50          4      464.137    479.821    176.441                 82.994        2.3207
+ 100          2      257.546    273.736    189.014               -123.597        1.2877
+ 200          1      401.427    408.773    201.145                 20.283        2.0071
+
+fit overhead vs downloads: slope=1.6808 ms/dl, intercept=14.301 ms, R2=0.7663 (download measurement=0.1114 ms)
+overhead scales with downloads: True
+
+saved: C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20\forward\perf_attribution\diagnostics\checkpoint_cadence_trimmed_diagnostic.json

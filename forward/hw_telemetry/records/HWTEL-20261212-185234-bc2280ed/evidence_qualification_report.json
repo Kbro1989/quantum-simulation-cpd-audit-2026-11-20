@@ -1,0 +1,34 @@
+{
+  "run_id": "HWTEL-20261212-185234-bc2280ed",
+  "date": "2026-12-12T18:56:18.905922+00:00",
+  "total_phase_samples": 34,
+  "qualified_samples": 34,
+  "evidence_classification": {
+    "OBSERVED": 136,
+    "SAMPLED": 34,
+    "DERIVED": 34,
+    "UNSUPPORTED": 0,
+    "INDEPENDENTLY_VERIFIED": 34
+  },
+  "cross_verification_results": {
+    "gpu_identity_verified": 34,
+    "total_checked": 34
+  },
+  "derived_metrics_sample": {
+    "cpu_load_pct": 20
+  },
+  "solver_correlation": {
+    "cpu_total_sec": 0.014027833938598633,
+    "cpu_avg_step_sec": 7.013916969299316e-05,
+    "gpu_total_sec": 0.5041735172271729,
+    "gpu_avg_step_sec": 0.0025208675861358642,
+    "speedup": 0.02782342479182203
+  },
+  "phase_sample_counts": {
+    "idle_baseline": 6,
+    "cpu_workload": 13,
+    "gpu_workload": 9,
+    "cooldown": 6
+  },
+  "total_samples": 34
+}

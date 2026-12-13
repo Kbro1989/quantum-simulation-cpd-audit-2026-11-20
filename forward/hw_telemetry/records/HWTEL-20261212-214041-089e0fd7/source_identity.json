@@ -1,0 +1,85 @@
+{
+  "run_id": "HWTEL-20261212-214041-089e0fd7",
+  "timestamp_utc": "2026-12-12T21:40:41.991666+00:00",
+  "python": {
+    "executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+    "version": "3.11.9"
+  },
+  "nvidia_smi": {
+    "path": "C:\\Windows\\system32\\nvidia-smi.exe",
+    "exists": true,
+    "version_raw": {
+      "exit_code": 0,
+      "stdout": "NVIDIA-SMI version  : 597.06\nNVML version        : 597.06\nDRIVER version      : 597.06\nCUDA Version        : 13.2\n",
+      "stderr": "",
+      "timestamp": "2026-12-12T21:40:41.992171+00:00",
+      "cmd": [
+        "C:\\Windows\\system32\\nvidia-smi.exe",
+        "--version"
+      ]
+    }
+  },
+  "cuda_version": "13.2",
+  "gpu_nvml": {
+    "exit_code": 0,
+    "stdout": "0, NVIDIA RTX A1000 6GB Laptop GPU, GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1, 00000000:01:00.0, 597.06, 94.07.82.40.3d\n",
+    "stderr": "",
+    "timestamp": "2026-12-12T21:40:42.087521+00:00",
+    "cmd": [
+      "C:\\Windows\\system32\\nvidia-smi.exe",
+      "--query-gpu=index,name,uuid,pci.bus_id,driver_version,vbios_version",
+      "--format=csv,noheader,nounits"
+    ]
+  },
+  "gpu_nvml_parsed": {
+    "index": "0",
+    "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+    "uuid": "GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1",
+    "pci_bus_id": "00000000:01:00.0",
+    "driver_version": "597.06",
+    "vbios_version": "94.07.82.40.3d"
+  },
+  "gpu_wmi": {
+    "exit_code": 0,
+    "stdout": "[\n    {\n        \"Name\":  \"NVIDIA RTX A1000 6GB Laptop GPU\",\n        \"AdapterRAM\":  4293918720,\n        \"DriverVersion\":  \"32.0.15.9706\",\n        \"PNPDeviceID\":  \"PCI\\\\VEN_10DE\\u0026DEV_25BC\\u0026SUBSYS_0C111028\\u0026REV_A1\\\\4\\u00262A12E95E\\u00260\\u00260008\"\n    },\n    {\n        \"Name\":  \"Intel(R) Iris(R) Xe Graphics\",\n        \"AdapterRAM\":  2147479552,\n        \"DriverVersion\":  \"32.0.101.7088\",\n        \"PNPDeviceID\":  \"PCI\\\\VEN_8086\\u0026DEV_A7A0\\u0026SUBSYS_0C111028\\u0026REV_04\\\\3\\u002611583659\\u00260\\u002610\"\n    }\n]\n",
+    "stderr": "",
+    "timestamp": "2026-12-12T21:40:42.161309+00:00",
+    "cmd": [
+      "powershell",
+      "-Command",
+      "Get-CimInstance Win32_VideoController | Select-Object Name, AdapterRAM, DriverVersion, PNPDeviceID | ConvertTo-Json -Depth 3"
+    ]
+  },
+  "cpu_wmi": {
+    "exit_code": 0,
+    "stdout": "{\n    \"Name\":  \"13th Gen Intel(R) Core(TM) i7-13700H\",\n    \"NumberOfCores\":  14,\n    \"NumberOfLogicalProcessors\":  20,\n    \"MaxClockSpeed\":  2400,\n    \"L2CacheSize\":  11776,\n    \"L3CacheSize\":  24576\n}\n",
+    "stderr": "",
+    "timestamp": "2026-12-12T21:40:43.001690+00:00",
+    "cmd": [
+      "powershell",
+      "-Command",
+      "Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors, MaxClockSpeed, L2CacheSize, L3CacheSize | ConvertTo-Json -Depth 3"
+    ]
+  },
+  "cupy": {
+    "available": true,
+    "version": "14.2.0",
+    "device_count": 1,
+    "device_0": {
+      "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "compute_capability": "8.6",
+      "multi_processor_count": 20,
+      "clock_rate_khz": 1297000
+    }
+  },
+  "nvidia_smi_version_raw": {
+    "exit_code": 0,
+    "stdout": "NVIDIA-SMI version  : 597.06\nNVML version        : 597.06\nDRIVER version      : 597.06\nCUDA Version        : 13.2\n",
+    "stderr": "",
+    "timestamp": "2026-12-12T21:40:45.641662+00:00",
+    "cmd": [
+      "C:\\Windows\\system32\\nvidia-smi.exe",
+      "--version"
+    ]
+  }
+}

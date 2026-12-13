@@ -1,0 +1,635 @@
+{
+  "workspace": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20",
+  "generated": "2026-12-09T19:56:21.472744",
+  "git": {
+    "porcelain": [
+      "M ALL-FILES.md",
+      "DU LICENSE",
+      " M README.md",
+      "?? gpu_execution_path_trace_2026-12-09.md",
+      "?? merge_recovery_2026-12-09/",
+      "?? phantom_artifact_warning_index_2026-12-09.md",
+      "?? quantumlab/",
+      "?? recovered_producer_reproduction_report.md",
+      "?? reproduction_amendment_addendum.md",
+      "?? task_register_2026-12-09.md",
+      "?? tool_consumer_producer_matrix.csv",
+      "?? tool_dependency_graph.json",
+      "?? tool_execution_capability_matrix.csv",
+      "?? tool_registry_discrepancies.json",
+      "?? tool_registry_enriched.jsonl",
+      "?? tool_registry_raw.jsonl",
+      "?? workspace_file_inventory.jsonl",
+      "?? workspace_inventory_quick.json"
+    ],
+    "head": "06a4cac1ddfc3de0e353601d82eb5486b6899b70",
+    "branch": "main"
+  },
+  "totals": {
+    "files": 24261,
+    "bytes": 1228537442,
+    "mb": 1171
+  },
+  "files": [
+    {
+      "path": ".gitignore",
+      "size": 1476,
+      "sha256": "555a02237f770190db2070f055c15491f365e3e98762e6513f572366495c387e",
+      "mtime": "2026-12-08T12:28:46.085579"
+    },
+    {
+      "path": "A-Vortex-line.png",
+      "size": 95639,
+      "sha256": "3a1704a7a9ecc3c3224e92b5e58276ad378f24c6ae9156d4829c330a3bcf1fab",
+      "mtime": "2026-12-08T12:28:46.086700"
+    },
+    {
+      "path": "ALL-FILES.md",
+      "size": 59760,
+      "sha256": "2bfb87090d3f21a487821f1bbeb3cbe3c5638f433c9c2e2c6bd5a28666ec84a6",
+      "mtime": "2026-12-09T14:08:07.158900"
+    },
+    {
+      "path": "audit_python_files_report.json",
+      "size": 4783,
+      "sha256": "9c2b9feea8ee71bfbd6b89414e8f491ca41727240f12123e2474c6eb5b50e053",
+      "mtime": "2026-12-08T12:28:29.022386"
+    },
+    {
+      "path": "B\u2014BEC_ground_state.png",
+      "size": 54278,
+      "sha256": "6f5dab1d23c229911538f5c5efe1792134e574cdea3bf30fe8cb5621749cd500",
+      "mtime": "2026-12-08T12:28:46.088645"
+    },
+    {
+      "path": "cache_manifest_entries.json",
+      "size": 73019,
+      "sha256": "bca27490e7c52f356620abb0f5f9a86111d05de7b4d76f11d9aafcaae2eaa34e",
+      "mtime": "2026-12-08T12:28:17.429649"
+    },
+    {
+      "path": "cdp_artifact_classification_forensics.md",
+      "size": 3628,
+      "sha256": "bb54c082aa3357a1a11cfac9e4109f798d7efadc6ec171e82b76fe5d7c08f115",
+      "mtime": "2026-12-08T12:28:48.401939"
+    },
+    {
+      "path": "cdp_artifact_classification_register.json",
+      "size": 1598,
+      "sha256": "d654aa7aaf660d5e73afe8acf8dbdd971578b54cef279739538d9e3ad8a058a1",
+      "mtime": "2026-12-08T12:28:46.192780"
+    },
+    {
+      "path": "census_reconciliation_2026-11-29.md",
+      "size": 7059,
+      "sha256": "c53b56503dfe87a4595176d3f5b47c2f4daf101a36e77925d34c2d16131bf7c6",
+      "mtime": "2026-12-08T12:28:17.431634"
+    },
+    {
+      "path": "check_path.py",
+      "size": 319,
+      "sha256": "8859d6efae730a31b19cf231f5a5f2d2f05fadc67278cae6091a2089835a0f6c",
+      "mtime": "2026-12-08T12:28:17.433155"
+    },
+    {
+      "path": "contract_verification.json",
+      "size": 2132,
+      "sha256": "20ab8dfe403ea9683ac4e9161740b15ee2555ded83d27dbc99f40c1f31bc9f44",
+      "mtime": "2026-12-08T12:28:29.066458"
+    },
+    {
+      "path": "cpd_artifact_recovery_and_pipeline_readiness_assessment.md",
+      "size": 21920,
+      "sha256": "4d488ed76ec6065ebfa7383572d35a12d252e4f19b984fe268e7357a37dce976",
+      "mtime": "2026-12-08T12:28:48.403458"
+    },
+    {
+      "path": "cpd_authoritative_evidence_register.json",
+      "size": 13908442,
+      "sha256": "61c0dba74e8a360bf2e9e1b04163bd71cea8f716d9a730c98aae0cfea0238bad",
+      "mtime": "2026-12-08T12:28:14.639205"
+    },
+    {
+      "path": "cpd_authoritative_evidence_register.sha256",
+      "size": 108,
+      "sha256": "d16db496b98c4d0b9c4339e5c3492bb6890714d6e0a5de3f2d3f5d5b9e0ece5c",
+      "mtime": "2026-12-08T12:28:17.433720"
+    },
+    {
+      "path": "cpd_backend_independence_audit.md",
+      "size": 2127,
+      "sha256": "14bcb9abe2f04d44a6ccfd8c289a62cd05b46d2035c1b32ab6d5f90dcc93b718",
+      "mtime": "2026-12-08T12:28:48.404148"
+    },
+    {
+      "path": "cpd_build_citation_index_2026-11-22.py",
+      "size": 11130,
+      "sha256": "c592385958b653f3357a0377be89cd4c67a9a916f6c9647aac5e5926d608d907",
+      "mtime": "2026-11-22T04:10:16.404201"
+    },
+    {
+      "path": "cpd_certification_manifest.json",
+      "size": 10381,
+      "sha256": "fdd2beaf274790dc6bb72ede69145027d5c73c20c5e179839734c52400f57ec5",
+      "mtime": "2026-11-21T11:07:27.546446"
+    },
+    {
+      "path": "cpd_certification_manifest_v2.json",
+      "size": 71433,
+      "sha256": "d3331cd1246c6f9cee61be752cbcee339af5f0b09a76d7d34613ad285279de63",
+      "mtime": "2026-11-22T18:37:44.883401"
+    },
+    {
+      "path": "cpd_certification_manifest_v3.json",
+      "size": 74029,
+      "sha256": "598d7009cb0f3db458c006a8aa3ae1f2b5cd7fb734141d7f334541ccc3548c11",
+      "mtime": "2026-11-22T18:37:44.885413"
+    },
+    {
+      "path": "cpd_certification_manifest_v4.json",
+      "size": 74750,
+      "sha256": "8af8604c009b72ec9fe2bdd91889d7658efb1faa03779212d2e693f4bcf5739b",
+      "mtime": "2026-11-22T18:37:44.887398"
+    },
+    {
+      "path": "cpd_certification_manifest_v5.json",
+      "size": 75918,
+      "sha256": "763da5ff6dec5c9f4f0f8459d0e8d18dc00748e54863d5acaaac2abd9d66d725",
+      "mtime": "2026-11-22T02:58:03.164971"
+    },
+    {
+      "path": "cpd_certification_manifest_v6.json",
+      "size": 78015,
+      "sha256": "993805fe3b611163b65f7ec1eccd4bea77fd573b8cef10f9760c1d55b2ba05cc",
+      "mtime": "2026-11-22T04:03:03.916553"
+    },
+    {
+      "path": "cpd_certification_manifest_v7.json",
+      "size": 79879,
+      "sha256": "c99f3f2f8368a310619196a39f13e0d4665d0ec0bea5706d3270fb80590ad1d0",
+      "mtime": "2026-11-22T04:15:28.887466"
+    },
+    {
+      "path": "cpd_certification_manifest_v8.json",
+      "size": 76110,
+      "sha256": "3ac5b4121e3d1c20d36ee8648302c2c0790a96ba65298326365b9b8f9c15b4ae",
+      "mtime": "2026-11-22T23:17:55.992990"
+    },
+    {
+      "path": "cpd_chain_index_2026-11-22.py",
+      "size": 9844,
+      "sha256": "2d004300adcca885fbe0d492ecdcd270a5eedb084198d4e2112740c0fbcb27a6",
+      "mtime": "2026-11-21T22:27:20.231888"
+    },
+    {
+      "path": "cpd_consumer_inventory.md",
+      "size": 58727,
+      "sha256": "d1f34ec0899aa433a3423039e314281ccdab803d05c237dc9226b684a35a829b",
+      "mtime": "2026-12-08T12:28:48.406151"
+    },
+    {
+      "path": "cpd_cor_11-27-corrected-classifications.json",
+      "size": 10017,
+      "sha256": "3ad9061037c7e8aad7834ba2c1d8ee45d36345a99dbbac76beb450a5d997e769",
+      "mtime": "2026-12-08T12:28:14.642188"
+    },
+    {
+      "path": "CPD_CROSS_REFERENCE_INDEX.md",
+      "size": 12214,
+      "sha256": "e9e374ce46aa74c2c262098ce000b29db9f7ff1be60b24fb76698690fb8e3db8",
+      "mtime": "2026-12-08T21:57:44.359000"
+    },
+    {
+      "path": "cpd_d273_energy_reconciliation.md",
+      "size": 3553,
+      "sha256": "92ff229159700a1fe88a4ac5b9c3690ef2b13e0e9ebfa341ac81f066e71c1ae3",
+      "mtime": "2026-12-08T12:28:14.643188"
+    },
+    {
+      "path": "cpd_defect_register.json",
+      "size": 10546,
+      "sha256": "214721bf103b57f73486961b35c33b0e8d729e37bc1f3c670961f040071902e1",
+      "mtime": "2026-11-20T14:27:36.815945"
+    },
+    {
+      "path": "cpd_detached_inventory.md",
+      "size": 5600,
+      "sha256": "d198c5376e97c462fc5d667a159720fdb6cba2ef8d66dee19d283b1cf9170e2b",
+      "mtime": "2026-12-08T12:28:49.031483"
+    },
+    {
+      "path": "cpd_domain27_index_repair_verify_2026-11-22.py",
+      "size": 1795,
+      "sha256": "9390604e5b1c7dfcb16873b5f825c0a0532fd520bb9f7df1c958abbfe433a0a6",
+      "mtime": "2026-11-22T03:58:47.226874"
+    },
+    {
+      "path": "cpd_domain_certification_matrix.md",
+      "size": 9291,
+      "sha256": "0aab640bc9af5f18ccc7f1f449ba83638e88285293bced5ba7b6d68a132b6582",
+      "mtime": "2026-12-08T12:28:48.407152"
+    },
+    {
+      "path": "cpd_domain_execution_manifest.json",
+      "size": 1728,
+      "sha256": "133b4616230e661399402b51b788e1c685b71c5ae42bd00553dc4c82129da077",
+      "mtime": "2026-12-08T12:28:14.645888"
+    },
+    {
+      "path": "cpd_domain_variable_evidence_matrix.md",
+      "size": 7329,
+      "sha256": "d694798b0236a21c97b9b722d967920c44a7d896d697fd1f23eb2d0d1587efcf",
+      "mtime": "2026-11-21T10:45:30.456419"
+    },
+    {
+      "path": "cpd_domain_verdict_register.json",
+      "size": 4652,
+      "sha256": "3219d906e8b52a867f3da760001808cb492b8c699e7d1a23e39280415179a8bb",
+      "mtime": "2026-11-21T11:05:35.222696"
+    },
+    {
+      "path": "cpd_evidence_classification_corrected.md",
+      "size": 7425,
+      "sha256": "ac34e280dc5990393ae76df8bbc704a6da3be72b601a3e0b97412c40b5ddbc47",
+      "mtime": "2026-12-08T12:28:14.646894"
+    },
+    {
+      "path": "cpd_evidence_freeze_2026-11-21.json",
+      "size": 32264,
+      "sha256": "79aad421415893ab85c5262df5ac3cc51981bdb4abadd581c7ba83f01c9f6c50",
+      "mtime": "2026-11-21T11:21:22.502822"
+    },
+    {
+      "path": "cpd_evidence_index.json",
+      "size": 3311,
+      "sha256": "697531d7d41f96c5480ef4c41f75c89f5824aa89284cfe63c00de87a03b9969e",
+      "mtime": "2026-11-21T05:21:21.162937"
+    },
+    {
+      "path": "cpd_evidence_lineage_graph.json",
+      "size": 3157,
+      "sha256": "5ed27c3064952ab92a66ab8f14e250bdf4ec5b24948f5b03c9e59004cbecab62",
+      "mtime": "2026-11-21T11:05:35.218182"
+    },
+    {
+      "path": "cpd_final_audit.md",
+      "size": 17799,
+      "sha256": "3356e9bdee78a8f38f480c4db3b4ad7064637153cb6f560bae677eda3dbd3ddb",
+      "mtime": "2026-12-08T12:28:48.408151"
+    },
+    {
+      "path": "cpd_independent_physics_validation.md",
+      "size": 2663,
+      "sha256": "5fce1bac547c80c67ada7eac00504c1b8ce5cd7041cc45ac335276bfda83aef9",
+      "mtime": "2026-12-08T12:28:48.409168"
+    },
+    {
+      "path": "cpd_independent_recomputation.json",
+      "size": 1863,
+      "sha256": "50fe168fabe90ddc3f401b28b5909afdab88e99ab629c29c3fa6ee979f435bcb",
+      "mtime": "2026-12-08T12:28:14.655909"
+    },
+    {
+      "path": "cpd_independent_recomputation.py",
+      "size": 11906,
+      "sha256": "382fa86a2b96f4bca4a6f25f746c353afaaeba039b476cd9664258643ca8103b",
+      "mtime": "2026-12-08T12:28:16.317079"
+    },
+    {
+      "path": "cpd_legacy_td_probe_2026-11-21.json",
+      "size": 2241,
+      "sha256": "97f43014f1a7d3c44290614333587ee2ba34f24dbe99934b0c8ccfa6888af9ac",
+      "mtime": "2026-11-21T21:54:49.417844"
+    },
+    {
+      "path": "cpd_legacy_td_probe_2026-11-21.py",
+      "size": 4154,
+      "sha256": "a1113d67d7e5428888a3cec4338c7ade48904640df3db05e27d062cdda2016b5",
+      "mtime": "2026-11-21T21:54:39.197652"
+    },
+    {
+      "path": "cpd_legacy_td_verdict_2026-11-21.json",
+      "size": 2382,
+      "sha256": "af5f07507f4c5f72c7c4bc099b3b83df3c345c1dcaaf3cc15db0ec3a85fc4f71",
+      "mtime": "2026-11-21T21:57:38.520284"
+    },
+    {
+      "path": "cpd_legacy_td_verdict_2026-11-21.py",
+      "size": 5277,
+      "sha256": "8b612c832e0e19f850f1763ac66a0a1580118ad7753ce4f69c16ef4abbfa813f",
+      "mtime": "2026-11-21T21:57:25.977648"
+    },
+    {
+      "path": "cpd_mathematical_validation_report.md",
+      "size": 6972,
+      "sha256": "a35a9586b674233dc2e4d3f275b0f38d5e55e6797f325929d42baf6aa6347363",
+      "mtime": "2026-12-08T12:28:48.410154"
+    },
+    {
+      "path": "cpd_mock_and_fixture_register.json",
+      "size": 1738,
+      "sha256": "f4fdea9c01651ea468274d452cb877f92bf8492a4e030fa8802dd8c58db86456",
+      "mtime": "2026-12-08T12:29:19.536426"
+    },
+    {
+      "path": "cpd_mock_fixture_forensics.md",
+      "size": 3608,
+      "sha256": "b947c597b97667cc62bbd8dbf355f380b09b0e092c33439f1446b18c71f7c75b",
+      "mtime": "2026-12-08T12:28:49.353566"
+    },
+    {
+      "path": "cpd_phase2_revised_assessment.md",
+      "size": 4133,
+      "sha256": "b895b4010e07d369a8e1d00b337ce502b9989c79896d23050894a22c914ad118",
+      "mtime": "2026-12-08T12:28:48.411160"
+    },
+    {
+      "path": "cpd_phase35_1_audit_report_2026-11-28.md",
+      "size": 5048,
+      "sha256": "e7638424dac333088830487a49f9e2ad8bb2a81226619a2996c9f130db0c4d4c",
+      "mtime": "2026-12-08T12:28:14.666989"
+    },
+    {
+      "path": "cpd_phase35_acceptance_criteria.md",
+      "size": 6646,
+      "sha256": "a58be73832d508a6afc82f652a90a268d0d29ee7e9a81d947bdc5b30b7027ed2",
+      "mtime": "2026-12-08T12:28:48.413172"
+    },
+    {
+      "path": "cpd_phase35_environment_probe.py",
+      "size": 19343,
+      "sha256": "ef2e1c72d545847774db95325f6e7d1dd45fa8a679b4e76026e2b69480d77c3a",
+      "mtime": "2026-12-08T12:28:14.670039"
+    },
+    {
+      "path": "cpd_physics_validation_matrix.md",
+      "size": 28400,
+      "sha256": "446491262be6fe0ce44bbc740f9c14240213c6bfd3c771a08b4102537a8ac6d1",
+      "mtime": "2026-12-08T12:28:48.414152"
+    },
+    {
+      "path": "cpd_pipeline_blueprint_2026-11-23.md",
+      "size": 6494,
+      "sha256": "48c4859d1773c88ddb0a30f457cf29cc86e82d89f718a587c80689caf8753da3",
+      "mtime": "2026-12-08T21:57:44.361001"
+    },
+    {
+      "path": "cpd_pks_capture_pilot_2026-11-22.py",
+      "size": 6835,
+      "sha256": "024ba49f9c847bd3fd090ba234819cb4dfd0ffe35ab7a6da3eb446ed9038a3ed",
+      "mtime": "2026-11-21T23:16:49.471903"
+    },
+    {
+      "path": "cpd_pks_equation_audit_2026-11-22.py",
+      "size": 12810,
+      "sha256": "c0d64381663234a6716c2834f761389cd79d0874cb06e62edc16cc38783c6912",
+      "mtime": "2026-11-21T23:27:34.398465"
+    },
+    {
+      "path": "cpd_pks_research_index_builder_2026-11-22.py",
+      "size": 16725,
+      "sha256": "af20449561b98e20a39886b3470b2e1e970794008401fd5e301194b251970ed7",
+      "mtime": "2026-11-21T22:58:12.900333"
+    },
+    {
+      "path": "cpd_pks_temporal_diff_2026-11-22.py",
+      "size": 12552,
+      "sha256": "50c15be7c201e72f2f18cc7e6515e588e88179110b905ef5efea2ba7534d9997",
+      "mtime": "2026-11-22T21:27:58.936640"
+    },
+    {
+      "path": "cpd_producer_authenticity_audit.md",
+      "size": 5190,
+      "sha256": "1f7249e61b72a6ae2e3ecd8a28f7acdce63380106b691abd4d2d5579b7c4cda4",
+      "mtime": "2026-12-08T21:56:44.536236"
+    },
+    {
+      "path": "cpd_producer_inventory.md",
+      "size": 165089,
+      "sha256": "dceae7035e59636adfc41abe55204d6088dfa3a54dd12ead70f499775aa02a6d",
+      "mtime": "2026-12-08T12:28:48.418223"
+    },
+    {
+      "path": "cpd_progression_audit_execution_verified_2026-11-23.md",
+      "size": 16442,
+      "sha256": "e9d3a03c3b8d771089e955b82b7e7d4912262edc11f0a78e6144c578a26a5c87",
+      "mtime": "2026-12-08T12:28:48.419207"
+    },
+    {
+      "path": "cpd_progression_audit_report_2026-11-23.md",
+      "size": 16976,
+      "sha256": "9aaae616babd7aa52842c025affa16bda2fbd497ae9e477681e8b705b14b9417",
+      "mtime": "2026-12-08T12:28:48.420225"
+    },
+    {
+      "path": "cpd_provenance_audit_corrected_2026-11-27.json",
+      "size": 23526,
+      "sha256": "19b7e339d334abae007750695b365236ab98da866b145a4c4b6c4a33a9d62d91",
+      "mtime": "2026-12-08T12:28:14.675018"
+    },
+    {
+      "path": "cpd_provenance_audit_report_2026-11-27.json",
+      "size": 17158,
+      "sha256": "3888dfcb6a8e971d75ef5b018c1e601e55d196ff08d83bfa497ce81dc27e14a3",
+      "mtime": "2026-12-08T21:56:44.537236"
+    },
+    {
+      "path": "cpd_quantum_3d_assets.py",
+      "size": 7969,
+      "sha256": "e887b158dcc3a87e264dd874211a532cf3a63e53551bcfee32de98fbeee56df1",
+      "mtime": "2026-11-21T22:10:27.823195"
+    },
+    {
+      "path": "cpd_quantum_3d_asset_suite.py",
+      "size": 10765,
+      "sha256": "c7f2d13c01af8d080a4ab4525bd7d70471cdf69fd13d3939c96b0ab3faaa94c9",
+      "mtime": "2026-11-21T22:21:45.583407"
+    },
+    {
+      "path": "cpd_rasidi_kingwen_lineage_2026-11-22.md",
+      "size": 9633,
+      "sha256": "fb327941b5ded29bf4800df34da7748e465583565f081c775b78dd7a6a2e97c4",
+      "mtime": "2026-12-08T21:56:44.538237"
+    },
+    {
+      "path": "cpd_relationship_graph.json",
+      "size": 593696,
+      "sha256": "a89f99c467189575b065b653a2c3b05e664aa10b4235b37edd27f31b8e2775fe",
+      "mtime": "2026-11-20T14:25:45.032813"
+    },
+    {
+      "path": "cpd_remediation_plan.md",
+      "size": 8453,
+      "sha256": "a78bf456c42a46622ee5ac90ad7a4aa46a2ea405940c83f6ba423bc198c71b4a",
+      "mtime": "2026-12-08T21:57:44.361001"
+    },
+    {
+      "path": "cpd_retrieve_primary_references_2026-11-22.py",
+      "size": 4323,
+      "sha256": "1ac8e252e972aa8d7e3373384970514f2c59249b8dcd4a03b9d8acfe02fcdf9f",
+      "mtime": "2026-11-22T04:08:53.520069"
+    },
+    {
+      "path": "cpd_schauberger_research_atlas_2026-11-22.md",
+      "size": 23896,
+      "sha256": "08db3479183837e0f5a90203285945393e60de056b07dd54c2d40e5a64b1e3bf",
+      "mtime": "2026-12-08T12:28:48.422224"
+    },
+    {
+      "path": "cpd_shared_node_index_2026-11-23.json",
+      "size": 321477,
+      "sha256": "12acb501a0b63ed50fdf4620e5639a43da4d8da57f5ca07b8af1fafa9d3ba131",
+      "mtime": "2026-12-08T12:28:14.678562"
+    },
+    {
+      "path": "cpd_solver_api_contract.md",
+      "size": 3233,
+      "sha256": "ef683764ed14db41d49fc726175807682ac971cf3ef2e6a56b7b3d49cd874a43",
+      "mtime": "2026-12-08T12:28:48.423223"
+    },
+    {
+      "path": "cpd_solver_fix_evidence.md",
+      "size": 3428,
+      "sha256": "cf0742efea08685133095eb4d5a9a18110eafd326d30762a7a10df108b8f1367",
+      "mtime": "2026-12-08T12:28:48.424728"
+    },
+    {
+      "path": "cpd_solver_lifecycle_audit.md",
+      "size": 2349,
+      "sha256": "62e7c4a2c0d01c5681fc9796a30431742e71f34e999bf6529ef57f809028f912",
+      "mtime": "2026-12-08T12:28:48.425336"
+    },
+    {
+      "path": "cpd_solver_usage_audit.md",
+      "size": 3067,
+      "sha256": "b72439c43ef52472ebd29e15ed77f4d00cacfc7757151405ac80e9dcf37dcecf",
+      "mtime": "2026-12-08T12:28:48.426364"
+    },
+    {
+      "path": "cpd_stage1_cpd_v1_reproduction_2026-11-23.md",
+      "size": 3727,
+      "sha256": "44cdc59b031347976567ef307d3dbf1a651f8a4833bde92ea50dd8cbd0875b25",
+      "mtime": "2026-12-08T12:28:14.680565"
+    },
+    {
+      "path": "cpd_stage1_cupy_conditional_failures_2026-11-23.md",
+      "size": 2548,
+      "sha256": "88c08b55ec968259ff2c7565df8b9544505e3ea5d8a5284da9d2a34ecdd62fdd",
+      "mtime": "2026-12-08T12:28:14.681603"
+    },
+    {
+      "path": "cpd_stage1_qualifications_2026-11-23.md",
+      "size": 4304,
+      "sha256": "e3d180ec4f9e734f494374397755a8cf0760bbcbacb314ab55c613853daedf00",
+      "mtime": "2026-12-08T12:28:14.682563"
+    },
+    {
+      "path": "cpd_stage1_remediation_evidence_cpd_p0_1_2026-11-23.md",
+      "size": 5442,
+      "sha256": "a290b896deebbcc838a063634239f388c2bd62a2e3f25a478c4d706ddf918764",
+      "mtime": "2026-12-08T12:28:14.684574"
+    },
+    {
+      "path": "cpd_stage1_test_consumer_contract.py",
+      "size": 3448,
+      "sha256": "aede8beac8b955b27f05ee6f14b40f2b271c8bc60caf12ffa717075fd136b55e",
+      "mtime": "2026-12-08T12:28:14.685563"
+    },
+    {
+      "path": "cpd_stage1_test_cpd_p0_1.py",
+      "size": 5031,
+      "sha256": "3ead12e58bd6675c807026dc51150dec87f0fa8d165dc4279bd16e1d65ca80f9",
+      "mtime": "2026-12-08T12:28:14.686578"
+    },
+    {
+      "path": "cpd_stage1_test_cpd_v1.py",
+      "size": 3764,
+      "sha256": "be024447d9b91906aed93af92b47b7e39da673f3a36adbf74759ffa75f28a20e",
+      "mtime": "2026-12-08T12:28:14.688107"
+    },
+    {
+      "path": "cpd_stage1_test_cpd_v1_gpu.py",
+      "size": 3518,
+      "sha256": "4d0368f32ba9055e9cef3149579b69b9be2d0d7c1df133ff09b65ea4460335fe",
+      "mtime": "2026-12-08T12:28:14.689137"
+    },
+    {
+      "path": "cpd_traceability_27plus.json",
+      "size": 5991,
+      "sha256": "1c9678d61fcc90456e85a5839243a2f3c6f69730013a976f40ebc85e98b91c45",
+      "mtime": "2026-11-21T10:17:55.679776"
+    },
+    {
+      "path": "cpd_v1_acceptance_predicate_audit.py",
+      "size": 5894,
+      "sha256": "f712f199d30b7b57d5e283b1752ad5e5d3dc86d00f9b2e1e2f514c135b51dad5",
+      "mtime": "2026-12-08T12:28:14.690137"
+    },
+    {
+      "path": "cpd_v1_b_mechanism_isolated_2026-11-23.md",
+      "size": 5086,
+      "sha256": "3f6a965d79f7efbbba46271c5746db7146f18ec088b1717a38a637db3955127d",
+      "mtime": "2026-12-08T12:28:14.691141"
+    },
+    {
+      "path": "cpd_v1_b_phase_defect_verification.py",
+      "size": 9399,
+      "sha256": "bc2eb854afeb255c24ed471bb29623f1e7ecbb88590d48ef2f38a5947d4fdc88",
+      "mtime": "2026-12-08T12:28:14.692142"
+    },
+    {
+      "path": "cpd_v1_closure_gate.py",
+      "size": 12757,
+      "sha256": "e5dc50e8fba778480783a4368eec2b1d576b23eda03690de139c514ec7881fbe",
+      "mtime": "2026-12-08T12:28:14.693142"
+    },
+    {
+      "path": "cpd_v1_evaluator_contract.py",
+      "size": 18531,
+      "sha256": "ac1f43a0343ef36ad41917d9f3657d3e54bcc2a5afa2251c63f5a06041469d3a",
+      "mtime": "2026-12-08T12:28:14.694649"
+    },
+    {
+      "path": "cpd_v1_field_adversarial_tests.py",
+      "size": 8257,
+      "sha256": "ae40ca66bbc33079921c20ad5ce97272eb0a37f94233a5f31f3bc07939745552",
+      "mtime": "2026-12-08T12:28:14.695654"
+    },
+    {
+      "path": "cpd_v1_nested_contour_surface_2026-11-24.md",
+      "size": 3300,
+      "sha256": "a46a1ee1bea7bfa76b146bd8510f497e0aa63188165715913ed1ec5ba6c82bf7",
+      "mtime": "2026-12-08T12:28:14.696681"
+    },
+    {
+      "path": "cpd_value_class_contract_2026-11-23.json",
+      "size": 3318,
+      "sha256": "24c01cda421d3537ab80a04efd24f29553feb7af41820d29e96a54b082b36134",
+      "mtime": "2026-12-08T12:28:14.698508"
+    },
+    {
+      "path": "cpd_variable_provenance_register.json",
+      "size": 16079,
+      "sha256": "b3a5a59934356f26585339833741c17d339d1bc0a1f7ac913043d7ef8a864356",
+      "mtime": "2026-11-21T11:41:42.057725"
+    },
+    {
+      "path": "cpd_verification_chain_index_2026-11-22.json",
+      "size": 57618,
+      "sha256": "97d986d803c3e91f03b207aee46f4ba1d6b4e70e0fd846260d6183be0ac07c23",
+      "mtime": "2026-11-21T22:27:32.619807"
+    },
+    {
+      "path": "cpd_vortex_core_finder_2026-11-22.py",
+      "size": 5276,
+      "sha256": "bc6d374bb2f3ab15e9882d724736417daffaaf9fb0b899e9e88d5a318867e9a8",
+      "mtime": "2026-11-22T00:26:48.148117"
+    },
+    {
+      "path": "cpd_vortex_d3_acceptance_2026-11-22.py",
+      "size": 8448,
+      "sha256": "cbe471334e2da438275f4ae666273b54112ce5db7d35f0a94bcf5dd70fc3b5af",
+      "mtime": "2026-11-22T02:37:31.988681"
+    }
+  ]
+}

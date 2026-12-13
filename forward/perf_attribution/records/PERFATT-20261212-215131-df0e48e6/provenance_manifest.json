@@ -1,0 +1,27 @@
+{
+  "script_sha256": "44ed449f7314cb5684f8f41d224c365a9c35cf5988c65b8b1e45eb4d3d3d577a",
+  "hw_run_id": "HWTEL-20261212-215131-21c43a80",
+  "perf_run_id": "PERFATT-20261212-215131-df0e48e6",
+  "artifacts": [
+    {
+      "path": "forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/source_identity.json",
+      "producer": "acquire_source_identity",
+      "sha256": "d9b500cbfed0c5ae86aeed92a674697c4a1fc8baf97f5b8e6d78ddd2f488e1e1"
+    },
+    {
+      "path": "forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json",
+      "producer": "qualify_evidence",
+      "sha256": "7ccb069c72e1746149e3240a6b0b2a1bd051049a64e64cb9ef86ef56994a0f73"
+    },
+    {
+      "path": "forward/perf_attribution/records/PERFATT-20261212-215131-df0e48e6/environment_identity.json",
+      "producer": "build_environment_identity",
+      "sha256": "e4091a80a8958cc3a8d98ad99831dade28f5b2bda677f34fe5ab67e2d5313eb8"
+    },
+    {
+      "path": "forward/perf_attribution/records/PERFATT-20261212-215131-df0e48e6/performance_attribution_report.json",
+      "producer": "run_performance_attribution",
+      "sha256": "78880ebab8fabfcfb997b9155ec54555a7cabf963dc5ae413e0074017163d8a6"
+    }
+  ]
+}
