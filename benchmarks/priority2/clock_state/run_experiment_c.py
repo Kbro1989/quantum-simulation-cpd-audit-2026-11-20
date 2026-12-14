@@ -33,7 +33,7 @@ import random
 import subprocess
 import threading
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 from collections import defaultdict
 
 sys.path.insert(0, "/c/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20")
@@ -251,7 +251,7 @@ def main():
     
     # Record environment metadata
     env_meta = {
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "pid": os.getpid(),
         "python_executable": sys.executable,
         "n_blocks": n_blocks,
@@ -328,7 +328,7 @@ def main():
             "A": "idle_gap_between_trials",
             "B": "consecutive_no_idle",
         },
-        "timestamp": datetime.utcnow().isoformat() + "Z",
+        "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
     }
     with open(output_dir / "workload_manifest.json", "w") as f:
         json.dump(manifest, f, indent=2)

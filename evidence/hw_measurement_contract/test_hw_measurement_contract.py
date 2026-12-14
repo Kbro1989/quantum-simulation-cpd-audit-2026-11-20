@@ -1,10 +1,19 @@
 """
-Hardware Measurement Evidence Contract -- Adversarial Test Suite
+Hardware Measurement Evidence Contract — CONTRACT TESTS ONLY
 
-Adversarial tests for each HME requirement:
-- Null/zero distinction adversarial cases
-- Partial run simulation
-- CPU fallback attribution tests
+These tests verify SOFTWARE CONTRACT BEHAVIOR:
+- MeasurementValue null/zero distinction and serialization
+- MeasurementRecord SHA-256 determinism and JSONL structure
+- EvidenceHarness partial-run preservation and failure provenance
+- Historical artifact immutability and append-only behavior
+
+THESE TESTS DO NOT VERIFY:
+- Actual GPU/CPU/CUDA runtime behavior
+- Real measurement pipeline execution
+- Genuine hardware performance or numerical correctness
+
+Real hardware qualification requires separate execution verification
+with actual device kernels, synchronization, readback, and output validation.
 """
 
 from __future__ import annotations

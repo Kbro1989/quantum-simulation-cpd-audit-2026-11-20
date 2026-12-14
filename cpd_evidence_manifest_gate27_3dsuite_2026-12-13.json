@@ -1,0 +1,481 @@
+{
+ "document": "quantum-simulation-cpd-audit-2026-11-20",
+ "title": "Per-Experiment Evidence Manifest — Gate 27 (Domain 27) + 3D Asset Suite",
+ "version": "1.0",
+ "date": "2026-12-13",
+ "chain": "test -> producer -> configuration -> measurements -> visual outputs -> execution record -> interpretation",
+ "provenance_classes": {
+  "SOURCE_VERIFIED": "Producer implementation inspected; dependency relationships established",
+  "OUTPUT_RECORDED": "Values exist in files with recorded hashes",
+  "SOURCE_LINKED": "Producer-to-output file references established at source level",
+  "EXECUTION_AUTHENTICATED": "A log/trace ties the script run to the output files",
+  "NOT AUTHENTICATED": "No execution trace ties scripts to output files",
+  "NOT SCIENTIFIC EVIDENCE": "Visualization derived from JSON; illustrative, not a measurement",
+  "MISSING": "File/script referenced but absent on disk",
+  "STALE": "Manifest references paths/files that do not exist on disk"
+ },
+ "experiments": [
+  {
+   "id": "GATE27-DOMAIN27",
+   "title": "Domain 27 — zero-floor / CPU-GPU / FFT / precision",
+   "test": "domain27_zero_floor (4 tests: gaussian_tail_decay, vortex_core_density_floor, fft_numerical_zeros, energy_threshold_with_zero_floor)",
+   "configuration": {
+    "repo": "quantum-simulation-cpd-audit-2026-11-20",
+    "note": "Producers self-contained; no external config; thresholds in-script."
+   },
+   "producers": [
+    {
+     "id": "G27-PROD-01",
+     "kind": "producer_script",
+     "path": "nvidia_validation/domain27_zero_floor/zero_floor_classification.py",
+     "bytes": 15208,
+     "sha256": "02800178c3675b5e008409a557bf52f6123ed6a2d2bfb50b8480513dec4bab3b",
+     "produces": "domain27_zero_floor_comparison.json",
+     "provenance": "SOURCE_VERIFIED",
+     "note": "Writes domain27_zero_floor_comparison.json; precision/subnormal/NaN/GPU-memory tests"
+    },
+    {
+     "id": "G27-PROD-02",
+     "kind": "producer_script",
+     "path": "nvidia_validation/domain27_zero_floor/physics_integration.py",
+     "bytes": 17726,
+     "sha256": "7d5147f3b805a95d787c3f2a5cca80e5fa8f7f05def39e3dac3568293dc1b0f8",
+     "produces": "domain27_zero_floor_physics.json; gaussian_tail_abs_sq.png; tail_threshold_summary.png",
+     "provenance": "SOURCE_VERIFIED",
+     "note": "Writes domain27_zero_floor_physics.json; also emits gaussian_tail_abs_sq.png + tail_threshold_summary.png"
+    },
+    {
+     "id": "G27-PROD-03",
+     "kind": "producer_script",
+     "path": "nvidia_validation/domain27_zero_floor/generate_validation_artifacts.py",
+     "bytes": 15107,
+     "sha256": "220eaac1bfcc487d11f5f828110c1935d3a54444a7fa17f5989cb4ca65a4bc13",
+     "produces": "10 PNG + 2 GIF + validation_index.html",
+     "provenance": "SOURCE_VERIFIED",
+     "note": "FAIL-CLOSED reader of _physics.json; emits remaining 10 PNG + 2 GIF + validation_index.html"
+    }
+   ],
+   "numerical_outputs": [
+    {
+     "id": "G27-OUT-01",
+     "kind": "numerical_output",
+     "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_physics.json",
+     "bytes": 9083,
+     "sha256": "64c60e39ff1d9ef3028b2ea6924151e0116b52d333ae979aafd9cd1f2f2a93cd",
+     "produces": null,
+     "provenance": "OUTPUT_RECORDED (execution provenance NOT AUTHENTICATED)",
+     "note": "Physics measurements for 4 tests"
+    },
+    {
+     "id": "G27-OUT-02",
+     "kind": "numerical_output",
+     "path": "nvidia_validation/domain27_zero_floor/domain27_zero_floor_comparison.json",
+     "bytes": 3148,
+     "sha256": "54cc83b25dc97ade91aa08aed8a42dc02cb00acacb2b299bfecd1c5b35353f02",
+     "produces": null,
+     "provenance": "OUTPUT_RECORDED (execution provenance NOT AUTHENTICATED)",
+     "note": "Comparison/classification results"
+    }
+   ],
+   "visual_outputs": [
+    {
+     "id": "G27-VIS-01",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/cpu_vs_gpu_energy.png",
+     "bytes": 36044,
+     "sha256": "6b2d76815ed2f1d0f5d634113131cee0258486091388c630d3697b3f914eabc2",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-02",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/classification_breakdown.png",
+     "bytes": 31485,
+     "sha256": "849474e7bbb5a6382fcb9d7e3167f8599c9b43f14169f516d7e7c49936092d18",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-03",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/energy_threshold_with_zero_floor/energy_distribution.png",
+     "bytes": 35163,
+     "sha256": "2d65d83d8052d67cc83da72fe250a96e429cc568493f84011e6f00cad804f162",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-04",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/fft_numerical_zeros/fft_magnitude_spectrum.png",
+     "bytes": 33504,
+     "sha256": "7903782b442add4ae065031f6f8bef85e7e7501b683a331b147e2c3aeceed363",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-05",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/fft_numerical_zeros/fft_zero_components.png",
+     "bytes": 34869,
+     "sha256": "c47e1344e1249b44dd552ca357e4dfbaf97e780ce0cdff15d19c4d11f4b6d453",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-06",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/fft_numerical_zeros/phase_agreement.png",
+     "bytes": 31095,
+     "sha256": "83bd13eb313493fd805775249aa8b18ddaf1d07a2de88665f26f9fa98cad7a42",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-07",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/gaussian_current_evolution/gaussian_center.png",
+     "bytes": 32924,
+     "sha256": "c31c0f666e324651a9bde3c08096457680a2263883c1439f728d52de45c5194d",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-08",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/gaussian_current_evolution/gaussian_evolution.gif",
+     "bytes": 32875,
+     "sha256": "d3ff0f8f2747410272edbddf697c7c74f65b6f9c00c8ffb261afe8d0bab25efe",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Animation; related to, not independent of, gaussian_center/variance frames (same experiment)"
+    },
+    {
+     "id": "G27-VIS-09",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/gaussian_current_evolution/gaussian_variance.png",
+     "bytes": 35667,
+     "sha256": "41c2b9cac409afdc02415eab1bc14efb91fc25125ba102a7e3a87d6d74a7a5a2",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-10",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/gaussian_tail_decay/gaussian_tail_abs_sq.png",
+     "bytes": 57864,
+     "sha256": "eabf7af2c82f903e8b0945ec7f3bc68c31f9fd341e95ea1d35d00a2d2ccc240a",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-02; illustrative"
+    },
+    {
+     "id": "G27-VIS-11",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/gaussian_tail_decay/tail_threshold_summary.png",
+     "bytes": 44862,
+     "sha256": "d790de4bb5f5d99ad681be02645b705eece4ae7f3b647891f513474dac70a69d",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-02; illustrative"
+    },
+    {
+     "id": "G27-VIS-12",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/cpu_vs_gpu_density.png",
+     "bytes": 36511,
+     "sha256": "c1a595b4762aab9dd83e4593226ce709d029aa80444b6b65aa985afce04c59f7",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-13",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/vortex_core_density.png",
+     "bytes": 32459,
+     "sha256": "15fc12e5456163d53deb5809bc0f7dddc1a676fbfd1c1aa9a60f6f28515b48ce",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "From JSON by PROD-03; illustrative"
+    },
+    {
+     "id": "G27-VIS-14",
+     "kind": "visualization",
+     "path": "nvidia_validation/domain27_zero_floor/vortex_core_density_floor/vortex_evolution.gif",
+     "bytes": 78356,
+     "sha256": "fa7ae8ca21ecb5cbc6a2a258732e4e47c27bb16c7d0be0db44e49808a5c44487",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Animation; related to, not independent of, vortex_core_density.png (same experiment)"
+    }
+   ],
+   "execution_record": {
+    "id": "G27-EXEC",
+    "kind": "execution_record",
+    "path": null,
+    "bytes": null,
+    "sha256": null,
+    "produces": null,
+    "provenance": "MISSING",
+    "note": "No log/trace ties the three producers to the JSON/PNG/GIF outputs. The only *.json in the directory is pix2text_extraction_report.json, which records a FAILED extraction ('Page' object is not subscriptable) for 3 PNGs — not a producer execution record."
+   },
+   "interpretation": {
+    "id": "G27-INTERP",
+    "kind": "interpretation",
+    "path": "README.md",
+    "bytes": 60548,
+    "sha256": "4aa7b0d8b9475469254e53c01ff98ef53aeb70fef64b91278c17e03a42b3e539",
+    "produces": null,
+    "provenance": "SOURCE_LINKED",
+    "note": "Gate 27 re-evaluation flags in README.md (lines 21-32) and cpd_final_audit.md; manifest does not itself cite the interpretation artifact."
+   },
+   "gaps": [
+    "No authenticated execution record ties PROD-01/02/03 to OUT-01/02 or VIS-01..14.",
+    "pix2text_extraction_report.json documents a FAILED extraction (3 PNGs), not a successful producer run.",
+    "Existing d27_3_provenance_manifest_2026-11-28.json marks all VIS 'NOT scientific evidence' and both OUT 'execution provenance NOT AUTHENTICATED' — consistent; this file adds the explicit chain + gap register."
+   ]
+  },
+  {
+   "id": "3D-ASSET-SUITE",
+   "title": "3D asset suite — A_vortex_line / B_bec_ground_state / C_gpu_parity",
+   "test": "Real PLY/OBJ isosurfaces from quantumlab physics + PNG/GIF per tested output + measured GPU/CPU parity (levels 0.5/0.15/0.03)",
+   "configuration": {
+    "repo": "quantum-simulation-cpd-audit-2026-11-20",
+    "note": "Producers live at REPO ROOT, not in the suite dir. manifest.json records the PRODUCTION repo head 44f30e3, not audit HEAD f6a7580."
+   },
+   "producers": [
+    {
+     "id": "SUITE-PROD-01",
+     "kind": "producer_script",
+     "path": "cpd_quantum_3d_asset_suite.py",
+     "bytes": 10765,
+     "sha256": "c7f2d13c01af8d080a4ab4525bd7d70471cdf69fd13d3939c96b0ab3faaa94c9",
+     "produces": "meshes + frame PNGs + GIFs for A/B/C",
+     "provenance": "SOURCE_VERIFIED",
+     "note": "Writes meshes (PLY/OBJ) + frame PNGs + GIF per case via emit_frames(); FRAME_RELATIVE thresholds"
+    },
+    {
+     "id": "SUITE-PROD-02",
+     "kind": "producer_script",
+     "path": "cpd_quantum_3d_assets.py",
+     "bytes": 7969,
+     "sha256": "e887b158dcc3a87e264dd874211a532cf3a63e53551bcfee32de98fbeee56df1",
+     "produces": "mesh/asset outputs",
+     "provenance": "SOURCE_VERIFIED",
+     "note": "Companion mesh/asset exporter; CPU/NumPy, FRAME_RELATIVE"
+    },
+    {
+     "id": "SUITE-PROD-03",
+     "kind": "producer_script",
+     "path": "cpd_vortex_diagnostics_2026-11-22.py",
+     "bytes": 9611,
+     "sha256": "d67ceb47ccee6f7b349934b9742d47ea9500e2f038ad46e00efb853989a2a4c2",
+     "produces": "15 PLY + 5 PNG + 1 GIF",
+     "provenance": "SOURCE_VERIFIED",
+     "note": "Vortex diagnostics; CPU/NumPy, GLOBAL_FIXED; 15 PLY + 5 PNG + 1 GIF"
+    }
+   ],
+   "numerical_outputs": [
+    {
+     "id": "SUITE-OUT-01",
+     "kind": "numerical_output",
+     "path": "quantum_3d_asset_suite/manifest.json",
+     "bytes": 13951,
+     "sha256": "39e120c54d8b2b146c543d7969c9568f6abc6364802bdb29569b1b6316489318",
+     "produces": null,
+     "provenance": "OUTPUT_RECORDED (execution provenance NOT AUTHENTICATED)",
+     "note": "Case manifest: grid, steps, backends, mesh sha256, frame_evidence. repository_head=44f30e3 (PRODUCTION repo), not audit HEAD f6a7580."
+    },
+    {
+     "id": "SUITE-OUT-02",
+     "kind": "numerical_output",
+     "path": "quantum_3d_asset_suite/manifest.json.correction_candidate",
+     "bytes": 31209,
+     "sha256": "ae9ab72a5089560c438f1023353a12c182812604e102e9c5653e78f8acb30a3b",
+     "produces": null,
+     "provenance": "OUTPUT_RECORDED",
+     "note": "Frozen correction candidate (38 entries); original manifest preserved"
+    }
+   ],
+   "visual_outputs": [
+    {
+     "id": "SUITE-VIS-01",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/A_vortex_line/vortex_line_frame_000.png",
+     "bytes": 206499,
+     "sha256": "835e3b6df868eab97e0756983c26835acee86b5988b3848145ee4b1fcec0d46f",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 0 of A; PROD-01 emit_frames()"
+    },
+    {
+     "id": "SUITE-VIS-02",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/A_vortex_line/vortex_line_frame_010.png",
+     "bytes": 198474,
+     "sha256": "ad730f9b1497c7790f79393192fe3509c2ad2a664d571e8958f3c942ee516fed",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 10 of A"
+    },
+    {
+     "id": "SUITE-VIS-03",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/A_vortex_line/vortex_line_frame_020.png",
+     "bytes": 201840,
+     "sha256": "732d458f8e7ad55286d40ae7e62de02975db58f8506762ee0df254d4745ce4e2",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 20 of A"
+    },
+    {
+     "id": "SUITE-VIS-04",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/A_vortex_line/vortex_line_frame_030.png",
+     "bytes": 210841,
+     "sha256": "f1cef68d717245e11bac557e5623480ad5e07a5fced7e9d5172a19cbb1b4ff0e",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 30 of A"
+    },
+    {
+     "id": "SUITE-VIS-05",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/A_vortex_line/vortex_line_frame_040.png",
+     "bytes": 214729,
+     "sha256": "91af789098651f64c3c39852b462635cd5948dd1ad2cdd1f882aa9e70bed5c2e",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 40 of A"
+    },
+    {
+     "id": "SUITE-VIS-06",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/A_vortex_line/vortex_line_evolution.gif",
+     "bytes": 235847,
+     "sha256": "20eaa04a6471d72dc1069d7863e7ee90ea8357e6b8bd4872b19a4b58e185d62d",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Animation over A frames; related to, not independent of, the 5 frame PNGs"
+    },
+    {
+     "id": "SUITE-VIS-07",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/A_vortex_line/vortex_line_evolution_v2.gif",
+     "bytes": 236635,
+     "sha256": "44b4251b32c92e7f7458f1c48ab8e86227b694267929e9e07a1f979e9d42f768",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Second A animation (v2); not referenced by manifest.json — standalone visual"
+    },
+    {
+     "id": "SUITE-VIS-08",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/B_bec_ground_state/bec_ground_state_frame_100.png",
+     "bytes": 225160,
+     "sha256": "e274ea9b26cf5148a8d3ea8a9c817763b05ea595d673279b1f95ebe0bd4929d1",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 100 of B"
+    },
+    {
+     "id": "SUITE-VIS-09",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/B_bec_ground_state/bec_ground_state_frame_200.png",
+     "bytes": 230039,
+     "sha256": "8383b3a28b4b7b9f8b6e849a583bb4695c41f88d20b1ddaacf8beb75accb1e5a",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 200 of B"
+    },
+    {
+     "id": "SUITE-VIS-10",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/B_bec_ground_state/bec_ground_state_frame_300.png",
+     "bytes": 230307,
+     "sha256": "0bc07b236f17157d469f690de950137f4ad2c9073b8531acfad4f18e188499c8",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Frame 300 of B"
+    },
+    {
+     "id": "SUITE-VIS-11",
+     "kind": "visualization",
+     "path": "quantum_3d_asset_suite/B_bec_ground_state/bec_ground_state_evolution.gif",
+     "bytes": 102549,
+     "sha256": "3793f4305a1d0af1af4ebea8b891580dbe64a47a155b1df6f06580a602efeb40",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "Animation over B frames; related to, not independent of, the 3 frame PNGs"
+    },
+    {
+     "id": "SUITE-VIS-12",
+     "kind": "visualization",
+     "path": "A-Vortex-line.png",
+     "bytes": 95639,
+     "sha256": "3a1704a7a9ecc3c3224e92b5e58276ad378f24c6ae9156d4829c330a3bcf1fab",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "ROOT standalone summary for A. NO producer script writes it (grep empty). Tracked in HEAD; provenance unauthenticated."
+    },
+    {
+     "id": "SUITE-VIS-13",
+     "kind": "visualization",
+     "path": "B—BEC_ground_state.png",
+     "bytes": 54278,
+     "sha256": "6f5dab1d23c229911538f5c5efe1792134e574cdea3bf30fe8cb5621749cd500",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "ROOT standalone summary for B. NO producer script writes it. Tracked in HEAD; provenance unauthenticated."
+    },
+    {
+     "id": "SUITE-VIS-14",
+     "kind": "visualization",
+     "path": "C—GPU_parity.png",
+     "bytes": 100045,
+     "sha256": "fdfb7aad20640bfa1bcd9f509c37cf83204cae1b5484b3bd8a68b11dcc084be4",
+     "produces": null,
+     "provenance": "NOT SCIENTIFIC EVIDENCE",
+     "note": "ROOT standalone summary for C. C_gpu_parity/ is mesh-only (no PNG/GIF). NO producer writes it. Tracked in HEAD; provenance unauthenticated."
+    }
+   ],
+   "execution_record": {
+    "id": "SUITE-EXEC",
+    "kind": "execution_record",
+    "path": null,
+    "bytes": null,
+    "sha256": null,
+    "produces": null,
+    "provenance": "MISSING",
+    "note": "No run log ties the three producers to manifest.json or the PNG/GIF/root-standalone outputs. manifest.json records repository_head=44f30e3 (PRODUCTION repo quantum-simulation-main), not the audit repo HEAD f6a7580 — even the manifest's provenance points at the wrong repo."
+   },
+   "interpretation": {
+    "id": "SUITE-INTERP",
+    "kind": "interpretation",
+    "path": "README.md",
+    "bytes": 60548,
+    "sha256": "4aa7b0d8b9475469254e53c01ff98ef53aeb70fef64b91278c17e03a42b3e539",
+    "produces": null,
+    "provenance": "SOURCE_LINKED",
+    "note": "3D asset suite dropdown + task_register_2026-12-09.md + phantom_artifact_warning_index_2026-12-09.md interpret these outputs; manifest does not cite them."
+   },
+   "gaps": [
+    "No authenticated execution record for any suite producer.",
+    "manifest.json repository_head (44f30e3) is the PRODUCTION repo, not this audit repo (f6a7580) — provenance points to the wrong repository.",
+    "A_vortex_line mesh_artifacts reference vortex_line_rho_0p{5,15,03}.ply/.obj which do NOT exist; disk has 15 vortex_line_global_<level>_kNN.ply and 0 OBJ. Manifest mesh paths are STALE.",
+    "Root standalones A-Vortex-line.png / B—BEC_ground_state.png / C—GPU_parity.png are tracked but no script writes them; C—GPU_parity.png is not in C_gpu_parity/ (mesh-only). Provenance unauthenticated.",
+    "vortex_line_evolution_v2.gif is not referenced by manifest.json."
+   ]
+  }
+ ]
+}

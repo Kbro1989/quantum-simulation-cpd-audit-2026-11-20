@@ -14,7 +14,7 @@ import sys
 import subprocess
 import os
 from dataclasses import dataclass, field, asdict
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Optional, Dict, List, Union
 from enum import Enum
 from pathlib import Path
@@ -100,7 +100,7 @@ class EnvironmentMetadata:
             pass
 
         return cls(
-            timestamp_utc=datetime.utcnow().isoformat() + "Z",
+            timestamp_utc=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
             os=platform.system(),
             machine=platform.machine(),
             python=f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}",

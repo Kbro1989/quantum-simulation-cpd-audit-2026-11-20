@@ -16,7 +16,7 @@ import os
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Union
 from dataclasses import dataclass, field, asdict
-from datetime import datetime
+from datetime import datetime, timezone
 
 from hw_measurement_contract import (
     MeasurementRecord,
@@ -160,7 +160,7 @@ class EvidenceHarness:
             status_counts[r.run_status.value] = status_counts.get(r.run_status.value, 0) + 1
 
         meta = RunMetadata(
-            timestamp_utc=datetime.utcnow().isoformat() + "Z",
+            timestamp_utc=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
             rows=len(self.records),
             run_status_counts=dict(sorted(status_counts.items())),
             output=str(self.records_file),

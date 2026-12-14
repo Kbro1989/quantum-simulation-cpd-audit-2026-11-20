@@ -4,6 +4,18 @@ Self-contained, testable implementation of the hardware measurement evidence con
 for Work Package 1. Implements null/zero/value distinction, metadata sidecars,
 partial-run preservation, failure reason tracking, and append-only evidence records.
 
+## ⚠️ Test Classification
+
+This package contains **two distinct evidence classes**:
+
+| Evidence Class | Purpose | Tests |
+|----------------|---------|-------|
+| **Software Contract Verification** | Does the measurement infrastructure preserve and correctly classify data? | `test_hw_measurement_contract.py` — 17 tests for serialization, null/zero distinction, partial-run preservation, failure provenance, SHA-256 determinism, append-only immutability |
+| **Real Execution Verification** | Does the actual CPU/GPU producer generate correct records? | **NOT IN THIS PACKAGE** — requires actual device kernels, synchronization, readback, output validation |
+| **Scientific Qualification** | Does the measured result satisfy independent numerical/physical validation? | **NOT IN THIS PACKAGE** — requires independent reproduction, tolerance derivation, cross-backend reconciliation |
+
+**Passing contract tests does NOT imply hardware qualification.** A synthetic test must never produce an artifact eligible for promotion into the real evidence chain.
+
 ## Requirements
 
 - Python 3.11+
@@ -17,7 +29,7 @@ partial-run preservation, failure reason tracking, and append-only evidence reco
 |------|-------------|
 | `hw_measurement_contract.py` | Core contract: MeasurementValue, EnvironmentMetadata, MeasurementRecord, RunMetadata, EvidenceHarness, sha256_file |
 | `hw_evidence_harness.py` | EvidenceHarness class with run_measurement() and run_batch() |
-| `test_hw_measurement_contract.py` | pytest suite (9 tests) |
+| `test_hw_measurement_contract.py` | **Contract test suite** (17 tests) — verifies infrastructure behavior only |
 | `run_tests.py` | Manual test runner (no pytest dependency) |
 
 ## Quick Start
@@ -52,9 +64,11 @@ harness.finalize()  # Writes metadata sidecar + SHA-256 hashes
 
 ## Verification
 
-Run with: `python run_tests.py` (or `pytest test_hw_measurement_contract.py`)
+Run contract tests: `python run_tests.py` (or `pytest test_hw_measurement_contract.py`)
 
-**Status: COMPLETE** — 9/9 tests pass with real numpy environment (Windows Python 3.11.9, numpy 2.4.6, scipy 1.17.1)
+**Contract status: COMPLETE** — 17/17 tests pass with real numpy environment (Windows Python 3.11.9, numpy 2.4.6, scipy 1.17.1)
+
+**Hardware qualification: SEPARATE WORKSTREAM** — requires real execution verification (actual kernels, sync, readback) and scientific qualification (independent reproduction, tolerance derivation).
 
 ## Acceptance Report
 

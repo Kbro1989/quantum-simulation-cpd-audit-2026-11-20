@@ -1,0 +1,169 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kbro1989.github.io/schemas/hw-producer-snapshot-v1.json",
+  "title": "Hardware Producer Snapshot v1.1.0",
+  "description": "Complete hardware/environment telemetry snapshot. Every measurement includes producer identity and NA handling. Unavailable values are null with na_reason, never fabricated zeros.",
+  "type": "object",
+  "required": ["snapshot_id", "timestamp_utc", "producer", "cpu", "gpu", "gpu_detailed", "cuda_toolkit", "python_env", "system", "git"],
+  "properties": {
+    "snapshot_id": { "type": "string", "pattern": "^SNAP-\\d{8}T\\d{6}\\.\\d+Z$", "description": "Unique snapshot identifier with UTC timestamp" },
+    "timestamp_utc": { "type": "string", "format": "date-time", "description": "ISO 8601 UTC timestamp of snapshot creation" },
+    "producer": { "type": "string", "pattern": "^hw_producer@\\d+\\.\\d+\\.\\d+$", "description": "Producer name and semantic version" },
+
+    "cpu": { "$ref": "#/definitions/probe_result", "description": "Extended CPU metrics" },
+    "gpu": { "$ref": "#/definitions/gpu_probe", "description": "GPU identity + CuPy availability" },
+    "gpu_detailed": { "$ref": "#/definitions/gpu_detailed_probe", "description": "Comprehensive GPU metrics (temp, power, clocks, utilization, memory, pstate)" },
+    "cuda_toolkit": { "$ref": "#/definitions/probe_result", "description": "CUDA toolkit (nvcc, CUDA_PATH)" },
+    "python_env": { "$ref": "#/definitions/python_env_probe", "description": "Python interpreter + key package versions" },
+    "system": { "$ref": "#/definitions/probe_result", "description": "OS, memory, disk" },
+    "git": { "$ref": "#/definitions/probe_result", "description": "Git SHA, branch, dirty status" },
+
+    "latency_network": { "$ref": "#/definitions/latency_probe", "description": "Optional: TCP connect latency" },
+    "latency_gpu_transfer": { "$ref": "#/definitions/gpu_transfer_latency_probe", "description": "Optional: H2D/D2H GPU transfer latency + bandwidth" }
+  },
+
+  "definitions": {
+    "producer_meta": {
+      "type": "object",
+      "required": ["producer", "producer_version", "timestamp_utc", "probe"],
+      "properties": {
+        "producer": { "type": "string", "const": "hw_producer" },
+        "producer_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "producer_commit": { "type": ["string", "null"], "description": "Git short SHA of producer module, null if not in git repo" },
+        "producer_dirty": { "type": ["boolean", "null"], "description": "Working tree dirty status" },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "probe": { "type": "string", "description": "Probe identifier" }
+      }
+    },
+
+    "probe_result": {
+      "type": "object",
+      "required": ["state", "reason", "producer"],
+      "properties": {
+        "state": { "type": "string", "enum": ["ok", "unavailable", "error"], "description": "Probe outcome" },
+        "reason": { "type": "string", "description": "Human-readable reason for state" },
+        "producer": { "$ref": "#/definitions/producer_meta" }
+      },
+      "additionalProperties": true
+    },
+
+    "na_sentinel": {
+      "type": "object",
+      "description": "Explicit not-available marker. Value is always null; na_reason explains why.",
+      "required": ["value", "na_reason"],
+      "properties": {
+        "value": { "type": "null", "const": null },
+        "na_reason": { "type": "string", "description": "Reason unavailable (e.g., 'no_standard_windows_api', 'psutil_not_installed', 'fan.speed_not_supported', 'pstate_parse_failed:P5')" }
+      }
+    },
+
+    "gpu_probe": {
+      "allOf": [{ "$ref": "#/definitions/probe_result" }],
+      "properties": {
+        "cupy_version": { "type": ["string", "null"] },
+        "cupy_available": { "type": "boolean" },
+        "device_name": { "type": "string" },
+        "device_uuid": { "type": "string" },
+        "pci_bus_id": { "type": "string" },
+        "driver_version": { "type": "string" },
+        "compute_capability": { "type": "string", "description": "Major.minor (e.g., '8.6')" },
+        "memory_total_mb": { "type": "integer" },
+        "cuda_driver_version": { "type": ["string", "null"] },
+        "cuda_runtime_version": { "type": ["string", "null"] },
+        "device_count": { "type": "integer" },
+        "device_props_failed": { "type": ["string", "null"], "description": "Error detail if device properties query failed" }
+      }
+    },
+
+    "gpu_detailed_probe": {
+      "allOf": [{ "$ref": "#/definitions/probe_result" }],
+      "properties": {
+        "temperature_c": { "type": ["integer", "null"], "description": "GPU core temperature in °C" },
+        "power_w": { "type": ["number", "null"], "description": "Power draw in watts" },
+        "clocks_mhz": {
+          "type": "object",
+          "required": ["graphics", "memory", "sm"],
+          "properties": {
+            "graphics": { "type": ["integer", "null"], "description": "Graphics clock MHz" },
+            "memory": { "type": ["integer", "null"], "description": "Memory clock MHz" },
+            "sm": { "type": ["integer", "null"], "description": "SM clock MHz" }
+          }
+        },
+        "fan_rpm": { "$ref": "#/definitions/na_sentinel", "description": "Fan speed RPM (often N/A on laptops)" },
+        "utilization": {
+          "type": "object",
+          "required": ["gpu_pct", "memory_pct"],
+          "properties": {
+            "gpu_pct": { "type": ["integer", "null"], "description": "GPU compute utilization %" },
+            "memory_pct": { "type": ["integer", "null"], "description": "Memory controller utilization %" }
+          }
+        },
+        "memory_mb": {
+          "type": "object",
+          "required": ["used", "total", "free"],
+          "properties": {
+            "used": { "type": ["integer", "null"] },
+            "total": { "type": ["integer", "null"] },
+            "free": { "type": ["integer", "null"] }
+          }
+        },
+        "pstate": { "$ref": "#/definitions/na_sentinel", "description": "Performance state (P0-P8), often parses as string like 'P5'" },
+        "device_uuid": { "type": ["string", "null"] },
+        "pci_bus_id": { "type": ["string", "null"] },
+        "vbios_version": { "type": ["string", "null"] }
+      }
+    },
+
+    "python_env_probe": {
+      "allOf": [{ "$ref": "#/definitions/probe_result" }],
+      "properties": {
+        "python_executable": { "type": "string" },
+        "python_version": { "type": "string" },
+        "python_implementation": { "type": "string", "enum": ["CPython", "PyPy"] },
+        "numpy": { "type": ["string", "null"] },
+        "scipy": { "type": ["string", "null"] },
+        "cupy": { "type": ["string", "null"] },
+        "torch": { "type": ["string", "null"] },
+        "cupy_cuda13x": { "type": ["string", "null"] },
+        "psutil": { "type": ["string", "null"] }
+      }
+    },
+
+    "latency_probe": {
+      "allOf": [{ "$ref": "#/definitions/probe_result" }],
+      "properties": {
+        "target": { "type": "string" },
+        "port": { "type": "integer" },
+        "min_ms": { "type": ["number", "null"] },
+        "avg_ms": { "type": ["number", "null"] },
+        "max_ms": { "type": ["number", "null"] },
+        "samples": { "type": "integer" }
+      }
+    },
+
+    "gpu_transfer_latency_probe": {
+      "allOf": [{ "$ref": "#/definitions/probe_result" }],
+      "properties": {
+        "size_mb": { "type": "integer" },
+        "iterations": { "type": "integer" },
+        "h2d_ms": {
+          "type": "object",
+          "required": ["min", "avg", "max"],
+          "properties": { "min": {"type": "number"}, "avg": {"type": "number"}, "max": {"type": "number"} }
+        },
+        "d2h_ms": {
+          "type": "object",
+          "required": ["min", "avg", "max"],
+          "properties": { "min": {"type": "number"}, "avg": {"type": "number"}, "max": {"type": "number"} }
+        },
+        "bandwidth_gb_s": {
+          "type": "object",
+          "properties": {
+            "h2d": { "type": ["number", "null"] },
+            "d2h": { "type": ["number", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://kbro1989.github.io/schemas/hw-producer-field-contract-v1.json",
+  "title": "Hardware Producer Field Contract v1.1.0",
+  "description": "Complete field-level contract for hw_producer snapshots. Every path defines: expected type(s), unit, NA handling, source probe, and whether value is scalar/array/object. Consumers can validate and know exactly what to read.",
+  "version": "1.1.0",
+  "producer": "hw_producer",
+  "producer_version": "1.1.0",
+  "contract_type": "field_level",
+  
+  "na_convention": {
+    "description": "Unavailable values are NEVER fabricated zeros. They use an explicit NA sentinel:",
+    "sentinel_format": {"value": null, "na_reason": "string"},
+    "json_serialization": "{\"value\": null, \"na_reason\": \"reason_string\"}",
+    "consumer_rule": "If na_reason present, treat as unavailable. Never coerce to 0 or default.",
+    "common_reasons": [
+      "no_standard_windows_api",
+      "psutil_not_installed", 
+      "fan.speed_not_supported",
+      "pstate_parse_failed:P5",
+      "not_installed",
+      "cupy_not_installed:ImportError",
+      "device_count_failed:AttributeError",
+      "disk_query_failed"
+    ]
+  },
+
+  "field_contracts": {
+    "snapshot_id": {
+      "type": "string",
+      "pattern": "^SNAP-\\d{8}T\\d{6}\\.\\d+Z$",
+      "unit": "none",
+      "cardinality": "scalar",
+      "source": "snapshot() generator",
+      "description": "Unique snapshot identifier with embedded UTC timestamp"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "unit": "ISO8601 UTC",
+      "cardinality": "scalar",
+      "source": "snapshot() generator",
+      "description": "Exact snapshot creation time"
+    },
+    "producer": {
+      "type": "string",
+      "pattern": "^hw_producer@\\d+\\.\\d+\\.\\d+$",
+      "unit": "none",
+      "cardinality": "scalar",
+      "source": "snapshot() generator",
+      "description": "Producer name and semantic version"
+    },
+
+    "cpu.state": { "type": "string", "enum": ["ok", "unavailable", "error"], "unit": "none", "cardinality": "scalar", "source": "probe_cpu_detailed" },
+    "cpu.reason": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "probe_cpu_detailed" },
+    "cpu.producer": { "$ref": "#/definitions/producer_meta" },
+    "cpu.model": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "platform.processor() / Win32_Processor.Name" },
+    "cpu.architecture": { "type": "string", "enum": ["32bit", "64bit"], "unit": "none", "cardinality": "scalar", "source": "platform.architecture()" },
+    "cpu.physical_cores": { "type": ["integer", "null"], "unit": "count", "cardinality": "scalar", "source": "psutil.cpu_count(logical=False) / Win32_Processor.NumberOfCores", "na_handling": "NA if psutil/CIM unavailable" },
+    "cpu.logical_cores": { "type": ["integer", "null"], "unit": "count", "cardinality": "scalar", "source": "psutil.cpu_count(logical=True) / Win32_Processor.NumberOfLogicalProcessors", "na_handling": "NA if psutil/CIM unavailable" },
+    "cpu.max_freq_mhz": { "type": ["number", "null"], "unit": "MHz", "cardinality": "scalar", "source": "psutil.cpu_freq().max / Win32_Processor.MaxClockSpeed", "na_handling": "NA if psutil/CIM unavailable" },
+    "cpu.current_freq_mhz": { "type": ["number", "null"], "unit": "MHz", "cardinality": "scalar", "source": "psutil.cpu_freq().current / Win32_Processor.CurrentClockSpeed", "na_handling": "NA if psutil/CIM unavailable" },
+    "cpu.min_freq_mhz": { "type": ["number", "null"], "unit": "MHz", "cardinality": "scalar", "source": "psutil.cpu_freq().min", "na_handling": "NA if psutil unavailable" },
+    "cpu.load_pct": { "type": ["number", "null"], "unit": "percent", "cardinality": "scalar", "source": "psutil.cpu_percent() / Win32_Processor.LoadPercentage", "na_handling": "NA if psutil/CIM unavailable" },
+    "cpu.per_core_load_pct": { "type": ["array", "null"], "items": {"type": "number"}, "unit": "percent", "cardinality": "array[logical_cores]", "source": "psutil.cpu_percent(percpu=True)", "na_handling": "NA if psutil unavailable" },
+    "cpu.l2_cache_kb": { "type": ["integer", "null"], "unit": "KB", "cardinality": "scalar", "source": "Win32_Processor.L2CacheSize", "na_handling": "NA if CIM unavailable" },
+    "cpu.l3_cache_kb": { "type": ["integer", "null"], "unit": "KB", "cardinality": "scalar", "source": "Win32_Processor.L3CacheSize", "na_handling": "NA if CIM unavailable" },
+    "cpu.temperature_c": { "$ref": "#/definitions/na_sentinel", "unit": "°C", "cardinality": "scalar", "source": "none", "na_reason_expected": "no_standard_windows_api", "description": "Not available on Windows without vendor tools (HWiNFO, OpenHardwareMonitor)" },
+    "cpu.power_w": { "$ref": "#/definitions/na_sentinel", "unit": "W", "cardinality": "scalar", "source": "none", "na_reason_expected": "no_standard_windows_api" },
+    "cpu.package_temp_c": { "$ref": "#/definitions/na_sentinel", "unit": "°C", "cardinality": "scalar", "source": "none", "na_reason_expected": "no_standard_windows_api" },
+    "cpu.core_temps_c": { "$ref": "#/definitions/na_sentinel", "unit": "°C", "cardinality": "scalar", "source": "none", "na_reason_expected": "no_standard_windows_api", "description": "Per-core temps not available via standard Windows APIs" },
+
+    "gpu.state": { "type": "string", "enum": ["ok", "unavailable", "error"], "unit": "none", "cardinality": "scalar", "source": "probe_gpu" },
+    "gpu.reason": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "probe_gpu" },
+    "gpu.producer": { "$ref": "#/definitions/producer_meta" },
+    "gpu.cupy_version": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "cupy.__version__" },
+    "gpu.cupy_available": { "type": "boolean", "unit": "none", "cardinality": "scalar", "source": "cupy import + device_count > 0" },
+    "gpu.device_name": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "cupy DeviceProperties.name / nvidia-smi" },
+    "gpu.device_uuid": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "cupy DeviceProperties.uuid / nvidia-smi" },
+    "gpu.pci_bus_id": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "cupy DeviceProperties.pciBusID / nvidia-smi" },
+    "gpu.driver_version": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "nvidia-smi driver_version" },
+    "gpu.compute_capability": { "type": ["string", "null"], "unit": "major.minor", "cardinality": "scalar", "source": "cupy DeviceProperties.major.minor / nvidia-smi compute_cap" },
+    "gpu.memory_total_mb": { "type": ["integer", "null"], "unit": "MB", "cardinality": "scalar", "source": "cupy DeviceProperties.totalGlobalMem / nvidia-smi memory.total" },
+    "gpu.cuda_driver_version": { "type": ["string", "null"], "unit": "driver_version_int", "cardinality": "scalar", "source": "cupy.cuda.runtime.driverGetVersion()" },
+    "gpu.cuda_runtime_version": { "type": ["string", "null"], "unit": "runtime_version_int", "cardinality": "scalar", "source": "cupy.cuda.runtime.runtimeGetVersion()" },
+    "gpu.device_count": { "type": ["integer", "null"], "unit": "count", "cardinality": "scalar", "source": "cupy.cuda.runtime.getDeviceCount()" },
+    "gpu.device_props_failed": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "exception detail if device properties query failed" },
+
+    "gpu_detailed.state": { "type": "string", "enum": ["ok", "unavailable", "error"], "unit": "none", "cardinality": "scalar", "source": "probe_gpu_detailed" },
+    "gpu_detailed.reason": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "probe_gpu_detailed" },
+    "gpu_detailed.producer": { "$ref": "#/definitions/producer_meta" },
+    "gpu_detailed.temperature_c": { "type": ["integer", "null"], "unit": "°C", "cardinality": "scalar", "source": "nvidia-smi temperature.gpu" },
+    "gpu_detailed.power_w": { "type": ["number", "null"], "unit": "W", "cardinality": "scalar", "source": "nvidia-smi power.draw" },
+    "gpu_detailed.clocks_mhz": {
+      "type": "object",
+      "cardinality": "object",
+      "source": "nvidia-smi clocks.gr, clocks.mem, clocks.sm",
+      "properties": {
+        "graphics": { "type": ["integer", "null"], "unit": "MHz", "description": "Graphics clock" },
+        "memory": { "type": ["integer", "null"], "unit": "MHz", "description": "Memory clock" },
+        "sm": { "type": ["integer", "null"], "unit": "MHz", "description": "SM clock" }
+      }
+    },
+    "gpu_detailed.fan_rpm": { "$ref": "#/definitions/na_sentinel", "unit": "RPM", "cardinality": "scalar", "source": "nvidia-smi fan.speed", "na_reason_expected": "fan.speed_not_supported", "description": "Often N/A on laptops" },
+    "gpu_detailed.utilization": {
+      "type": "object",
+      "cardinality": "object",
+      "source": "nvidia-smi utilization.gpu, utilization.memory",
+      "properties": {
+        "gpu_pct": { "type": ["integer", "null"], "unit": "percent", "description": "Compute utilization" },
+        "memory_pct": { "type": ["integer", "null"], "unit": "percent", "description": "Memory controller utilization" }
+      }
+    },
+    "gpu_detailed.memory_mb": {
+      "type": "object",
+      "cardinality": "object",
+      "source": "nvidia-smi memory.used, memory.total, memory.free",
+      "properties": {
+        "used": { "type": ["integer", "null"], "unit": "MB" },
+        "total": { "type": ["integer", "null"], "unit": "MB" },
+        "free": { "type": ["integer", "null"], "unit": "MB" }
+      }
+    },
+    "gpu_detailed.pstate": { "$ref": "#/definitions/na_sentinel", "unit": "P-state", "cardinality": "scalar", "source": "nvidia-smi pstate", "na_reason_expected": "pstate_parse_failed:P5", "description": "Performance state string like 'P5'; may fail to parse as int" },
+    "gpu_detailed.device_uuid": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "nvidia-smi uuid" },
+    "gpu_detailed.pci_bus_id": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "nvidia-smi gpu_bus_id" },
+    "gpu_detailed.vbios_version": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "nvidia-smi vbios_version" },
+
+    "cuda_toolkit.state": { "type": "string", "enum": ["ok", "unavailable", "error"], "unit": "none", "cardinality": "scalar", "source": "probe_cuda_toolkit" },
+    "cuda_toolkit.reason": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "probe_cuda_toolkit" },
+    "cuda_toolkit.producer": { "$ref": "#/definitions/producer_meta" },
+    "cuda_toolkit.nvcc_version": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "nvcc --version" },
+    "cuda_toolkit.nvcc_path": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "found nvcc path" },
+    "cuda_toolkit.cuda_path": { "type": ["string", "null"], "unit": "path", "cardinality": "scalar", "source": "CUDA_PATH env var" },
+    "cuda_toolkit.cuda_home": { "type": ["string", "null"], "unit": "path", "cardinality": "scalar", "source": "CUDA_HOME env var" },
+
+    "python_env.state": { "type": "string", "enum": ["ok", "unavailable", "error"], "unit": "none", "cardinality": "scalar", "source": "probe_python_env" },
+    "python_env.reason": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "probe_python_env" },
+    "python_env.producer": { "$ref": "#/definitions/producer_meta" },
+    "python_env.python_executable": { "type": "string", "unit": "path", "cardinality": "scalar", "source": "sys.executable" },
+    "python_env.python_version": { "type": "string", "unit": "major.minor.patch", "cardinality": "scalar", "source": "platform.python_version()" },
+    "python_env.python_implementation": { "type": "string", "enum": ["CPython", "PyPy"], "unit": "none", "cardinality": "scalar", "source": "platform.python_implementation()" },
+    "python_env.numpy": { "type": ["string", "null"], "unit": "version", "cardinality": "scalar", "source": "importlib.metadata / module.__version__" },
+    "python_env.scipy": { "type": ["string", "null"], "unit": "version", "cardinality": "scalar", "source": "importlib.metadata / module.__version__" },
+    "python_env.cupy": { "type": ["string", "null"], "unit": "version", "cardinality": "scalar", "source": "importlib.metadata('cupy') or cupy.__version__ fallback" },
+    "python_env.torch": { "type": ["string", "null"], "unit": "version", "cardinality": "scalar", "source": "importlib.metadata" },
+    "python_env.cupy_cuda13x": { "type": ["string", "null"], "unit": "version", "cardinality": "scalar", "source": "importlib.metadata('cupy-cuda13x')" },
+    "python_env.psutil": { "type": ["string", "null"], "unit": "version", "cardinality": "scalar", "source": "importlib.metadata" },
+
+    "system.state": { "type": "string", "enum": ["ok", "unavailable", "error"], "unit": "none", "cardinality": "scalar", "source": "probe_system" },
+    "system.reason": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "probe_system" },
+    "system.producer": { "$ref": "#/definitions/producer_meta" },
+    "system.platform": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "platform.platform()" },
+    "system.system": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "platform.system()" },
+    "system.release": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "platform.release()" },
+    "system.version": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "platform.version()" },
+    "system.machine": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "platform.machine()" },
+    "system.total_physical_memory_mb": { "type": ["number", "null"], "unit": "MB", "cardinality": "scalar", "source": "psutil.virtual_memory().total" },
+    "system.available_physical_memory_mb": { "type": ["number", "null"], "unit": "MB", "cardinality": "scalar", "source": "psutil.virtual_memory().available" },
+    "system.c_drive_free_gb": { "type": ["number", "null"], "unit": "GB", "cardinality": "scalar", "source": "GetDiskFreeSpaceExW" },
+    "system.c_drive_total_gb": { "type": ["number", "null"], "unit": "GB", "cardinality": "scalar", "source": "GetDiskFreeSpaceExW" },
+
+    "git.state": { "type": "string", "enum": ["ok", "unavailable", "error"], "unit": "none", "cardinality": "scalar", "source": "probe_git" },
+    "git.reason": { "type": "string", "unit": "none", "cardinality": "scalar", "source": "probe_git" },
+    "git.producer": { "$ref": "#/definitions/producer_meta" },
+    "git.sha": { "type": ["string", "null"], "unit": "short_sha", "cardinality": "scalar", "source": "git rev-parse HEAD" },
+    "git.branch": { "type": ["string", "null"], "unit": "none", "cardinality": "scalar", "source": "git rev-parse --abbrev-ref HEAD" },
+    "git.dirty": { "type": ["boolean", "null"], "unit": "none", "cardinality": "scalar", "source": "git status --porcelain" },
+
+    "latency_network": {
+      "type": ["object", "null"],
+      "description": "Present only when include_latency=true",
+      "source": "probe_latency",
+      "properties": {
+        "state": { "type": "string", "enum": ["ok", "unavailable", "error"] },
+        "reason": { "type": "string" },
+        "producer": { "$ref": "#/definitions/producer_meta" },
+        "target": { "type": "string" },
+        "port": { "type": "integer" },
+        "min_ms": { "type": ["number", "null"], "unit": "ms" },
+        "avg_ms": { "type": ["number", "null"], "unit": "ms" },
+        "max_ms": { "type": ["number", "null"], "unit": "ms" },
+        "samples": { "type": "integer" }
+      }
+    },
+
+    "latency_gpu_transfer": {
+      "type": ["object", "null"],
+      "description": "Present only when include_latency=true AND CuPy available",
+      "source": "probe_gpu_transfer_latency",
+      "properties": {
+        "state": { "type": "string", "enum": ["ok", "unavailable", "error"] },
+        "reason": { "type": "string" },
+        "producer": { "$ref": "#/definitions/producer_meta" },
+        "size_mb": { "type": "integer" },
+        "iterations": { "type": "integer" },
+        "h2d_ms": { "type": "object", "properties": { "min": {"type": "number"}, "avg": {"type": "number"}, "max": {"type": "number"} }, "unit": "ms" },
+        "d2h_ms": { "type": "object", "properties": { "min": {"type": "number"}, "avg": {"type": "number"}, "max": {"type": "number"} }, "unit": "ms" },
+        "bandwidth_gb_s": { "type": "object", "properties": { "h2d": {"type": ["number", "null"]}, "d2h": {"type": ["number", "null"]} }, "unit": "GB/s" }
+      }
+    }
+  },
+
+  "definitions": {
+    "producer_meta": {
+      "type": "object",
+      "required": ["producer", "producer_version", "timestamp_utc", "probe"],
+      "properties": {
+        "producer": { "type": "string", "const": "hw_producer" },
+        "producer_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "producer_commit": { "type": ["string", "null"], "description": "Git short SHA, null if not in git repo" },
+        "producer_dirty": { "type": ["boolean", "null"] },
+        "timestamp_utc": { "type": "string", "format": "date-time" },
+        "probe": { "type": "string" }
+      }
+    },
+    "na_sentinel": {
+      "type": "object",
+      "description": "Explicit not-available marker. Value is ALWAYS null; na_reason explains why.",
+      "required": ["value", "na_reason"],
+      "properties": {
+        "value": { "type": "null", "const": null },
+        "na_reason": { "type": "string", "description": "Reason unavailable" }
+      }
+    }
+  },
+
+  "consumer_guidance": {
+    "read_pattern": "Use dot-notation path (e.g., 'gpu_detailed.temperature_c') to extract fields",
+    "na_check": "if isinstance(value, dict) and 'na_reason' in value: value is unavailable; read na_reason for why",
+    "time_series": "Use LiveReader.get_field_stream('path', count=N) for temporal sequences",
+    "units": "Always check 'unit' in contract; never assume",
+    "cardinality": "scalar = single value; array = list; object = nested dict",
+    "validation": "Validate against hw_producer_snapshot_v1.json for full structural validation"
+  }
+}
