@@ -1,0 +1,73 @@
+{
+  "addendum_id": "SCOPE_BOUNDARY_CORRECTION_ADD_2026-12-15",
+  "generated_at": "2026-12-15T03:46:46.991782+00:00",
+  "scope": "quantum-simulation-cpd-audit-2026-11-20",
+  "canonical_root": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20",
+  "baseline_commit": "bfb08b48217ea38a43735978e0f3d1e194ec6567",
+  "affected_passes": [
+    "PASS3A",
+    "PASS3B",
+    "PASS3C",
+    "PASS3D"
+  ],
+  "preserved_results": {
+    "PASS3B_discovered_files": 178,
+    "PASS3C_identity_rows": 421,
+    "PASS3D_discovered_files": 208
+  },
+  "boundary_note": {
+    "po2": "C:\\Users\\krist\\.gemini\\antigravity\\scratch\\pog2 \u2014 extraction-only, not inspected under this authorization",
+    "king_wen": "C:\\Users\\krist\\Desktop\\KING-WEN-I-CHING-IMMUTABLE-TABLES \u2014 separate read-only program, scripts only in /scripts/, not inspected under this authorization",
+    "audit_repo": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20 \u2014 PASS3A-D scope"
+  },
+  "bridge_quarantine": {
+    "historical_mention_is_not_repository_ownership": true,
+    "repository_ownership_is_not_mathematical_authority": true,
+    "inclusion_requires_audit_repo_evidence": true,
+    "bridge_checks": [
+      {
+        "bridge_name": "bridge_quantumlab_visualization.py",
+        "audit_repo_exists": false,
+        "in_pass3d_results": false,
+        "classification": "OUT_OF_SCOPE"
+      },
+      {
+        "bridge_name": "shap_e_kingwen_3d_generator.py",
+        "audit_repo_exists": false,
+        "in_pass3d_results": false,
+        "classification": "OUT_OF_SCOPE"
+      },
+      {
+        "bridge_name": "bridge_depth_anything_v2.py",
+        "audit_repo_exists": false,
+        "in_pass3d_results": false,
+        "classification": "OUT_OF_SCOPE"
+      },
+      {
+        "bridge_name": "pdf_visual_corpus_integrator.py",
+        "audit_repo_exists": false,
+        "in_pass3d_results": false,
+        "classification": "OUT_OF_SCOPE"
+      },
+      {
+        "bridge_name": "chroma_visual_reader.py",
+        "audit_repo_exists": false,
+        "in_pass3d_results": false,
+        "classification": "OUT_OF_SCOPE"
+      },
+      {
+        "bridge_name": "vision_comparison_pipeline.py",
+        "audit_repo_exists": false,
+        "in_pass3d_results": false,
+        "classification": "OUT_OF_SCOPE"
+      },
+      {
+        "bridge_name": "build_visual_review_log.py",
+        "audit_repo_exists": false,
+        "in_pass3d_results": false,
+        "classification": "OUT_OF_SCOPE"
+      }
+    ],
+    "pass3d_integration_bridges_discovered_count": 0
+  }
+}

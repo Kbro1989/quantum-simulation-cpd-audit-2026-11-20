@@ -1,0 +1,2234 @@
+{
+  "pass_id": "PASS3A_HISTORICAL_MATHEMATICAL_GEOMETRIC_GENERATION_MAP",
+  "generated_at": "2026-12-15T03:32:25.311334+00:00",
+  "baseline_commit": "bfb08b48217ea38a43735978e0f3d1e194ec6567",
+  "total_generations": 12,
+  "producer_verification_summary": {
+    "PRODUCER_VERIFIED": 9,
+    "ORIGIN_UNRESOLVED": 3
+  },
+  "generations": [
+    {
+      "generation": "Numerical transformation lineage (1D/2D/3D Strang splitting)",
+      "directory": "evidence/phase37_numerical_lineage",
+      "producer": "scripts/phase37_instrument_solver.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Strang splitting: V/2 -> T -> V/2; unitary operators U_V, U_T; conservation validation",
+      "known_artifacts": [
+        "phase37_numerical_transformation_lineage.json",
+        "phase37_multi_step_lineage.json",
+        "phase37_raw_arrays.npz"
+      ],
+      "artifact_count": 3,
+      "artifact_details": [
+        {
+          "path": "evidence\\phase37_numerical_lineage\\phase37_multi_step_lineage.json",
+          "size_bytes": 7369,
+          "modified_utc": "2026-12-08T18:28:14.709051+00:00",
+          "sha256": "c08d7324f428f8d11bfe0e0e22085cc12099cb3f3972195873621350d34691bf"
+        },
+        {
+          "path": "evidence\\phase37_numerical_lineage\\phase37_numerical_transformation_lineage.json",
+          "size_bytes": 7296,
+          "modified_utc": "2026-12-08T18:28:14.709956+00:00",
+          "sha256": "7049ff09f8992c6bcf2a889df6935114e1ff152605e0ff07e25aee42f1752536"
+        },
+        {
+          "path": "evidence\\phase37_numerical_lineage\\phase37_raw_arrays.npz",
+          "size_bytes": 2242,
+          "modified_utc": "2026-12-08T18:28:14.710989+00:00",
+          "sha256": "f24c083db02ccfe07dade850618752a46ee2aa5b50f401606d9a4fc9e87cbdc6"
+        }
+      ]
+    },
+    {
+      "generation": "1D/2D/3D visualization attribution with full provenance chain",
+      "directory": "evidence/phase38_visualization_attribution",
+      "producer": "scripts/phase38_attribution_1d.py, scripts/phase38_attribution_2d.py, scripts/phase38_attribution_3d.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Schr\u00f6dinger evolution via split-step; probability density |psi|^2; renderer params documented",
+      "known_artifacts": [
+        "phase38_visualization_attribution_1d.json",
+        "phase38_visualization_attribution_2d.json",
+        "phase38_visualization_attribution_3d.json",
+        "frames/*.png",
+        "simulation_*.gif"
+      ],
+      "artifact_count": 39,
+      "artifact_details": [
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\phase38_visualization_attribution_1d.json",
+          "size_bytes": 27807,
+          "modified_utc": "2026-12-08T18:28:14.717969+00:00",
+          "sha256": "c6e8e31aba7a48bd37fd39a01a532fc06631f91afab7499247823f33040b7f31"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\simulation_1d.gif",
+          "size_bytes": 117790,
+          "modified_utc": "2026-12-08T18:28:44.403881+00:00",
+          "sha256": "2ca8c95af92a559669d3d3c41bb4abbf88c19f1ce04903664c0ec7e7610e8dd1"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\phase38_visualization_attribution_2d.json",
+          "size_bytes": 27506,
+          "modified_utc": "2026-12-08T18:28:14.739939+00:00",
+          "sha256": "318328caefa6c9fea16e7ad8902cf4b4da2badfa72b96974ce93b80c910d9a95"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\simulation_2d.gif",
+          "size_bytes": 213373,
+          "modified_utc": "2026-12-08T18:28:44.420436+00:00",
+          "sha256": "dd381cce094fc3ec21c66cb995dfbb174e0e41ccd061c24b64a0172c22bed147"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\phase38_visualization_attribution_3d.json",
+          "size_bytes": 28772,
+          "modified_utc": "2026-12-08T18:28:14.798405+00:00",
+          "sha256": "0db71259f2ea0f23c45b43b4169c64974ef0a27b9c68d7e8e6b1743dc3848c4d"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\simulation_3d.gif",
+          "size_bytes": 187752,
+          "modified_utc": "2026-12-08T18:28:44.436520+00:00",
+          "sha256": "15513afad854397735a67057aa2d878b12750530e7f725ac48104c7a9e665461"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_000_t0.000s.png",
+          "size_bytes": 30270,
+          "modified_utc": "2026-12-08T18:28:44.422439+00:00",
+          "sha256": "731ae1b66e1d52a84a348f9d7e965045afd9d7d3aeb0df55b7b7691f81999af9"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_001_t0.050s.png",
+          "size_bytes": 29767,
+          "modified_utc": "2026-12-08T18:28:44.423437+00:00",
+          "sha256": "385efafe3ac91e57445fc8c6d0d3084d95e1cb69bae480d77ca68718434c1514"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_002_t0.100s.png",
+          "size_bytes": 34152,
+          "modified_utc": "2026-12-08T18:28:44.424419+00:00",
+          "sha256": "37a68fe07b4af6a1d2923843b1b2582455174ee108c193d9ee6a289fcc2edad7"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_003_t0.150s.png",
+          "size_bytes": 33688,
+          "modified_utc": "2026-12-08T18:28:44.425980+00:00",
+          "sha256": "4a4eefe503587bf2a680390b587bf6673e9725423c58524aac8ee105cb9684ca"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_004_t0.200s.png",
+          "size_bytes": 32274,
+          "modified_utc": "2026-12-08T18:28:44.426995+00:00",
+          "sha256": "393e7b43d0bb4507d43ef032167180e5e2b65c4a6340ead29c253c12bce3768d"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_005_t0.250s.png",
+          "size_bytes": 31785,
+          "modified_utc": "2026-12-08T18:28:44.427996+00:00",
+          "sha256": "d447d0af0238a4129d06475db0e69d4773eac43a65cd9b2438318680e54db89c"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_006_t0.300s.png",
+          "size_bytes": 31555,
+          "modified_utc": "2026-12-08T18:28:44.428994+00:00",
+          "sha256": "c8d509e30aa7c1cedee0fd30b439278e972ea2a6d84599a871a948d388990394"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_007_t0.350s.png",
+          "size_bytes": 35943,
+          "modified_utc": "2026-12-08T18:28:44.431018+00:00",
+          "sha256": "f158c9cef608b5304c5ed77e6b111d022b5b18cef5c9545a4f30f6d357684eda"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_008_t0.400s.png",
+          "size_bytes": 34691,
+          "modified_utc": "2026-12-08T18:28:44.432994+00:00",
+          "sha256": "c07d65dec654c7e1f4d70200a9e56042151609f2b49319dc6eb21a51f36f5eda"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\frames\\frame_009_t0.500s.png",
+          "size_bytes": 33765,
+          "modified_utc": "2026-12-08T18:28:44.433994+00:00",
+          "sha256": "a0b843ee8c1365ff69eb05fc3b38c7d77c778952addd32b0154712a2c768bb90"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\3d\\numerical\\numerical_3d.npz",
+          "size_bytes": 7254244,
+          "modified_utc": "2026-12-08T18:28:14.796394+00:00",
+          "sha256": "5857d2e6478672a0d2744e14a40ee386a930f429d546814c2fd30326209fb27a"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_000_t0.000s.png",
+          "size_bytes": 33933,
+          "modified_utc": "2026-12-08T18:28:44.406072+00:00",
+          "sha256": "4b7fa1ed38eda82dcf52a595d6492f6ff61d9add2d468ef589a86e928043c37a"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_001_t0.050s.png",
+          "size_bytes": 34127,
+          "modified_utc": "2026-12-08T18:28:44.407070+00:00",
+          "sha256": "a68ebf16ba69ce9b0a18c50556d2d071bab6a269039b91de5b8786e43a8a7c92"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_002_t0.100s.png",
+          "size_bytes": 33151,
+          "modified_utc": "2026-12-08T18:28:44.408055+00:00",
+          "sha256": "7b9245ca9e9b91b26e8ce1b28764e9ffc46a7df4611f28d089f1a789a7e8bd29"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_003_t0.150s.png",
+          "size_bytes": 33596,
+          "modified_utc": "2026-12-08T18:28:44.409056+00:00",
+          "sha256": "5abb437e5a00796e9c4f6477fa2381b468639866b25c010ee5370c7cfbf671dd"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_004_t0.200s.png",
+          "size_bytes": 33021,
+          "modified_utc": "2026-12-08T18:28:44.410052+00:00",
+          "sha256": "a45efa3341d29c707346274c0ab0d3fd365a74c956c11c4a867fad0ea680eae9"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_005_t0.250s.png",
+          "size_bytes": 38348,
+          "modified_utc": "2026-12-08T18:28:44.412053+00:00",
+          "sha256": "f4d68e64f843fcc4eff1cfbac7bf63564efdd203a98c69db28226ae46877e3a0"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_006_t0.300s.png",
+          "size_bytes": 37426,
+          "modified_utc": "2026-12-08T18:28:44.413054+00:00",
+          "sha256": "d3756fd2d812ab4d4cb8034a8474bd22035b547d0c97bb0cb0998f9be803c28b"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_007_t0.350s.png",
+          "size_bytes": 38125,
+          "modified_utc": "2026-12-08T18:28:44.415412+00:00",
+          "sha256": "2e2d465834709f73cf67a005b14a8ac3ae6333d1faaaf707fc1cbd8143e17956"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_008_t0.400s.png",
+          "size_bytes": 36817,
+          "modified_utc": "2026-12-08T18:28:44.416418+00:00",
+          "sha256": "a1b5babfdcd6b306c42145e9cd1088eb5191454afc031f253bb8bbf47ecf88ec"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\frames\\frame_009_t0.500s.png",
+          "size_bytes": 36931,
+          "modified_utc": "2026-12-08T18:28:44.417418+00:00",
+          "sha256": "27caaa7f3ccfcedb06e03c349c787a03592becc5a5e03df89676166625f5a5e9"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\2d\\numerical\\numerical_2d.npz",
+          "size_bytes": 3675968,
+          "modified_utc": "2026-12-08T18:28:14.737998+00:00",
+          "sha256": "a66a3dde778d2e9dfacb47a865ed587db90c0eb847b1c334aa11412163447b3c"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_000_t0.000s.png",
+          "size_bytes": 36101,
+          "modified_utc": "2026-12-08T18:28:44.389682+00:00",
+          "sha256": "153a987308d6ff7d932064633449bae4dd63c8471c8a8bc146f6cc3746241e00"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_001_t0.100s.png",
+          "size_bytes": 36470,
+          "modified_utc": "2026-12-08T18:28:44.390670+00:00",
+          "sha256": "b6bc923f602cb7f9a763df8fb9ed50ac51adc2bf62a6e321ac8ec0b391682c23"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_002_t0.200s.png",
+          "size_bytes": 39975,
+          "modified_utc": "2026-12-08T18:28:44.391667+00:00",
+          "sha256": "379a42dea5c638cb37b8efb9b4c4eff93709c3ed27070a5f95ba53b9f778c76f"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_003_t0.300s.png",
+          "size_bytes": 40377,
+          "modified_utc": "2026-12-08T18:28:44.393247+00:00",
+          "sha256": "04359e897d2045d5715a52e5d40164474ec604d5052dbd81e5515cfd8878d15c"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_004_t0.400s.png",
+          "size_bytes": 40000,
+          "modified_utc": "2026-12-08T18:28:44.394884+00:00",
+          "sha256": "011080bd796f093c7ba2245b19911b5efa840d385b88351bcc05f5a58c94b2fc"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_005_t0.550s.png",
+          "size_bytes": 40508,
+          "modified_utc": "2026-12-08T18:28:44.395885+00:00",
+          "sha256": "1de8d4992873c88e18d5a84e507840e4e4fe3fe46e3c830600247dd65cf1e69d"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_006_t0.650s.png",
+          "size_bytes": 40478,
+          "modified_utc": "2026-12-08T18:28:44.397888+00:00",
+          "sha256": "ed1eebea40d92461cf18ee6acfc80fbb9bc8102fe5acf56e4f73b7365001d3e5"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_007_t0.750s.png",
+          "size_bytes": 40566,
+          "modified_utc": "2026-12-08T18:28:44.398882+00:00",
+          "sha256": "48a1d2f9d3c917e2071ee9585f04fe7a7ff9cbcc0624014f80bfe95b2ff769db"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_008_t0.850s.png",
+          "size_bytes": 40483,
+          "modified_utc": "2026-12-08T18:28:44.400908+00:00",
+          "sha256": "d910d4e737cc5269e064a84bd386261260bc6b328934b30b6a4b8f7c24f22771"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\frames\\frame_009_t1.000s.png",
+          "size_bytes": 41464,
+          "modified_utc": "2026-12-08T18:28:44.401903+00:00",
+          "sha256": "277877c113e53998ae94f4e130af3da04d1762e9576ec2c4c46e59be1ee42ae3"
+        },
+        {
+          "path": "evidence\\phase38_visualization_attribution\\1d\\numerical\\numerical_1d.npz",
+          "size_bytes": 117061,
+          "modified_utc": "2026-12-08T18:28:14.715992+00:00",
+          "sha256": "0d48c8ef0915ec69429a2d9d4522e7a636be49dd0470308ae6a30e5a55843882"
+        }
+      ]
+    },
+    {
+      "generation": "A_vortex_line historical reproduction (vortex line isosurfaces)",
+      "directory": "evidence/phase39_historical_geometry",
+      "producer": "scripts/phase39_vortex_line_reproduction.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Vortex line initial state: exp(-(x^2+y^2+z^2)/4) * exp(i*theta); SplitOperatorSolver order=2; marching cubes isosurface extraction",
+      "known_artifacts": [
+        "phase39_vortex_line_provenance.json",
+        "vortex_line_*.ply",
+        "vortex_line_*.obj",
+        "vortex_line_*.png",
+        "vortex_line_*.gif"
+      ],
+      "artifact_count": 14,
+      "artifact_details": [
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\phase39_vortex_line_provenance.json",
+          "size_bytes": 10573,
+          "modified_utc": "2026-12-08T18:28:14.804583+00:00",
+          "sha256": "81c774a6670f8db33ad3ab23482ee80f092502c146139726856f0fca02ee471b"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_evolution.gif",
+          "size_bytes": 231495,
+          "modified_utc": "2026-12-08T18:28:44.438550+00:00",
+          "sha256": "3b1a9419de3e5bdc26e52047b2b58dc871cf42a6460e682e3075f7fe0b201bc3"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_evolution_v2.gif",
+          "size_bytes": 231495,
+          "modified_utc": "2026-12-08T18:28:44.440551+00:00",
+          "sha256": "3b1a9419de3e5bdc26e52047b2b58dc871cf42a6460e682e3075f7fe0b201bc3"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_000.png",
+          "size_bytes": 205587,
+          "modified_utc": "2026-12-08T18:28:44.442550+00:00",
+          "sha256": "7c8d52f1943a82ee11409a26f803f4d79a756b62f7cd7e9386a3de1f42c8faf1"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_010.png",
+          "size_bytes": 197637,
+          "modified_utc": "2026-12-08T18:28:44.444550+00:00",
+          "sha256": "15254c87acf04db5152ec4a337f7548759a6b824e8162d75e2d37822aefc773d"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_020.png",
+          "size_bytes": 200950,
+          "modified_utc": "2026-12-08T18:28:44.447338+00:00",
+          "sha256": "ca54e50eef8da03bc0612be97755ae31a89fe8e7be39485d83e0124d03ee42e4"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_030.png",
+          "size_bytes": 209983,
+          "modified_utc": "2026-12-08T18:28:44.449368+00:00",
+          "sha256": "e3d94a61c353b4bc9413f6154ab31b6f5cb39104aa746bcb5b456c17925354d1"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_frame_040.png",
+          "size_bytes": 213878,
+          "modified_utc": "2026-12-08T18:28:44.451367+00:00",
+          "sha256": "4fd2650cf0e8626ce140626bbe8a63d2292e845937139c898065fcc1bf621121"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p03.obj",
+          "size_bytes": 216031,
+          "modified_utc": "2026-12-08T18:28:14.807386+00:00",
+          "sha256": "3cd96f79047aa1a3c72cc4c10aa2ac9d792319bedef77356d0028a0dd7556a92"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p03.ply",
+          "size_bytes": 182330,
+          "modified_utc": "2026-12-08T18:28:14.810406+00:00",
+          "sha256": "25e140960d8cebbe28c7cae720ca41ac835fe60d546b1bfa5e8a2d63cad5975b"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p15.obj",
+          "size_bytes": 127392,
+          "modified_utc": "2026-12-08T18:28:14.813408+00:00",
+          "sha256": "01f5a2845adb7cf186f1eb1ffd4a8df011ee267ca0dffe475612be3af24d8639"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p15.ply",
+          "size_bytes": 107178,
+          "modified_utc": "2026-12-08T18:28:14.815407+00:00",
+          "sha256": "1895036f1ea41a1e67805ba020f93f2a53698daf8c7f68cd7f9e541e606455c6"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p5.obj",
+          "size_bytes": 52606,
+          "modified_utc": "2026-12-08T18:28:14.816935+00:00",
+          "sha256": "34447dc4242a45cf5e5fd3bc70429654dd2d08b82fc2d87669bfe0f11cbf053a"
+        },
+        {
+          "path": "evidence\\phase39_historical_geometry\\A_vortex_line\\vortex_line_rho_0p5.ply",
+          "size_bytes": 44092,
+          "modified_utc": "2026-12-08T18:28:14.817965+00:00",
+          "sha256": "0edbed1e156e6927c62207acb6c419ff873fb9711a898dccde149a4c2d7d5b58"
+        }
+      ]
+    },
+    {
+      "generation": "Temporal simulation pipeline (1D/2D/3D wavepacket evolution)",
+      "directory": "evidence/simulation_visualization",
+      "producer": "scripts/temporal_simulation_evidence_pipeline.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Split-step Fourier (Strang); harmonic oscillator / Gaussian barrier potentials; energy metrics with raw signed values",
+      "known_artifacts": [
+        "manifest.json",
+        "combined_manifest.json",
+        "frames/*.png",
+        "simulation_*.gif",
+        "numerical_*.npz",
+        "frame_metrics.csv"
+      ],
+      "artifact_count": 103,
+      "artifact_details": [
+        {
+          "path": "evidence\\simulation_visualization\\combined_manifest.json",
+          "size_bytes": 650,
+          "modified_utc": "2026-12-08T18:28:14.941529+00:00",
+          "sha256": "683a3d8359a16b389a856193e97b3aeb1299381363a56a6325bc2741f04c08e6"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frame_metrics.csv",
+          "size_bytes": 1347,
+          "modified_utc": "2026-12-08T18:28:14.821965+00:00",
+          "sha256": "7db19e686048551a0d12f7d8054876da646aec8cfb25cf0bef211fb60d525ed5"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\manifest.json",
+          "size_bytes": 21242,
+          "modified_utc": "2026-12-08T18:28:14.822949+00:00",
+          "sha256": "8f467328160af494947ec9055c86c02c4723e81b8cf7cca307c838af68139208"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\simulation_1d.gif",
+          "size_bytes": 375934,
+          "modified_utc": "2026-12-08T18:28:44.497387+00:00",
+          "sha256": "b17aa466fd78001560a9f1cda888e6ea2c63ea6d1b82fdea4e36dd0ef8e8cbf5"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frame_metrics.csv",
+          "size_bytes": 1387,
+          "modified_utc": "2026-12-08T18:28:14.829506+00:00",
+          "sha256": "d23f78884a2ed235f7768b27ecc306ab25bb04f33647593cf961ab8b2fa8a63c"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\manifest.json",
+          "size_bytes": 21740,
+          "modified_utc": "2026-12-08T18:28:14.830506+00:00",
+          "sha256": "2cbfc49eadf454a5c31e9c68f5e8fb37c8e783424fc38f30bdaed3111df1e846"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\simulation_2d.gif",
+          "size_bytes": 721642,
+          "modified_utc": "2026-12-08T18:28:44.539703+00:00",
+          "sha256": "b6f549f7acdd89929174f0fc13f0cc0fcbf507b13ef1e89f3a05c5ce991d95ba"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frame_metrics.csv",
+          "size_bytes": 1347,
+          "modified_utc": "2026-12-08T18:28:14.873845+00:00",
+          "sha256": "37b332317cdcf92ddb1cbf6eb4b8f33429a531368fb2715cb6bffa849ad5b717"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\manifest.json",
+          "size_bytes": 21399,
+          "modified_utc": "2026-12-08T18:28:14.875861+00:00",
+          "sha256": "d47a6732e58ab02c04282ccb2da904afc5810b88dbc48abaa07220d7c2ff0367"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\simulation_3d.gif",
+          "size_bytes": 615185,
+          "modified_utc": "2026-12-08T18:28:44.582799+00:00",
+          "sha256": "67b68d4b7efc99ad4e00b1db75e112aa56cf7c6c7ac509a5d10e4892daef8c3f"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_000.png",
+          "size_bytes": 30270,
+          "modified_utc": "2026-12-08T18:28:44.542981+00:00",
+          "sha256": "7c5ca65a6abe2f3f6fcb7be5b7cce625762bb58f19812f3cb223f201109a4ed6"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_000_t0.000s.png",
+          "size_bytes": 31131,
+          "modified_utc": "2026-12-08T18:28:44.543954+00:00",
+          "sha256": "5fdd6abacb128ecabc0136a6d92a93c15e99e73d99325aa07a5f246ad5f488f0"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_001.png",
+          "size_bytes": 29767,
+          "modified_utc": "2026-12-08T18:28:44.545954+00:00",
+          "sha256": "06d68f514a8c3ded4810fe1063379204b7bb66cca91187c62c569fae8e8ce045"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_001_t0.050s.png",
+          "size_bytes": 30848,
+          "modified_utc": "2026-12-08T18:28:44.546993+00:00",
+          "sha256": "d57ad5ac1d97dd85dc71b9aefda6d3857c6883288435960d4334cbc110136fce"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_002.png",
+          "size_bytes": 34152,
+          "modified_utc": "2026-12-08T18:28:44.547955+00:00",
+          "sha256": "92474e0cd10642a976e88b9c6b4ed91a0902951a6f1317674cd73e38902cba1c"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_002_t0.100s.png",
+          "size_bytes": 35475,
+          "modified_utc": "2026-12-08T18:28:44.549976+00:00",
+          "sha256": "6a631b1d1f8ca9427a27ac7c66acd3c9ce4d39a92d547333e66f5c502aef85bd"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_003.png",
+          "size_bytes": 33688,
+          "modified_utc": "2026-12-08T18:28:44.549976+00:00",
+          "sha256": "0cd1aaf57e65d63183743aa3f02270139addf11be7e4b828732bb50d8882e622"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_003_t0.150s.png",
+          "size_bytes": 35145,
+          "modified_utc": "2026-12-08T18:28:44.552188+00:00",
+          "sha256": "7a2303b379398f24e5f78d2317760f317884ad1cec33753051e77431c130c0c9"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_004.png",
+          "size_bytes": 32274,
+          "modified_utc": "2026-12-08T18:28:44.553221+00:00",
+          "sha256": "38ef9d4c39075ab13e388d274cb6cddc3bbec9dc1c0eaa83ddc014428f6ab25a"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_004_t0.200s.png",
+          "size_bytes": 33380,
+          "modified_utc": "2026-12-08T18:28:44.553756+00:00",
+          "sha256": "eccba72d502f5ff02a18e1fc681d67489c4d6278f1cd30e800f918ab042398b4"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_005.png",
+          "size_bytes": 31785,
+          "modified_utc": "2026-12-08T18:28:44.554766+00:00",
+          "sha256": "e0362bc1c01d0ddffc7845141d1301bf1c6aeb9c5d43445ae1da90f2386702a8"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_005_t0.250s.png",
+          "size_bytes": 33346,
+          "modified_utc": "2026-12-08T18:28:44.555748+00:00",
+          "sha256": "d257d949d73d0059e5d8efc0b25265cf19269dd665186a91f9e3b32889806acd"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_006.png",
+          "size_bytes": 31555,
+          "modified_utc": "2026-12-08T18:28:44.556748+00:00",
+          "sha256": "f1dfd6c9b260f24e25817a14cc421dfcd182b2acbdf18aac5bff45954e3ef22c"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_006_t0.300s.png",
+          "size_bytes": 32963,
+          "modified_utc": "2026-12-08T18:28:44.557748+00:00",
+          "sha256": "7ec4ea220b86487cba8db272164bd1b220e3ddf36d77fc70296809f1c014a8a1"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_007.png",
+          "size_bytes": 35943,
+          "modified_utc": "2026-12-08T18:28:44.558765+00:00",
+          "sha256": "fa2ff646d9955956a1eefc2ce308296db2384fb85997f0a7f56ae4dca221b896"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_007_t0.350s.png",
+          "size_bytes": 37758,
+          "modified_utc": "2026-12-08T18:28:44.559765+00:00",
+          "sha256": "c776ffe42a56b4ecd6bbe3944b070873b907e2b07f268d157fd1b366dad17c65"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_008.png",
+          "size_bytes": 34691,
+          "modified_utc": "2026-12-08T18:28:44.561750+00:00",
+          "sha256": "bd55d0a87ab56b16a34a353dfb1d4036b2078e61da510f9cd378c0f49da4c4bc"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_008_t0.400s.png",
+          "size_bytes": 36037,
+          "modified_utc": "2026-12-08T18:28:44.563264+00:00",
+          "sha256": "94e3e2998c90e49f27499383b4202a80937bd650a01b6553208c5178d9ed881b"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_009.png",
+          "size_bytes": 33765,
+          "modified_utc": "2026-12-08T18:28:44.564279+00:00",
+          "sha256": "f437fb101d7f9b1693490c2b9084d3bcb7d110cf4505f73b3964bfa3a8a406dd"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_009_t0.450s.png",
+          "size_bytes": 36528,
+          "modified_utc": "2026-12-08T18:28:44.565278+00:00",
+          "sha256": "509303a5149c46d98c707b4b4e243aedce8b363621d47107856cbf86b0d847b2"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_010_t0.500s.png",
+          "size_bytes": 34816,
+          "modified_utc": "2026-12-08T18:28:44.566265+00:00",
+          "sha256": "edced929172c7a16f104541f2094b1316692898650825b4716fb69ac36eb75ef"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_011_t0.550s.png",
+          "size_bytes": 34068,
+          "modified_utc": "2026-12-08T18:28:44.567280+00:00",
+          "sha256": "b18d352f2287b6bc8491598729ad1b5d29408f82cb454926c46499a1b8af6a80"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_012_t0.600s.png",
+          "size_bytes": 33450,
+          "modified_utc": "2026-12-08T18:28:44.568278+00:00",
+          "sha256": "0446c85477e687330e8145fcdb6ee85b4463762762c5adb8dcb2e67cd6a915b6"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_013_t0.650s.png",
+          "size_bytes": 33563,
+          "modified_utc": "2026-12-08T18:28:44.570278+00:00",
+          "sha256": "36053cc823354c31edf9577efe7d4ddefd38ad5f3404d1dd1f213a069ce995c4"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_014_t0.700s.png",
+          "size_bytes": 35945,
+          "modified_utc": "2026-12-08T18:28:44.571278+00:00",
+          "sha256": "6438365cea31fa9d5ea116bab51e0382a8d34a38f8842d053450662ec6abf7b0"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_015_t0.750s.png",
+          "size_bytes": 36004,
+          "modified_utc": "2026-12-08T18:28:44.572260+00:00",
+          "sha256": "8a2997b6564f72cf141694544a1b6c60df25eb26c094905c4992560b93bb821b"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_016_t0.800s.png",
+          "size_bytes": 35011,
+          "modified_utc": "2026-12-08T18:28:44.572784+00:00",
+          "sha256": "2cf0b76f7747b541e32ded798be5418bbec8d88459ac74be77ddb22ba6176b53"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_017_t0.850s.png",
+          "size_bytes": 34276,
+          "modified_utc": "2026-12-08T18:28:44.573814+00:00",
+          "sha256": "8a4fa96734b1cd73f47c29ff1c54422d1e121ef9666d9df82beab40674227b46"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_018_t0.900s.png",
+          "size_bytes": 33942,
+          "modified_utc": "2026-12-08T18:28:44.574813+00:00",
+          "sha256": "f0b0cd03856449c089b2ce53828c03ff0f95abc189a655cd304525703c99b9fc"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\frames\\frame_019_t0.950s.png",
+          "size_bytes": 38353,
+          "modified_utc": "2026-12-08T18:28:44.576810+00:00",
+          "sha256": "5f02232b60f330e87090d98e7fb2db8085bbf180273e742fd129cc6ab27caa04"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\3d\\numerical\\numerical_3d.npz",
+          "size_bytes": 14824319,
+          "modified_utc": "2026-12-08T18:28:14.939542+00:00",
+          "sha256": "88f3f73949b0682d7315a2130d08c56f7f3306429602a97883e40a37883802d8"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_000.png",
+          "size_bytes": 33933,
+          "modified_utc": "2026-12-08T18:28:44.499927+00:00",
+          "sha256": "275581bc24f0ffd74e8045e9fb12a3323295b65f0c457f32d7cbfa2db0a0c577"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_000_t0.000s.png",
+          "size_bytes": 35536,
+          "modified_utc": "2026-12-08T18:28:44.501951+00:00",
+          "sha256": "68c7a138e5d43ceaa4a0ca4656502b16071b88dc95d003a9b7266f66ce867082"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_001.png",
+          "size_bytes": 34127,
+          "modified_utc": "2026-12-08T18:28:44.503093+00:00",
+          "sha256": "bd07e9b3661a63d25a6e143a706cfdf922bff07d1a5dd9db2018ca901e25c346"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_001_t0.050s.png",
+          "size_bytes": 36045,
+          "modified_utc": "2026-12-08T18:28:44.504063+00:00",
+          "sha256": "7484a80ba7d399e49b0a5de7bcb3a9cc36347a561c1a259f4815da3234b33d4a"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_002.png",
+          "size_bytes": 33151,
+          "modified_utc": "2026-12-08T18:28:44.504989+00:00",
+          "sha256": "67d58b3ba303d1d810e572417ef09b9fcf56abd5ec8c4f3a51fe8680357d85b9"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_002_t0.100s.png",
+          "size_bytes": 35271,
+          "modified_utc": "2026-12-08T18:28:44.506971+00:00",
+          "sha256": "902f9b257d83bc3918e70073560c70405ab563770160bb45e50e580bdefa69ba"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_003.png",
+          "size_bytes": 33596,
+          "modified_utc": "2026-12-08T18:28:44.508064+00:00",
+          "sha256": "e15d9d68fc23583dffc1fcacd76c140ab301911434555e7150050535127df0bc"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_003_t0.150s.png",
+          "size_bytes": 36012,
+          "modified_utc": "2026-12-08T18:28:44.509073+00:00",
+          "sha256": "7933e85a9af2c2f739bae30d6f23271bcdefb1e78adb470e112d525ffa91cc88"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_004.png",
+          "size_bytes": 33021,
+          "modified_utc": "2026-12-08T18:28:44.510091+00:00",
+          "sha256": "ea8467bf919467706e76acf8ea4c53760b2170b71e661e0cb3ec885105cea9d3"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_004_t0.200s.png",
+          "size_bytes": 34920,
+          "modified_utc": "2026-12-08T18:28:44.510595+00:00",
+          "sha256": "73a2908f21b84685c22ce940466f96107d9a5a820a58dad7ee457a203923c8e1"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_005.png",
+          "size_bytes": 38348,
+          "modified_utc": "2026-12-08T18:28:44.511801+00:00",
+          "sha256": "401d8e16aea6c7c2f521ec39c8b95c9e5ac804b2cfddf3412f6b8199d04e05b3"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_005_t0.250s.png",
+          "size_bytes": 40729,
+          "modified_utc": "2026-12-08T18:28:44.512681+00:00",
+          "sha256": "f5e4ce9a0ef788427053f04fcd3485dc35d1d4de33ef9636fe7211310713db11"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_006.png",
+          "size_bytes": 37426,
+          "modified_utc": "2026-12-08T18:28:44.514602+00:00",
+          "sha256": "92b64c03cf56a3d2bc0a477c092349699b60f66a3b1725fdff38ade2f6545a34"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_006_t0.300s.png",
+          "size_bytes": 39592,
+          "modified_utc": "2026-12-08T18:28:44.515601+00:00",
+          "sha256": "02f8a754df8589cded63ad3e25b1fa4dc03cac349ce254910f588789164cb463"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_007.png",
+          "size_bytes": 38125,
+          "modified_utc": "2026-12-08T18:28:44.516648+00:00",
+          "sha256": "f1711d2286c63a96388d2f6d1cb508ef63d173facdaf7cc689c5b62693fcc554"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_007_t0.350s.png",
+          "size_bytes": 40857,
+          "modified_utc": "2026-12-08T18:28:44.517724+00:00",
+          "sha256": "7438996e1edc41c23de01a0bc4d4aa8fd4e52c5aa77db7425f33a27091c020cf"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_008.png",
+          "size_bytes": 36817,
+          "modified_utc": "2026-12-08T18:28:44.518711+00:00",
+          "sha256": "a9bb49fabf79872636dbee536fdf80d01a94da5d491071bc96a682e3a51bdeb0"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_008_t0.400s.png",
+          "size_bytes": 39115,
+          "modified_utc": "2026-12-08T18:28:44.519645+00:00",
+          "sha256": "2f46e826dc0e7c490503f45e42864a3cf9a1c8fdc035a4cc6c51055354f25b61"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_009.png",
+          "size_bytes": 36931,
+          "modified_utc": "2026-12-08T18:28:44.521454+00:00",
+          "sha256": "05a2a940d51536558643080069964edd6e1d55bba8eb600644d2aa3c45dd23cd"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_009_t0.450s.png",
+          "size_bytes": 38905,
+          "modified_utc": "2026-12-08T18:28:44.522574+00:00",
+          "sha256": "eccf3487b5f8fdf222e44b256d0b8dd885170bb99eae527d43ac6366c7c6c826"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_010_t0.500s.png",
+          "size_bytes": 38923,
+          "modified_utc": "2026-12-08T18:28:44.523574+00:00",
+          "sha256": "147884fbc697ee982dc8b5096e2e69ec72053e3be1ba1dacfe1b82926b24e557"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_011_t0.550s.png",
+          "size_bytes": 39584,
+          "modified_utc": "2026-12-08T18:28:44.524478+00:00",
+          "sha256": "18a1a983f33e4b101cb5c274bf197ca0c26ce1d980ac476b49ba2140b7c6ec7b"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_012_t0.600s.png",
+          "size_bytes": 39472,
+          "modified_utc": "2026-12-08T18:28:44.526462+00:00",
+          "sha256": "3aa5b3e7e27e7e2dd4851cd9c82a32637405a5462aaa5dfdbe4c97cfc1c39f58"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_013_t0.650s.png",
+          "size_bytes": 46188,
+          "modified_utc": "2026-12-08T18:28:44.527459+00:00",
+          "sha256": "48e81031b669586b41b6aea20de96374d8c70327ed5f900d399142c6a88140d3"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_014_t0.700s.png",
+          "size_bytes": 44630,
+          "modified_utc": "2026-12-08T18:28:44.528461+00:00",
+          "sha256": "27fc404d829d167a865bce92aacb8f6f501b11cc80f4d05e7f15d7604c861af8"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_015_t0.750s.png",
+          "size_bytes": 46207,
+          "modified_utc": "2026-12-08T18:28:44.529460+00:00",
+          "sha256": "02a10691b533289045dd48869e1fd3075aaed9876fc9099960c20e70565d3039"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_016_t0.800s.png",
+          "size_bytes": 46862,
+          "modified_utc": "2026-12-08T18:28:44.531670+00:00",
+          "sha256": "6a838af297d126954df2cb07e6adb9aec3a3c8eade2c3ee2d527fdb62a192297"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_017_t0.850s.png",
+          "size_bytes": 46176,
+          "modified_utc": "2026-12-08T18:28:44.532684+00:00",
+          "sha256": "d64ec1f65694157bd3527f82c123c4c05d8ab9d5798dc3524e9ca773d0d501da"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_018_t0.900s.png",
+          "size_bytes": 45540,
+          "modified_utc": "2026-12-08T18:28:44.533714+00:00",
+          "sha256": "4920c06a27ae1d740701eef2655a0704b9dea9524b838371513be0d515e21623"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\frames\\frame_019_t0.950s.png",
+          "size_bytes": 47359,
+          "modified_utc": "2026-12-08T18:28:44.534700+00:00",
+          "sha256": "f249ca07b10c23f81031cb9b5d01795bf7abbb5aa639b45ce44489051c2afa23"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\2d\\numerical\\numerical_2d.npz",
+          "size_bytes": 7452175,
+          "modified_utc": "2026-12-08T18:28:14.870909+00:00",
+          "sha256": "253a9c2a52104a1c904b15c030c8fd8dd102ef80850a215af0ba33586a6b61fd"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_000.png",
+          "size_bytes": 36101,
+          "modified_utc": "2026-12-08T18:28:44.454900+00:00",
+          "sha256": "460a395bddf6269a3c3706a25ef325e3ebf4e5e165912cbf1983426752aa6d4d"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_000_t0.000s.png",
+          "size_bytes": 36821,
+          "modified_utc": "2026-12-08T18:28:44.455897+00:00",
+          "sha256": "7754f1c90db99b9841a3feb1d7cf0e0d3b93e2d675ad75de1ff4dfaabf9d651f"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_001.png",
+          "size_bytes": 36259,
+          "modified_utc": "2026-12-08T18:28:44.457598+00:00",
+          "sha256": "e3dc16f2eaaf3b9c7c81da3fbdf0c0436900648826878bef25a39efb21ede829"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_001_t0.050s.png",
+          "size_bytes": 37223,
+          "modified_utc": "2026-12-08T18:28:44.458630+00:00",
+          "sha256": "7d590f5888c5a2c7c57ee546d6bb691af28ce7c5e50b47a037e9033b85e24c17"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_002.png",
+          "size_bytes": 36321,
+          "modified_utc": "2026-12-08T18:28:44.459632+00:00",
+          "sha256": "9317a9091cc263805bfb98a91cf0a38b9fc0ff1e4b265ae648e2b6f369123990"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_002_t0.100s.png",
+          "size_bytes": 37514,
+          "modified_utc": "2026-12-08T18:28:44.461614+00:00",
+          "sha256": "7cfbf2676e4fde653e4cad5320885fcfc71d3365a4423f1cf5b1367f803c781f"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_003.png",
+          "size_bytes": 39638,
+          "modified_utc": "2026-12-08T18:28:44.463657+00:00",
+          "sha256": "27af3957e179d736228ef15b72268e3cee68246d6f3f5f94174b4e049b0f58b9"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_003_t0.150s.png",
+          "size_bytes": 40987,
+          "modified_utc": "2026-12-08T18:28:44.465611+00:00",
+          "sha256": "cf800c695e8e558588cecd9191335cf5caed7a9db4aefd1ccb0bcaf09fcac87c"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_004.png",
+          "size_bytes": 40156,
+          "modified_utc": "2026-12-08T18:28:44.466611+00:00",
+          "sha256": "6bb0986043015ca3a02dc38e1ed08c9fdedb38d92ec8ee054d6088ff7d66677f"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_004_t0.200s.png",
+          "size_bytes": 41107,
+          "modified_utc": "2026-12-08T18:28:44.469190+00:00",
+          "sha256": "41e7f46bbd5999d66d046c04293320f2cec97a89476d4bdd3a6a3aee73961aef"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_005.png",
+          "size_bytes": 40663,
+          "modified_utc": "2026-12-08T18:28:44.470189+00:00",
+          "sha256": "0b1143a2b6b949b46d1644b839339a17502bef2d8e9f2a13c2211f93b7d468cf"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_005_t0.250s.png",
+          "size_bytes": 42064,
+          "modified_utc": "2026-12-08T18:28:44.471190+00:00",
+          "sha256": "961191f492ba9d9daa851c08897975ecff81340c52ebbb4412225f223e372357"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_006.png",
+          "size_bytes": 40464,
+          "modified_utc": "2026-12-08T18:28:44.472190+00:00",
+          "sha256": "78532aadea0796b12b31d6acbe6fc6f59fcdb0b665fac48fd7573344de85fe1d"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_006_t0.300s.png",
+          "size_bytes": 41620,
+          "modified_utc": "2026-12-08T18:28:44.473193+00:00",
+          "sha256": "b4cd0930ba5fe78f4ce2136835986e639773f9243b215f0c49c9abe8e2c1e473"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_007.png",
+          "size_bytes": 39935,
+          "modified_utc": "2026-12-08T18:28:44.474197+00:00",
+          "sha256": "6db0544030cd380f0f17bde711666490f2077089e2a42da15e046d2b4c1cacf6"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_007_t0.350s.png",
+          "size_bytes": 41656,
+          "modified_utc": "2026-12-08T18:28:44.475197+00:00",
+          "sha256": "e0784cff22702718c4354a9126d2549a9e681ee6947c832ce3ae428f1f757cb6"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_008.png",
+          "size_bytes": 39919,
+          "modified_utc": "2026-12-08T18:28:44.477174+00:00",
+          "sha256": "07c6809a5ccbf58de5bed0608ba2a76797eeee044523eface6ba575d6547e484"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_008_t0.400s.png",
+          "size_bytes": 41235,
+          "modified_utc": "2026-12-08T18:28:44.478680+00:00",
+          "sha256": "f16eb64962069e9c6497e0883fb44493d2bfb88e85fc3863cfb1461cccb2081e"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_009.png",
+          "size_bytes": 40662,
+          "modified_utc": "2026-12-08T18:28:44.479687+00:00",
+          "sha256": "3e482115949c374c92fe01faa247b607f4ff6755b728351f58cbf5374341b3bb"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_009_t0.450s.png",
+          "size_bytes": 41730,
+          "modified_utc": "2026-12-08T18:28:44.481686+00:00",
+          "sha256": "10e6e16af57e40f114dcec522c28a610e9039cff752af2c3cadb08606d953f10"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_010_t0.500s.png",
+          "size_bytes": 41690,
+          "modified_utc": "2026-12-08T18:28:44.482686+00:00",
+          "sha256": "e29bcaa6e7bb759c3955f0f1c1f6e8e09e2cfe7acda493c583d0588ea1c67a5f"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_011_t0.550s.png",
+          "size_bytes": 41363,
+          "modified_utc": "2026-12-08T18:28:44.484723+00:00",
+          "sha256": "ea944493bd260bfc7385c7f4619399a88b310b1878dad5989b9dcfb4df99f648"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_012_t0.600s.png",
+          "size_bytes": 42141,
+          "modified_utc": "2026-12-08T18:28:44.485686+00:00",
+          "sha256": "54b8d70d58ad3f3afc0d637774d61196a7cd030118b63aee794e4caeb0c2b74b"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_013_t0.650s.png",
+          "size_bytes": 42441,
+          "modified_utc": "2026-12-08T18:28:44.486708+00:00",
+          "sha256": "23f26c32b200e19b73dba9e44455142f91327f4d5072c0e5960c09f29e572148"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_014_t0.700s.png",
+          "size_bytes": 42349,
+          "modified_utc": "2026-12-08T18:28:44.487705+00:00",
+          "sha256": "47733d7af0296288f1c03099aa67a1d8c8f3545af9fc88b8d80c5fa53d77c438"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_015_t0.750s.png",
+          "size_bytes": 42177,
+          "modified_utc": "2026-12-08T18:28:44.489239+00:00",
+          "sha256": "3edfb565cfc72619f4199d2a9e5d011547030e0be623187af74953aec4bb4695"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_016_t0.800s.png",
+          "size_bytes": 41970,
+          "modified_utc": "2026-12-08T18:28:44.490280+00:00",
+          "sha256": "4484ec37af9a1c978cbb88da60a5284f0e9b491befcef52da59a8c8590d82555"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_017_t0.850s.png",
+          "size_bytes": 42545,
+          "modified_utc": "2026-12-08T18:28:44.491278+00:00",
+          "sha256": "cc548e3c8c03b2c0e187b20ff5d23aef784b7fb53622ff53187fbd6f04e364d0"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_018_t0.900s.png",
+          "size_bytes": 42270,
+          "modified_utc": "2026-12-08T18:28:44.492276+00:00",
+          "sha256": "ff7b4e57656742ff9bc00fc7313ab2b5d9d854994672d5e8dd18feefb0d7b271"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\frames\\frame_019_t0.950s.png",
+          "size_bytes": 43077,
+          "modified_utc": "2026-12-08T18:28:44.494259+00:00",
+          "sha256": "18fad919eaf69f09d8aba424c3905281278e90ec16fccc4362b43f454417ad18"
+        },
+        {
+          "path": "evidence\\simulation_visualization\\1d\\numerical\\numerical_1d.npz",
+          "size_bytes": 235693,
+          "modified_utc": "2026-12-08T18:28:14.826966+00:00",
+          "sha256": "fc39a1aca2bcb8ca4c4fb21f0e9dc6a33cd604d4beca23eec185df62bcbd0fcd"
+        }
+      ]
+    },
+    {
+      "generation": "D27.3 CPU/GPU/Independent execution records",
+      "directory": "forward/d273/records",
+      "producer": "forward/d273/exec_a_production_cpu.py, exec_b_reference_independent.py, exec_c_production_gpu.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Pinned inputs (Grid1D 256/-8/8, HO omega=1.0, gaussian x0=0 k0=0.5 sigma=1, dt=0.01, hbar=1.0, m=1.0, 200 steps); per-step KE/PE/total; conservation residual",
+      "known_artifacts": [
+        "EXEC-D273-0001.json",
+        "EXEC-D273-0002.json",
+        "EXEC-D273-0003.json",
+        "comparison_record.json"
+      ],
+      "artifact_count": 4,
+      "artifact_details": [
+        {
+          "path": "forward\\d273\\records\\comparison_record.json",
+          "size_bytes": 7833,
+          "modified_utc": "2026-12-11T22:59:18.283178+00:00",
+          "sha256": "cc41e649ebafeab673a0f5dfc53df6c7431a673569c5614b2123505937b15c47"
+        },
+        {
+          "path": "forward\\d273\\records\\EXEC-D273-0001.json",
+          "size_bytes": 39539,
+          "modified_utc": "2026-12-11T22:59:18.268847+00:00",
+          "sha256": "2626953dbb5fd4d841c2a30e29ee79527f6bbf51305d05522962c0d6a4a2df33"
+        },
+        {
+          "path": "forward\\d273\\records\\EXEC-D273-0002.json",
+          "size_bytes": 39551,
+          "modified_utc": "2026-12-11T22:59:18.274889+00:00",
+          "sha256": "8ac5b7fdf8f58869a4b4b6e827f90bc97633b3faa3d345bade0977daa2a3d2a4"
+        },
+        {
+          "path": "forward\\d273\\records\\EXEC-D273-0003.json",
+          "size_bytes": 39647,
+          "modified_utc": "2026-12-11T22:59:18.281172+00:00",
+          "sha256": "6b8b274fdaca81a3f4d1aa168e3e9407151d46d944d303a1f1ad38e56e2f424c"
+        }
+      ]
+    },
+    {
+      "generation": "Performance attribution (CPU vs GPU timing decomposition)",
+      "directory": "forward/perf_attribution/records",
+      "producer": "forward/perf_attribution/attribute_performance.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Host wall-clock vs CUDA event timing; H2D/D2H transfer; warmup/steady-state separation; 3.98x/7.51x/14.1x historical speedups",
+      "known_artifacts": [
+        "PERFATT-*.json (environment_identity.json, performance_attribution_report.json)"
+      ],
+      "artifact_count": 12,
+      "artifact_details": [
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-185912-fd58b4f9\\environment_identity.json",
+          "size_bytes": 1390,
+          "modified_utc": "2026-12-12T18:59:14.393987+00:00",
+          "sha256": "b99fe231fad87378ab6fe93319fae299c3b8dfd7d06376d01fea4dc6ca36f042"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-185912-fd58b4f9\\performance_attribution_report.json",
+          "size_bytes": 25805,
+          "modified_utc": "2026-12-12T18:59:14.397196+00:00",
+          "sha256": "9dc58c075cd73fb7ab605b171b54037685c13c988531f909252fd07db4cd2589"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-213730-d55b0d26\\environment_identity.json",
+          "size_bytes": 4180,
+          "modified_utc": "2026-12-12T21:37:35.676349+00:00",
+          "sha256": "ca59ff6183ac683f09cea24e0a5361a423f8aa447c212801faa35b61bb12beb1"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-213730-d55b0d26\\performance_attribution_report.json",
+          "size_bytes": 24147,
+          "modified_utc": "2026-12-12T21:38:49.218871+00:00",
+          "sha256": "a07ad485c56bbada0fe0828c7a42ad7878470aa3db9873fd99d0bca2b827d855"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-214041-1eef43fd\\environment_identity.json",
+          "size_bytes": 4180,
+          "modified_utc": "2026-12-12T21:40:45.751395+00:00",
+          "sha256": "ee56925388e8e7a78e89599911c2e8be434e179b8da720d4b127fc9509aede31"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-214041-1eef43fd\\performance_attribution_report.json",
+          "size_bytes": 24145,
+          "modified_utc": "2026-12-12T21:41:57.850935+00:00",
+          "sha256": "f9788ec940f38a115e528275982a16e20ba90451b6e63f5394d16881642e05cd"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-214324-970f4db9\\environment_identity.json",
+          "size_bytes": 4371,
+          "modified_utc": "2026-12-12T21:43:28.495614+00:00",
+          "sha256": "73821d307128ee50d01e0e4e57d3ab57518a91ac4a0603c8dcf0071e68a4524c"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-214324-970f4db9\\performance_attribution_report.json",
+          "size_bytes": 24347,
+          "modified_utc": "2026-12-12T21:44:39.576953+00:00",
+          "sha256": "897f72935a06dd0ac1e3020c53517a365eabd80fef069bf616e659487aecf502"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-214324-970f4db9\\provenance_manifest.json",
+          "size_bytes": 1242,
+          "modified_utc": "2026-12-12T21:44:39.650816+00:00",
+          "sha256": "1b8722d469ff09a0414271615539c9cf70cc37c844d031619a8dd284e749036d"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-215131-df0e48e6\\environment_identity.json",
+          "size_bytes": 4371,
+          "modified_utc": "2026-12-12T21:51:40.046242+00:00",
+          "sha256": "e4091a80a8958cc3a8d98ad99831dade28f5b2bda677f34fe5ab67e2d5313eb8"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-215131-df0e48e6\\performance_attribution_report.json",
+          "size_bytes": 24588,
+          "modified_utc": "2026-12-12T21:52:51.581314+00:00",
+          "sha256": "78880ebab8fabfcfb997b9155ec54555a7cabf963dc5ae413e0074017163d8a6"
+        },
+        {
+          "path": "forward\\perf_attribution\\records\\PERFATT-20261212-215131-df0e48e6\\provenance_manifest.json",
+          "size_bytes": 1242,
+          "modified_utc": "2026-12-12T21:52:51.677244+00:00",
+          "sha256": "a1c22f4bd85e250b01bcb4c0208955023b4002a535ab7d31228063c8d7417135"
+        }
+      ]
+    },
+    {
+      "generation": "Quantum 3D asset suite (vortex line, BEC ground state, GPU parity)",
+      "directory": "quantum_3d_asset_suite",
+      "producer": "scripts/cpd_quantum_3d_asset_suite.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Marching cubes isosurfaces from quantumlab physics; phase_colours = arg(psi); PLY/OBJ export with vertex colors",
+      "known_artifacts": [
+        "manifest.json",
+        "A_vortex_line/*.ply",
+        "A_vortex_line/*.obj",
+        "B_bec_ground_state/*.ply",
+        "C_gpu_parity/*.ply",
+        "*.png",
+        "*.gif"
+      ],
+      "artifact_count": 39,
+      "artifact_details": [
+        {
+          "path": "quantum_3d_asset_suite\\manifest.json",
+          "size_bytes": 13951,
+          "modified_utc": "2026-12-08T18:28:46.262991+00:00",
+          "sha256": "39e120c54d8b2b146c543d7969c9568f6abc6364802bdb29569b1b6316489318"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_evolution.gif",
+          "size_bytes": 235847,
+          "modified_utc": "2026-11-22T06:09:48.867316+00:00",
+          "sha256": "20eaa04a6471d72dc1069d7863e7ee90ea8357e6b8bd4872b19a4b58e185d62d"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_evolution_v2.gif",
+          "size_bytes": 236635,
+          "modified_utc": "2026-11-22T06:59:41.614506+00:00",
+          "sha256": "44b4251b32c92e7f7458f1c48ab8e86227b694267929e9e07a1f979e9d42f768"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_000.png",
+          "size_bytes": 206499,
+          "modified_utc": "2026-11-22T06:09:48.150224+00:00",
+          "sha256": "835e3b6df868eab97e0756983c26835acee86b5988b3848145ee4b1fcec0d46f"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_010.png",
+          "size_bytes": 198474,
+          "modified_utc": "2026-11-22T06:09:48.280300+00:00",
+          "sha256": "ad730f9b1497c7790f79393192fe3509c2ad2a664d571e8958f3c942ee516fed"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_020.png",
+          "size_bytes": 201840,
+          "modified_utc": "2026-11-22T06:09:48.405741+00:00",
+          "sha256": "732d458f8e7ad55286d40ae7e62de02975db58f8506762ee0df254d4745ce4e2"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_030.png",
+          "size_bytes": 210841,
+          "modified_utc": "2026-11-22T06:09:48.532405+00:00",
+          "sha256": "f1cef68d717245e11bac557e5623480ad5e07a5fced7e9d5172a19cbb1b4ff0e"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_frame_040.png",
+          "size_bytes": 214729,
+          "modified_utc": "2026-11-22T06:09:48.668189+00:00",
+          "sha256": "91af789098651f64c3c39852b462635cd5948dd1ad2cdd1f882aa9e70bed5c2e"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p03_k000.ply",
+          "size_bytes": 136178,
+          "modified_utc": "2026-11-22T06:09:47.772756+00:00",
+          "sha256": "88f7bf44c2a66d8452ab69dbc1f534b1653d10296e740a7d19278d9817c5b0c4"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p03_k010.ply",
+          "size_bytes": 146026,
+          "modified_utc": "2026-11-22T06:09:48.169251+00:00",
+          "sha256": "63e03b37c57d6a1476931c485eaf32570c116726223bb70b3d65a9a19215a360"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p03_k020.ply",
+          "size_bytes": 148070,
+          "modified_utc": "2026-11-22T06:09:48.299284+00:00",
+          "sha256": "bf189e45d3ff8ab2cdc15eb3f3f799209369d3dd01106c5d9766031fb652744a"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p03_k030.ply",
+          "size_bytes": 153383,
+          "modified_utc": "2026-11-22T06:09:48.425777+00:00",
+          "sha256": "306d626db97785707364fde69bbd6a8be23a7d1dd20b6ca5cd8a6dc4b4ac486d"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p03_k040.ply",
+          "size_bytes": 167468,
+          "modified_utc": "2026-11-22T06:09:48.552988+00:00",
+          "sha256": "86014b3b2a2ff9f096ce22e0d759c0e4acc6ec59e2f7e543ce10b382ae098b82"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p15_k000.ply",
+          "size_bytes": 59523,
+          "modified_utc": "2026-11-22T06:09:47.765223+00:00",
+          "sha256": "105ee33829ebec10256f6b7498756fa77504fb4ee15405e7d9ebc30826e31cc9"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p15_k010.ply",
+          "size_bytes": 72644,
+          "modified_utc": "2026-11-22T06:09:48.161247+00:00",
+          "sha256": "c52e09ccfef09414670ef23671c327128f0659ddcae9fe5eeb57420e1d27c56e"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p15_k020.ply",
+          "size_bytes": 79327,
+          "modified_utc": "2026-11-22T06:09:48.289768+00:00",
+          "sha256": "54d3795c0e28d01d963c9658da2b8cafbc97906c832cc164ae0a495b173aeb1e"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p15_k030.ply",
+          "size_bytes": 90149,
+          "modified_utc": "2026-11-22T06:09:48.417264+00:00",
+          "sha256": "4b07e302546ec1dddfdc49e4f83e3b3524337bb2beddcbc32619059bddaca1c1"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p15_k040.ply",
+          "size_bytes": 88942,
+          "modified_utc": "2026-11-22T06:09:48.543445+00:00",
+          "sha256": "158799626cbdb73c4831be122dc3869910593406ebac98bc63a031f67f145db1"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p5_k000.ply",
+          "size_bytes": 14798,
+          "modified_utc": "2026-11-22T06:09:47.759708+00:00",
+          "sha256": "337998edb4a8bca413016cbe7960a432a6216e49cbee5248d0fa06b43fedbf49"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p5_k010.ply",
+          "size_bytes": 23802,
+          "modified_utc": "2026-11-22T06:09:48.154743+00:00",
+          "sha256": "9b91984048dff7bce1fc76d40c8701330b2d91125b3e864d03faf95d26cb554d"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p5_k020.ply",
+          "size_bytes": 25066,
+          "modified_utc": "2026-11-22T06:09:48.284767+00:00",
+          "sha256": "5ab6b90c9bc9aaae4080abfb14ef7dddbdd75df646c1b48d8354ab6f43cc0a41"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p5_k030.ply",
+          "size_bytes": 27519,
+          "modified_utc": "2026-11-22T06:09:48.411254+00:00",
+          "sha256": "cceebad9096b381ac37de5c307d008cb36be87acb54a239388349a0d76258b8d"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\A_vortex_line\\vortex_line_global_0p5_k040.ply",
+          "size_bytes": 29053,
+          "modified_utc": "2026-11-22T06:09:48.537411+00:00",
+          "sha256": "c6c42d139d571e5959e840261b1f13251389d3a1e2d2c288a8eafab7cc3f8a2d"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_evolution.gif",
+          "size_bytes": 102549,
+          "modified_utc": "2026-11-22T04:22:02.004320+00:00",
+          "sha256": "3793f4305a1d0af1af4ebea8b891580dbe64a47a155b1df6f06580a602efeb40"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_100.png",
+          "size_bytes": 225160,
+          "modified_utc": "2026-11-22T04:22:01.530521+00:00",
+          "sha256": "e274ea9b26cf5148a8d3ea8a9c817763b05ea595d673279b1f95ebe0bd4929d1"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_200.png",
+          "size_bytes": 230039,
+          "modified_utc": "2026-11-22T04:22:01.687435+00:00",
+          "sha256": "8383b3a28b4b7b9f8b6e849a583bb4695c41f88d20b1ddaacf8beb75accb1e5a"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_frame_300.png",
+          "size_bytes": 230307,
+          "modified_utc": "2026-11-22T04:22:01.875023+00:00",
+          "sha256": "0bc07b236f17157d469f690de950137f4ad2c9073b8531acfad4f18e188499c8"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p03.obj",
+          "size_bytes": 114994,
+          "modified_utc": "2026-11-22T04:22:01.340765+00:00",
+          "sha256": "c245aa071ead7806847405baded3b6ee9bd82db72bbebe3527aa5d55227eb0ce"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p03.ply",
+          "size_bytes": 94389,
+          "modified_utc": "2026-11-22T04:22:01.336765+00:00",
+          "sha256": "828bfe0b09187b7a728b75f792e1621ed4b395fba5c229386e989938fbf8b638"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p15.obj",
+          "size_bytes": 91161,
+          "modified_utc": "2026-11-22T04:22:01.309325+00:00",
+          "sha256": "47c6f328e3471d207f83e1af5a316760dc517254b94f1fe1ce8ddc1d24b11bb8"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p15.ply",
+          "size_bytes": 74636,
+          "modified_utc": "2026-11-22T04:22:01.305325+00:00",
+          "sha256": "cf51038381d93e873430628aecc3a497380664d15d3c566835552785c5ec216e"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p5.obj",
+          "size_bytes": 55876,
+          "modified_utc": "2026-11-22T04:22:01.280798+00:00",
+          "sha256": "38160c2de95d2ef4b2aaf91976f76d99fb19eb824301825f697c28943ff4c921"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\B_bec_ground_state\\bec_ground_state_rho_0p5.ply",
+          "size_bytes": 45743,
+          "modified_utc": "2026-11-22T04:22:01.279799+00:00",
+          "sha256": "3694bf8510ce7e9b03d6ccb565fb4092712d6c814a3376f143765e615733e8fa"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p03.obj",
+          "size_bytes": 216031,
+          "modified_utc": "2026-11-22T04:22:03.466763+00:00",
+          "sha256": "3cd96f79047aa1a3c72cc4c10aa2ac9d792319bedef77356d0028a0dd7556a92"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p03.ply",
+          "size_bytes": 182330,
+          "modified_utc": "2026-11-22T04:22:03.453231+00:00",
+          "sha256": "25e140960d8cebbe28c7cae720ca41ac835fe60d546b1bfa5e8a2d63cad5975b"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p15.obj",
+          "size_bytes": 127392,
+          "modified_utc": "2026-11-22T04:22:03.410652+00:00",
+          "sha256": "01f5a2845adb7cf186f1eb1ffd4a8df011ee267ca0dffe475612be3af24d8639"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p15.ply",
+          "size_bytes": 107178,
+          "modified_utc": "2026-11-22T04:22:03.402650+00:00",
+          "sha256": "1895036f1ea41a1e67805ba020f93f2a53698daf8c7f68cd7f9e541e606455c6"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p5.obj",
+          "size_bytes": 52606,
+          "modified_utc": "2026-11-22T04:22:03.368609+00:00",
+          "sha256": "34447dc4242a45cf5e5fd3bc70429654dd2d08b82fc2d87669bfe0f11cbf053a"
+        },
+        {
+          "path": "quantum_3d_asset_suite\\C_gpu_parity\\gpu_parity_rho_0p5.ply",
+          "size_bytes": 44092,
+          "modified_utc": "2026-11-22T04:22:03.363605+00:00",
+          "sha256": "0edbed1e156e6927c62207acb6c419ff873fb9711a898dccde149a4c2d7d5b58"
+        }
+      ]
+    },
+    {
+      "generation": "Legacy quantum 3D assets (pre-attribution)",
+      "directory": "quantum_3d_assets",
+      "producer": "ORIGIN_UNRESOLVED (legacy)",
+      "producer_classification": "ORIGIN_UNRESOLVED",
+      "mathematical_authority": "Unknown \u2014 legacy artifacts without verified producer",
+      "known_artifacts": [
+        "manifest.json",
+        "vortex_line_rho_*.ply",
+        "vortex_line_rho_*.obj"
+      ],
+      "artifact_count": 7,
+      "artifact_details": [
+        {
+          "path": "quantum_3d_assets\\manifest.json",
+          "size_bytes": 3204,
+          "modified_utc": "2026-11-22T04:10:37.298873+00:00",
+          "sha256": "e9f69c8fd803e9fb97d88e3c756f1f67b7a756a5f1c41d281884270db3f8b7f3"
+        },
+        {
+          "path": "quantum_3d_assets\\vortex_line_rho_0p03.obj",
+          "size_bytes": 216032,
+          "modified_utc": "2026-11-22T04:10:37.279288+00:00",
+          "sha256": "c5fd3bb85c9d9eb568d99314ea86b3d540182fae8c2c23111c8e925a9bd2b6c4"
+        },
+        {
+          "path": "quantum_3d_assets\\vortex_line_rho_0p03.ply",
+          "size_bytes": 182330,
+          "modified_utc": "2026-11-22T04:10:37.272285+00:00",
+          "sha256": "25e140960d8cebbe28c7cae720ca41ac835fe60d546b1bfa5e8a2d63cad5975b"
+        },
+        {
+          "path": "quantum_3d_assets\\vortex_line_rho_0p15.obj",
+          "size_bytes": 127393,
+          "modified_utc": "2026-11-22T04:10:37.243759+00:00",
+          "sha256": "dc6fcc02f43f82115f8239ff8021e3f9846e49737e28da7aa9a09918f6a94ed8"
+        },
+        {
+          "path": "quantum_3d_assets\\vortex_line_rho_0p15.ply",
+          "size_bytes": 107178,
+          "modified_utc": "2026-11-22T04:10:37.239321+00:00",
+          "sha256": "1895036f1ea41a1e67805ba020f93f2a53698daf8c7f68cd7f9e541e606455c6"
+        },
+        {
+          "path": "quantum_3d_assets\\vortex_line_rho_0p50.obj",
+          "size_bytes": 52607,
+          "modified_utc": "2026-11-22T04:10:37.206739+00:00",
+          "sha256": "b5109d0e71c4c7a318c099ed34aa0718be09a1a1860bada5a269dbeef0c403c3"
+        },
+        {
+          "path": "quantum_3d_assets\\vortex_line_rho_0p50.ply",
+          "size_bytes": 44092,
+          "modified_utc": "2026-11-22T04:10:37.203738+00:00",
+          "sha256": "0edbed1e156e6927c62207acb6c419ff873fb9711a898dccde149a4c2d7d5b58"
+        }
+      ]
+    },
+    {
+      "generation": "Validation artifacts (domains 1-12: Strang, hermiticity, norm, Fourier, barrier, TD step, convergence, energy/momentum, vortex, absorber, CPU/GPU, stability)",
+      "directory": "validation_artifacts",
+      "producer": "scripts/validation_ext_generator.py (inferred)",
+      "producer_classification": "ORIGIN_UNRESOLVED",
+      "mathematical_authority": "Domain-specific analytical/expected values; Strang ordering, hermiticity, normalization, Parseval, barrier transmission, time-dependent step, convergence order, energy/momentum conservation, vortex dynamics, absorber masks, CPU/GPU parity, stability regions",
+      "known_artifacts": [
+        "domain*_*.png",
+        "validation_index.json"
+      ],
+      "artifact_count": 30,
+      "artifact_details": [
+        {
+          "path": "validation_artifacts\\domain10_absorber_masks.png",
+          "size_bytes": 191857,
+          "modified_utc": "2026-11-21T00:40:11.558181+00:00",
+          "sha256": "c84161acd81d1b3cf3dde0f05ee1105a99e3af8e5de6586adf38e2445b8dd296"
+        },
+        {
+          "path": "validation_artifacts\\domain10_absorber_norm.png",
+          "size_bytes": 174827,
+          "modified_utc": "2026-11-21T00:40:12.221056+00:00",
+          "sha256": "d0affa91e677e640691c685b8473ccd124875d49815efddbf39efb3b04ecec03"
+        },
+        {
+          "path": "validation_artifacts\\domain11_cpu_gpu.png",
+          "size_bytes": 147435,
+          "modified_utc": "2026-11-21T00:49:43.205114+00:00",
+          "sha256": "636248d98c763c9fce82072a7f5f54aa1c109b74b86c8994f5cced059ab120d6"
+        },
+        {
+          "path": "validation_artifacts\\domain12_stability.png",
+          "size_bytes": 363175,
+          "modified_utc": "2026-11-21T00:40:13.823127+00:00",
+          "sha256": "b8ed07c9171f5d6884a8c37f45f75cb07d7667901ddcc0681e8bf1697d2af474"
+        },
+        {
+          "path": "validation_artifacts\\domain1_strang_1d.png",
+          "size_bytes": 258386,
+          "modified_utc": "2026-11-21T00:45:12.698282+00:00",
+          "sha256": "86100b73cc96de5792b7df254e3e40c2c64f9d4e15c771164e479292fc322c72"
+        },
+        {
+          "path": "validation_artifacts\\domain1_strang_1d_after.png",
+          "size_bytes": 259346,
+          "modified_utc": "2026-11-21T00:45:13.014436+00:00",
+          "sha256": "a0827bdabda4429575bbc11a6e78d7e200b03aadb7ac41e4c296b11d452497d4"
+        },
+        {
+          "path": "validation_artifacts\\domain1_strang_2d.png",
+          "size_bytes": 311904,
+          "modified_utc": "2026-11-21T00:45:13.617601+00:00",
+          "sha256": "5b2214633c1ea9ed4b51d5b250f9a6e3ccb4066a9d6114b5b24835a0133706ba"
+        },
+        {
+          "path": "validation_artifacts\\domain1_strang_2d_after.png",
+          "size_bytes": 316478,
+          "modified_utc": "2026-11-21T00:45:14.306005+00:00",
+          "sha256": "882b03a1a2fc31fb8126a37a5991d257b5e9bc18dd7c2b3f0f57a96a6673a543"
+        },
+        {
+          "path": "validation_artifacts\\domain2_hermiticity_1d.png",
+          "size_bytes": 168470,
+          "modified_utc": "2026-11-21T00:45:35.857030+00:00",
+          "sha256": "365b2104f1dae86cda62da08cd984f111f91f4c621ae0f296750ebe57bcf79c0"
+        },
+        {
+          "path": "validation_artifacts\\domain3_norm_1d.png",
+          "size_bytes": 238455,
+          "modified_utc": "2026-11-21T00:46:41.931748+00:00",
+          "sha256": "d54fd90fc923fae67a5219e57cd555c8cf0c4bfb2b4970b5706f5063d0791d30"
+        },
+        {
+          "path": "validation_artifacts\\domain3_norm_1d_after.png",
+          "size_bytes": 248605,
+          "modified_utc": "2026-11-21T00:46:42.258139+00:00",
+          "sha256": "8b3d255e277a8b893d017368609b5fc1b1a5221203ecedbeab92c8703c1fe136"
+        },
+        {
+          "path": "validation_artifacts\\domain3_norm_2d.png",
+          "size_bytes": 396989,
+          "modified_utc": "2026-11-21T00:46:42.851632+00:00",
+          "sha256": "ddbe9d0eb25001df026cea26ce4ae2bd7c69db7fb8c92c09db07c9bc5a8112d6"
+        },
+        {
+          "path": "validation_artifacts\\domain3_norm_2d_after.png",
+          "size_bytes": 397017,
+          "modified_utc": "2026-11-21T00:46:43.444794+00:00",
+          "sha256": "d20026d9ac8c24c9d5b8c8959e5c95131e771b4167fe1c7c364889197c0f4fc8"
+        },
+        {
+          "path": "validation_artifacts\\domain3_norm_3d_slice.png",
+          "size_bytes": 310518,
+          "modified_utc": "2026-11-21T00:46:44.331317+00:00",
+          "sha256": "31cbfe13e3431a772a57de8459c75b76d39e355f171b6c33ac1cd44f8de44083"
+        },
+        {
+          "path": "validation_artifacts\\domain3_norm_3d_slice_after.png",
+          "size_bytes": 338255,
+          "modified_utc": "2026-11-21T00:46:45.528112+00:00",
+          "sha256": "692dac788bb62fcd636103ab7b10b5062908f21e78d49c0ae589568186b83415"
+        },
+        {
+          "path": "validation_artifacts\\domain4_fourier_1d.png",
+          "size_bytes": 471485,
+          "modified_utc": "2026-11-21T00:40:07.020209+00:00",
+          "sha256": "5e8fe67858e12bb7b5ff8d0d7b572f3fd02b11c1feff52cca7400a848527992b"
+        },
+        {
+          "path": "validation_artifacts\\domain5_barrier_3d.png",
+          "size_bytes": 269353,
+          "modified_utc": "2026-11-21T00:48:27.187598+00:00",
+          "sha256": "fdf88c8aa5a296a73a121f90d25363a5333aca9657a6b385ef65059e273bd412"
+        },
+        {
+          "path": "validation_artifacts\\domain5_potential_1d.png",
+          "size_bytes": 275647,
+          "modified_utc": "2026-11-21T00:48:25.362676+00:00",
+          "sha256": "0334003afc08d4dffc0ab1b3f6f20aeba240a34199965bcd811a539fedee0eaf"
+        },
+        {
+          "path": "validation_artifacts\\domain5_potential_2d.png",
+          "size_bytes": 359421,
+          "modified_utc": "2026-11-21T00:48:25.950994+00:00",
+          "sha256": "018b00972789d53ef02b4ffd78a013bb732f4caad13c8d82254c93bb54ebf5a9"
+        },
+        {
+          "path": "validation_artifacts\\domain5_potential_3d_slice.png",
+          "size_bytes": 235646,
+          "modified_utc": "2026-11-21T00:48:26.534538+00:00",
+          "sha256": "fb99d93eda4d045e5a4dc67cea5762ed855ae286ef0adad33c19de63c20ee4c3"
+        },
+        {
+          "path": "validation_artifacts\\domain6_td_step0.png",
+          "size_bytes": 135618,
+          "modified_utc": "2026-11-21T00:48:39.874296+00:00",
+          "sha256": "b1bf33828eeeebf56bc78aafdac279c7344bca6c8e5f58f91d5b9106586792ca"
+        },
+        {
+          "path": "validation_artifacts\\domain6_td_step1.png",
+          "size_bytes": 182042,
+          "modified_utc": "2026-11-21T00:48:40.182880+00:00",
+          "sha256": "ef80e906ad9d157859b4ba4107541236daa3337ab295bc13369c520607259e2b"
+        },
+        {
+          "path": "validation_artifacts\\domain6_td_step10.png",
+          "size_bytes": 184649,
+          "modified_utc": "2026-11-21T00:48:40.815131+00:00",
+          "sha256": "7ca58fdb3ca61d4aad5839fce532609d94a60f3cbd741f829c2f90f874bccca8"
+        },
+        {
+          "path": "validation_artifacts\\domain6_td_step5.png",
+          "size_bytes": 176750,
+          "modified_utc": "2026-11-21T00:48:40.487692+00:00",
+          "sha256": "9be23706543d845c37b26a7e7630d55e756a51aa4e1f56fa63fe91e32dca749a"
+        },
+        {
+          "path": "validation_artifacts\\domain7_convergence.png",
+          "size_bytes": 363205,
+          "modified_utc": "2026-11-21T00:48:57.856792+00:00",
+          "sha256": "f2157facfc7f31fb21326704c8385bd7e18338f79db7be7443e96a1c23360f84"
+        },
+        {
+          "path": "validation_artifacts\\domain8_energy_momentum.png",
+          "size_bytes": 399621,
+          "modified_utc": "2026-11-21T00:49:22.237227+00:00",
+          "sha256": "7ed1b6681ebfdafdee3b8eed0e901c7dfc4a86b3ac3e780c28985a9d24e6ca18"
+        },
+        {
+          "path": "validation_artifacts\\domain9_vortex_1.png",
+          "size_bytes": 154415,
+          "modified_utc": "2026-11-21T00:40:08.935998+00:00",
+          "sha256": "e016d614433677eee57460fb592d7233c7d62daef3e2de46710161db6f45cd62"
+        },
+        {
+          "path": "validation_artifacts\\domain9_vortex_gaussian.png",
+          "size_bytes": 91248,
+          "modified_utc": "2026-11-21T00:40:10.544596+00:00",
+          "sha256": "c741ca855ff55f3af41a43eee9d8bb92bb5bff554b088b0a782f8f1c4aadc7d5"
+        },
+        {
+          "path": "validation_artifacts\\domain9_vortex_pair.png",
+          "size_bytes": 91539,
+          "modified_utc": "2026-11-21T00:40:09.899633+00:00",
+          "sha256": "5b2dc4798a0f0522f96d732adbeb6b2b6540d6cbccbc5b14fc7412e1ca8aac5c"
+        },
+        {
+          "path": "validation_artifacts\\validation_index.json",
+          "size_bytes": 1913,
+          "modified_utc": "2026-11-21T00:49:54.169193+00:00",
+          "sha256": "e207b3505f3c8f7c858bf0c465a26a4ba2c8836d7a963827451f0da7c33b3a0a"
+        }
+      ]
+    },
+    {
+      "generation": "Extended validation artifacts (domains 13-18: Gaussian width, superposition, Parseval, vortex charges, grid translation, threshold sensitivity, vortex ring, straight vortex, threshold map, underflow, zero taxonomy, CPU/GPU precision, resolution crosscheck)",
+      "directory": "validation_artifacts_ext",
+      "producer": "scripts/validation_ext_generator.py (inferred)",
+      "producer_classification": "ORIGIN_UNRESOLVED",
+      "mathematical_authority": "Extended domain analytical validation; Gaussian/vortex analytical solutions; precision thresholds",
+      "known_artifacts": [
+        "domain*_*.png",
+        "validation_index_ext.json"
+      ],
+      "artifact_count": 21,
+      "artifact_details": [
+        {
+          "path": "validation_artifacts_ext\\domain13_gaussian_1d_width.png",
+          "size_bytes": 293723,
+          "modified_utc": "2026-11-21T01:01:27.864576+00:00",
+          "sha256": "4d5b4713bf3f304b89cef458750a739717241a637e31509135f1bdd77f973cec"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain13_gaussian_2d_aniso.png",
+          "size_bytes": 265404,
+          "modified_utc": "2026-11-21T00:59:55.130133+00:00",
+          "sha256": "2a5bdaa176c1664956adfaf40a66abe0871f1b1122d2dd2cc9dd8c8b7511b97e"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain13_gaussian_2d_aniso_after.png",
+          "size_bytes": 267931,
+          "modified_utc": "2026-11-21T00:59:55.721958+00:00",
+          "sha256": "e92bfcf8cfa6ff909d6fd5f2027d52f3c82fca0204f3f9693c1828091236a3fe"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain13_gaussian_3d_slice.png",
+          "size_bytes": 280648,
+          "modified_utc": "2026-11-21T00:59:56.340591+00:00",
+          "sha256": "3928e4c069eb8836d8648ce899cac4832e9f6e14ffaf8052e45aabea67d64e26"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain13_parseval.png",
+          "size_bytes": 80401,
+          "modified_utc": "2026-11-21T00:59:56.726739+00:00",
+          "sha256": "dab258b4ee637c5226e032f83de63d4128d9f34c8c664940b88ecdcb33e0a44f"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain14_gaussian_vortex_superposition.png",
+          "size_bytes": 226088,
+          "modified_utc": "2026-11-21T01:00:34.701423+00:00",
+          "sha256": "b56f2e7bd0e9495b4412851e4175907f87060ba9581c297a1ac74592b9466dc4"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain14_superposition_1d.png",
+          "size_bytes": 248642,
+          "modified_utc": "2026-11-21T01:01:02.750578+00:00",
+          "sha256": "5a4832597d73921ca828adc3dd10492b6b13956ace697740429db28756cc8940"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain14_superposition_1d_after.png",
+          "size_bytes": 245453,
+          "modified_utc": "2026-11-21T01:01:03.102910+00:00",
+          "sha256": "ddf9561ad86e8a7ed2d4ae1169211af4970935ea2cd5a6ba77bde8d175f2f8e9"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain14_superposition_2d.png",
+          "size_bytes": 274976,
+          "modified_utc": "2026-11-21T01:00:34.156169+00:00",
+          "sha256": "044ac20015c6b6d4a6a6f0d4f340d14325b1a8ece20c8932e2a50fca57cf561e"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain14_superposition_vortices.png",
+          "size_bytes": 106128,
+          "modified_utc": "2026-11-21T01:01:04.751045+00:00",
+          "sha256": "1c8d2540438811332a019fe40650e1ef5fae155c84aeaf86c137f9acf3dccac7"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain15_grid_translation.png",
+          "size_bytes": 614967,
+          "modified_utc": "2026-11-21T00:57:49.803822+00:00",
+          "sha256": "a343ddebee69365642155ce00b23a8b412b003b0a68bdf632466ca904b02be80"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain15_threshold_sensitivity.png",
+          "size_bytes": 158234,
+          "modified_utc": "2026-11-21T00:57:51.533154+00:00",
+          "sha256": "8c68b9621ff53f39a906600a78258e21a6676f1237738d0a5b1c8c39441f29b5"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain15_vortex_charges.png",
+          "size_bytes": 487510,
+          "modified_utc": "2026-11-21T00:57:47.207824+00:00",
+          "sha256": "a8f448d2cf8df0e34f6359e99721e663eae6694315298d502f94a5bc80495341"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain16_straight_vortex.png",
+          "size_bytes": 392768,
+          "modified_utc": "2026-11-21T00:57:53.888990+00:00",
+          "sha256": "690d9639d80e19c933b69b4d9b861bb47caa1a55632a7c07fd2ec657bf3ab2f0"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain16_vortex_ring.png",
+          "size_bytes": 265653,
+          "modified_utc": "2026-11-21T00:57:56.211383+00:00",
+          "sha256": "07a412e87cae37ee7d839dab462bd7d8005b1cce04b6f6966aa9a0210b119292"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain17_threshold_map.png",
+          "size_bytes": 229494,
+          "modified_utc": "2026-11-21T00:57:59.755812+00:00",
+          "sha256": "f45e00c6be00da3a0e1cc55800dea3ed87d443880205faacb7ece81ad3925e51"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain17_underflow.png",
+          "size_bytes": 323239,
+          "modified_utc": "2026-11-21T00:57:57.817326+00:00",
+          "sha256": "739039b0ad6f44b488059d112b4a3d499315b0bf95659db5a21fd8fc4201ed1b"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain17_zero_taxonomy.png",
+          "size_bytes": 128851,
+          "modified_utc": "2026-11-21T00:58:00.691711+00:00",
+          "sha256": "410dd9ad9c148b0f4e32075bb88ba7fc2ec85b0bea1638ade2f85f21b9ea8cdb"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain18_cpu_gpu_precision.png",
+          "size_bytes": 251354,
+          "modified_utc": "2026-11-21T00:58:01.629014+00:00",
+          "sha256": "1cb697b8d6885c576695b3ea57f93ae19ea5a891f7ef4be34e708248fe63798b"
+        },
+        {
+          "path": "validation_artifacts_ext\\domain18_resolution_crosscheck.png",
+          "size_bytes": 124293,
+          "modified_utc": "2026-11-21T00:58:02.152715+00:00",
+          "sha256": "a6a0276af2ea2f6faf095089d9fa7b9f298857261501e49a47f7758e731c673b"
+        },
+        {
+          "path": "validation_artifacts_ext\\validation_index_ext.json",
+          "size_bytes": 1364,
+          "modified_utc": "2026-11-21T01:02:03.135903+00:00",
+          "sha256": "5026c5828234782dc6b37b4e873a083b8b8f669d5d1676f6eac72afb8800b91f"
+        }
+      ]
+    },
+    {
+      "generation": "NVIDIA domain validation (domains 19-27: CUDA residency, FFT performance, precision zero floor, memory scaling, power/thermal, architecture comparison, zero floor)",
+      "directory": "nvidia_validation",
+      "producer": "nvidia_validation/domain*/domain*_*.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "CUDA execution verification; FFT benchmarks; zero-floor classification; GPU/CPU parity; power/thermal monitoring",
+      "known_artifacts": [
+        "domain*_*/domain*_*.json",
+        "domain*_*/domain*_*.py",
+        "domain*_*/domain*_run.log"
+      ],
+      "artifact_count": 39,
+      "artifact_details": [
+        {
+          "path": "nvidia_validation\\nvml_diagnostic.py",
+          "size_bytes": 1827,
+          "modified_utc": "2026-11-21T01:42:25.272959+00:00",
+          "sha256": "ba34d50eddbd95c7ae7ea7cfe49547ba1fe30b3e907f361600ea17df49376b15"
+        },
+        {
+          "path": "nvidia_validation\\domain19_cuda_residency\\g0_domain19_probe.py",
+          "size_bytes": 23613,
+          "modified_utc": "2026-11-21T01:24:54.697708+00:00",
+          "sha256": "2dab44bd8abe0c11e17892cbd4cd0bbff0405a8b3479e07c0e95365988113583"
+        },
+        {
+          "path": "nvidia_validation\\domain19_cuda_residency\\g0_domain19_results.json",
+          "size_bytes": 25443,
+          "modified_utc": "2026-11-21T01:25:00.630814+00:00",
+          "sha256": "1b6f9c5fcb347b424d3c7364e8be8c84774d8a72d123bc3b8b8f5378bbb51801"
+        },
+        {
+          "path": "nvidia_validation\\domain19_cuda_residency\\g0_domain19_run.log",
+          "size_bytes": 4162,
+          "modified_utc": "2026-11-21T01:25:00.735177+00:00",
+          "sha256": "204968d8ae5bc2089102ab210bc7f9d97711b17824eb9b994da65e7cbd9f2a9c"
+        },
+        {
+          "path": "nvidia_validation\\domain20_fft_performance\\domain20_fft_performance.json",
+          "size_bytes": 13524,
+          "modified_utc": "2026-11-21T01:28:09.862826+00:00",
+          "sha256": "b1665efeb9060fa6005b801c51a42566b0ba175e130af1088f6bbdaf8756e411"
+        },
+        {
+          "path": "nvidia_validation\\domain20_fft_performance\\domain20_fft_performance.py",
+          "size_bytes": 10642,
+          "modified_utc": "2026-11-21T01:26:36.198934+00:00",
+          "sha256": "ee79dedaf039373971eb6166ae25a9fa456d8fbbd0f2ab82c1ab0628885950a6"
+        },
+        {
+          "path": "nvidia_validation\\domain20_fft_performance\\domain20_run.log",
+          "size_bytes": 2754,
+          "modified_utc": "2026-11-21T01:28:09.877886+00:00",
+          "sha256": "376859dd934d964207c3c77868774a74f537f4221ff74955f8e3f70281009ebb"
+        },
+        {
+          "path": "nvidia_validation\\domain21_precision_zero_floor\\domain21_precision_zero_floor.json",
+          "size_bytes": 3032,
+          "modified_utc": "2026-11-21T01:31:17.996591+00:00",
+          "sha256": "7f180d2db2e198bff673a6c3f257f6ea0f7f70ca9614092a6806e3593a701580"
+        },
+        {
+          "path": "nvidia_validation\\domain21_precision_zero_floor\\domain21_precision_zero_floor.py",
+          "size_bytes": 12457,
+          "modified_utc": "2026-11-21T01:31:10.651945+00:00",
+          "sha256": "8c9e6f493c2405a3c5bda351090f8d4c81105843500509159ed689c09982cd73"
+        },
+        {
+          "path": "nvidia_validation\\domain21_precision_zero_floor\\domain21_run.log",
+          "size_bytes": 732,
+          "modified_utc": "2026-11-21T01:31:17.997591+00:00",
+          "sha256": "f9423c801b937894a8cb4bd0b003130539f0b71856976323786b6a59689cd071"
+        },
+        {
+          "path": "nvidia_validation\\domain22_memory_scaling\\domain22_memory_scaling.json",
+          "size_bytes": 15551,
+          "modified_utc": "2026-11-21T01:35:43.027534+00:00",
+          "sha256": "48b036a151e5886300bc00ada439b78178f5e5cb5eee9905df4bcd7e17eaf67a"
+        },
+        {
+          "path": "nvidia_validation\\domain22_memory_scaling\\domain22_memory_scaling.py",
+          "size_bytes": 12052,
+          "modified_utc": "2026-11-21T01:35:26.731259+00:00",
+          "sha256": "408ae210326d4b8d78c7d301a3d325bf3e5ba79bf1a850ae731234350bfac20b"
+        },
+        {
+          "path": "nvidia_validation\\domain22_memory_scaling\\domain22_run.log",
+          "size_bytes": 5100,
+          "modified_utc": "2026-11-21T01:35:43.065563+00:00",
+          "sha256": "3800c78a5d44b3746813675656c0933695e0b9308eafed06507890c9eb99ec79"
+        },
+        {
+          "path": "nvidia_validation\\domain23_power_thermal\\domain23_power_thermal.json",
+          "size_bytes": 123409,
+          "modified_utc": "2026-11-21T01:48:48.850093+00:00",
+          "sha256": "456df72479d86cd51d1fda48bab7526a9ad097c95de44aca31047b290867690c"
+        },
+        {
+          "path": "nvidia_validation\\domain23_power_thermal\\domain23_power_thermal.py",
+          "size_bytes": 14686,
+          "modified_utc": "2026-11-21T01:47:41.330348+00:00",
+          "sha256": "b4526be3dc98c6ef8650c9bfc9f2b345a8ad8c7a46eae192d9c0c4b61a8efe26"
+        },
+        {
+          "path": "nvidia_validation\\domain23_power_thermal\\domain23_run.log",
+          "size_bytes": 1376,
+          "modified_utc": "2026-11-21T01:48:48.863288+00:00",
+          "sha256": "8a657f0c50381cfb972b9ca316b4aaa256cf212478f8c8f39c17505b68d4e0c5"
+        },
+        {
+          "path": "nvidia_validation\\domain24_architecture_comparison\\domain24_architecture_comparison.json",
+          "size_bytes": 6825,
+          "modified_utc": "2026-11-21T01:56:37.351911+00:00",
+          "sha256": "8c615ee599e2ea82aa5ac917930484be278946462f8fab46942fa4a8f2e3b305"
+        },
+        {
+          "path": "nvidia_validation\\domain24_architecture_comparison\\domain24_architecture_comparison.py",
+          "size_bytes": 15020,
+          "modified_utc": "2026-11-21T01:56:28.843019+00:00",
+          "sha256": "cb5d50fe53d34629258fce918474a6ed70a0f31c68b78f5072ff438272c23004"
+        },
+        {
+          "path": "nvidia_validation\\domain24_architecture_comparison\\domain24_run.log",
+          "size_bytes": 1603,
+          "modified_utc": "2026-11-21T01:56:37.355454+00:00",
+          "sha256": "c20a25dcf461dfe5b015f7887960f7187d9e27a7285fea34c41dde18db2a4ef3"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\domain27_zero_floor_comparison.json",
+          "size_bytes": 3148,
+          "modified_utc": "2026-11-21T03:17:51.366063+00:00",
+          "sha256": "54cc83b25dc97ade91aa08aed8a42dc02cb00acacb2b299bfecd1c5b35353f02"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\domain27_zero_floor_physics.json",
+          "size_bytes": 9083,
+          "modified_utc": "2026-11-21T04:42:04.729271+00:00",
+          "sha256": "64c60e39ff1d9ef3028b2ea6924151e0116b52d333ae979aafd9cd1f2f2a93cd"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\generate_validation_artifacts.py",
+          "size_bytes": 15107,
+          "modified_utc": "2026-11-22T09:58:11.724042+00:00",
+          "sha256": "220eaac1bfcc487d11f5f828110c1935d3a54444a7fa17f5989cb4ca65a4bc13"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\physics_integration.py",
+          "size_bytes": 17726,
+          "modified_utc": "2026-11-21T04:41:54.333109+00:00",
+          "sha256": "7d5147f3b805a95d787c3f2a5cca80e5fa8f7f05def39e3dac3568293dc1b0f8"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\pix2text_extraction_report.json",
+          "size_bytes": 375,
+          "modified_utc": "2026-11-21T03:53:07.420330+00:00",
+          "sha256": "43b797cbf242229f1e30755aefec9a813528eab621c245356b50f54e43529979"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\zero_floor_classification.py",
+          "size_bytes": 15208,
+          "modified_utc": "2026-11-21T03:17:23.272732+00:00",
+          "sha256": "02800178c3675b5e008409a557bf52f6123ed6a2d2bfb50b8480513dec4bab3b"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\energy_threshold_with_zero_floor\\classification_breakdown.png",
+          "size_bytes": 31485,
+          "modified_utc": "2026-11-21T03:28:10.230745+00:00",
+          "sha256": "849474e7bbb5a6382fcb9d7e3167f8599c9b43f14169f516d7e7c49936092d18"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\energy_threshold_with_zero_floor\\cpu_vs_gpu_energy.png",
+          "size_bytes": 36044,
+          "modified_utc": "2026-11-21T03:28:09.974507+00:00",
+          "sha256": "6b2d76815ed2f1d0f5d634113131cee0258486091388c630d3697b3f914eabc2"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\energy_threshold_with_zero_floor\\energy_distribution.png",
+          "size_bytes": 35163,
+          "modified_utc": "2026-11-21T03:28:09.690205+00:00",
+          "sha256": "2d65d83d8052d67cc83da72fe250a96e429cc568493f84011e6f00cad804f162"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\fft_numerical_zeros\\fft_magnitude_spectrum.png",
+          "size_bytes": 33504,
+          "modified_utc": "2026-11-21T03:28:07.941374+00:00",
+          "sha256": "7903782b442add4ae065031f6f8bef85e7e7501b683a331b147e2c3aeceed363"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\fft_numerical_zeros\\fft_zero_components.png",
+          "size_bytes": 34869,
+          "modified_utc": "2026-11-21T03:28:08.130303+00:00",
+          "sha256": "c47e1344e1249b44dd552ca357e4dfbaf97e780ce0cdff15d19c4d11f4b6d453"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\fft_numerical_zeros\\phase_agreement.png",
+          "size_bytes": 31095,
+          "modified_utc": "2026-11-21T03:28:08.336243+00:00",
+          "sha256": "83bd13eb313493fd805775249aa8b18ddaf1d07a2de88665f26f9fa98cad7a42"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\gaussian_current_evolution\\gaussian_center.png",
+          "size_bytes": 32924,
+          "modified_utc": "2026-11-21T03:28:09.360856+00:00",
+          "sha256": "c31c0f666e324651a9bde3c08096457680a2263883c1439f728d52de45c5194d"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\gaussian_current_evolution\\gaussian_evolution.gif",
+          "size_bytes": 32875,
+          "modified_utc": "2026-11-21T03:28:08.843218+00:00",
+          "sha256": "d3ff0f8f2747410272edbddf697c7c74f65b6f9c00c8ffb261afe8d0bab25efe"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\gaussian_current_evolution\\gaussian_variance.png",
+          "size_bytes": 35667,
+          "modified_utc": "2026-11-21T03:28:09.077152+00:00",
+          "sha256": "41c2b9cac409afdc02415eab1bc14efb91fc25125ba102a7e3a87d6d74a7a5a2"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\gaussian_tail_decay\\gaussian_tail_abs_sq.png",
+          "size_bytes": 57864,
+          "modified_utc": "2026-11-21T04:42:03.799282+00:00",
+          "sha256": "eabf7af2c82f903e8b0945ec7f3bc68c31f9fd341e95ea1d35d00a2d2ccc240a"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\gaussian_tail_decay\\tail_threshold_summary.png",
+          "size_bytes": 44862,
+          "modified_utc": "2026-11-21T04:42:03.970866+00:00",
+          "sha256": "d790de4bb5f5d99ad681be02645b705eece4ae7f3b647891f513474dac70a69d"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\vortex_core_density_floor\\cpu_vs_gpu_density.png",
+          "size_bytes": 36511,
+          "modified_utc": "2026-11-21T03:28:07.103266+00:00",
+          "sha256": "c1a595b4762aab9dd83e4593226ce709d029aa80444b6b65aa985afce04c59f7"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\vortex_core_density_floor\\vortex_core_density.png",
+          "size_bytes": 32459,
+          "modified_utc": "2026-11-21T03:28:06.937863+00:00",
+          "sha256": "15fc12e5456163d53deb5809bc0f7dddc1a676fbfd1c1aa9a60f6f28515b48ce"
+        },
+        {
+          "path": "nvidia_validation\\domain27_zero_floor\\vortex_core_density_floor\\vortex_evolution.gif",
+          "size_bytes": 78356,
+          "modified_utc": "2026-11-21T03:28:07.777108+00:00",
+          "sha256": "fa7ae8ca21ecb5cbc6a2a258732e4e47c27bb16c7d0be0db44e49808a5c44487"
+        }
+      ]
+    },
+    {
+      "generation": "Priority 2 controlled profiling (clock state, CPU/GPU crossover)",
+      "directory": "benchmarks/priority2",
+      "producer": "benchmarks/priority2/p2_profiling_harness.py",
+      "producer_classification": "PRODUCER_VERIFIED",
+      "mathematical_authority": "Cold vs stabilized clock; H2D/D2H/kernel timing decomposition; CUDA event vs wall-clock; 3.98x/7.51x/14.1x speedups",
+      "known_artifacts": [
+        "p2_profiling_harness.py",
+        "results_cu12_controlled/*.json",
+        "reports/*.md"
+      ],
+      "artifact_count": 28,
+      "artifact_details": [
+        {
+          "path": "benchmarks\\priority2\\audit_priority2_deliverables_2026-11-26.md",
+          "size_bytes": 4764,
+          "modified_utc": "2026-12-08T18:18:54.142891+00:00",
+          "sha256": "5970446a2ac668a796daf889db28c6f03eff6f4032e8e43caf5ae99d1bfb2910"
+        },
+        {
+          "path": "benchmarks\\priority2\\cuda12_runtime_verification_record_2026-11-26.md",
+          "size_bytes": 4856,
+          "modified_utc": "2026-12-08T18:28:48.397936+00:00",
+          "sha256": "2c7fdffdfdd090904faeb72c8b11d45f9acba60497e749a685e8ce999be15571"
+        },
+        {
+          "path": "benchmarks\\priority2\\p2_profiling_harness.py",
+          "size_bytes": 13588,
+          "modified_utc": "2026-12-08T18:18:54.159461+00:00",
+          "sha256": "7f6ee763c18263a8859cbf11a8df37cf8a32be920d53a7a3f06692db935a4d7f"
+        },
+        {
+          "path": "benchmarks\\priority2\\PRIORITY2_PROFILING_PROTOCOL.md",
+          "size_bytes": 3855,
+          "modified_utc": "2026-12-08T18:28:48.397319+00:00",
+          "sha256": "8d87242923ca221e1f5a0fb23e9414821ee6652e3d69478adad4fb60ff772285"
+        },
+        {
+          "path": "benchmarks\\priority2\\clock_state\\environment_metadata.json",
+          "size_bytes": 693,
+          "modified_utc": "2026-12-08T18:18:54.144487+00:00",
+          "sha256": "2b76c22df56721b46de1b65c198042b062fc3ca40cc78b386e3daf739a9c3540"
+        },
+        {
+          "path": "benchmarks\\priority2\\clock_state\\randomized_trial_order.json",
+          "size_bytes": 8703,
+          "modified_utc": "2026-12-08T18:18:54.145030+00:00",
+          "sha256": "6abb91f18857e02097bd43d9676d8ee2d18cdecb17548c5811f664724f8aadf5"
+        },
+        {
+          "path": "benchmarks\\priority2\\clock_state\\run_experiment_c.py",
+          "size_bytes": 19177,
+          "modified_utc": "2026-12-13T13:45:03.819368+00:00",
+          "sha256": "d1f3a1c820af5cf5d0aa075b66777df046ec82fa9e2ed2b8a462032c78708b22"
+        },
+        {
+          "path": "benchmarks\\priority2\\clock_state\\statistical_analysis.json",
+          "size_bytes": 4859,
+          "modified_utc": "2026-12-08T18:18:54.148125+00:00",
+          "sha256": "5417b262b27dd9bad521f37e50040b9f5c82c5623bee5d55409db65646c6a2b7"
+        },
+        {
+          "path": "benchmarks\\priority2\\clock_state\\telemetry.csv",
+          "size_bytes": 7927,
+          "modified_utc": "2026-12-08T18:18:54.149148+00:00",
+          "sha256": "dab50aaaf2e93b8aeb267aec1e62a955b809ee986f7042eb0292c6bcf08da80e"
+        },
+        {
+          "path": "benchmarks\\priority2\\clock_state\\workload_manifest.json",
+          "size_bytes": 604,
+          "modified_utc": "2026-12-08T18:18:54.149148+00:00",
+          "sha256": "dba31ed8e2c1a561d86f31004b3e30551af06751a4a2efc90121676247ed829a"
+        },
+        {
+          "path": "benchmarks\\priority2\\cpu_gpu_crossover\\correctness_results.json",
+          "size_bytes": 1063,
+          "modified_utc": "2026-12-08T18:18:54.153635+00:00",
+          "sha256": "ff58cf533c6d9e7ea2e727e1be60e1ef8e0cdf215771fef36d5b715188e89c5d"
+        },
+        {
+          "path": "benchmarks\\priority2\\cpu_gpu_crossover\\run_experiment_b.py",
+          "size_bytes": 11118,
+          "modified_utc": "2026-12-08T18:18:54.155666+00:00",
+          "sha256": "ec347662814ee9eff2033f241d1cb09799543589cb3f791c27c47a0346409752"
+        },
+        {
+          "path": "benchmarks\\priority2\\cpu_gpu_crossover\\statistical_analysis.json",
+          "size_bytes": 4208,
+          "modified_utc": "2026-12-08T18:18:54.157035+00:00",
+          "sha256": "47340533cba8b0c771f5a23fdc43ffa20fe3145d16e356630316a360843b54be"
+        },
+        {
+          "path": "benchmarks\\priority2\\cpu_gpu_crossover\\workload_manifest.json",
+          "size_bytes": 475,
+          "modified_utc": "2026-12-08T18:18:54.157616+00:00",
+          "sha256": "4373f775b62fef4b983fe637f0b84537e3005ac1f3651205afe630d72dff38aa"
+        },
+        {
+          "path": "benchmarks\\priority2\\readiness_verify\\p2_cu13_remediated_verify.json",
+          "size_bytes": 1033,
+          "modified_utc": "2026-12-08T18:18:54.161166+00:00",
+          "sha256": "a355ea036a123f6ed5e6122bc5501e2df927cf1e919b2d8e6258298e5fece209"
+        },
+        {
+          "path": "benchmarks\\priority2\\readiness_verify\\p3_cu12_controlled_verify.json",
+          "size_bytes": 997,
+          "modified_utc": "2026-12-08T18:18:54.161574+00:00",
+          "sha256": "cd478dfbdad57101ed01146a2ceb008ac01933fe704a297d05378f72c55ecfa6"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\clock_state_report.md",
+          "size_bytes": 5358,
+          "modified_utc": "2026-12-08T18:18:54.163451+00:00",
+          "sha256": "c756ded11b4d26e0bcc1a0722316ab5554ec719404849eced08a7abf17030aa4"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\crossover_report.md",
+          "size_bytes": 3501,
+          "modified_utc": "2026-12-08T18:18:54.164001+00:00",
+          "sha256": "6a13c8ae583432b0cdc5a88f785f76cc4ad3ca5767920b25e84e8a06d2c493c0"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\experiment_a_summary_2026-11-26.md",
+          "size_bytes": 1559,
+          "modified_utc": "2026-12-08T18:18:54.165292+00:00",
+          "sha256": "57b68c3a3827c9bb0d1fd0c56327082e4faee02371713d18ecb4e4b426ea143e"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\independent_physics_validation_matrix.md",
+          "size_bytes": 20770,
+          "modified_utc": "2026-12-08T18:18:54.165292+00:00",
+          "sha256": "daa6698baed85b88496f725153e0e51813af30525d08ef185af5831ab725a9ec"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\independent_physics_validation_matrix_v2.md",
+          "size_bytes": 20770,
+          "modified_utc": "2026-12-08T18:18:54.167369+00:00",
+          "sha256": "daa6698baed85b88496f725153e0e51813af30525d08ef185af5831ab725a9ec"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\pre_experiment_d_audit_report.md",
+          "size_bytes": 13460,
+          "modified_utc": "2026-12-08T18:18:54.168622+00:00",
+          "sha256": "97d7a65c915a28a2fdf9dca6299459f23cabec64d5ec22ce430c68d29ca87509"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\priority2_methodology_comparison.md",
+          "size_bytes": 6383,
+          "modified_utc": "2026-12-08T18:18:54.169938+00:00",
+          "sha256": "9d88bac27614d177c4266ee435fdbb304965a080f147f7f6bb9c9891827460ca"
+        },
+        {
+          "path": "benchmarks\\priority2\\reports\\remediation_acceptance_spec.md",
+          "size_bytes": 20980,
+          "modified_utc": "2026-12-08T18:18:54.171042+00:00",
+          "sha256": "ef514ef714042f6da5eb41a8f46eafc9d3fb7848c9722d53d3a6a639c8ab8d75"
+        },
+        {
+          "path": "benchmarks\\priority2\\results_cu12_controlled\\p3_cu12_controlled_p2_profile.json",
+          "size_bytes": 34429,
+          "modified_utc": "2026-12-08T18:18:54.172963+00:00",
+          "sha256": "26828eb023a5af7c2bc73c947f7f4bc32cb15338bc5cb614fe9ec9bee0a8dc0e"
+        },
+        {
+          "path": "benchmarks\\priority2\\warmup_characterization\\cold_start.json",
+          "size_bytes": 1882,
+          "modified_utc": "2026-12-08T18:18:54.175123+00:00",
+          "sha256": "45732edecb121c6b1a5d2adca7020a213f6d06b22cff49161b35165d24ade470"
+        },
+        {
+          "path": "benchmarks\\priority2\\warmup_characterization\\idle_recovery.json",
+          "size_bytes": 268,
+          "modified_utc": "2026-12-08T18:18:54.176134+00:00",
+          "sha256": "35f1b382da97c4522fcb3cc510c57c1301507986cdc54f519af238e4fd337f9a"
+        },
+        {
+          "path": "benchmarks\\priority2\\warmup_characterization\\run_experiment_a.py",
+          "size_bytes": 5861,
+          "modified_utc": "2026-12-08T18:18:54.177157+00:00",
+          "sha256": "373e50ea05b84088fd51348f423bc019fe08e4ecc3e53260f20fa23c669bcc30"
+        }
+      ]
+    }
+  ]
+}

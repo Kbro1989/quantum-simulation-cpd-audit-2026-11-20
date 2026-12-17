@@ -1,0 +1,586 @@
+{
+  "inventory_generated_at": "2026-12-15T03:15:00+00:00",
+  "baseline_commit": "bfb08b48217ea38a43735978e0f3d1e194ec6567",
+  "classification_schema": {
+    "PRODUCER_VERIFIED": "Python producer found, source inspected, execution confirmed",
+    "SHELL_MANUAL_CAPTURE": "Evidence generated through shell commands (nvidia-smi, git, etc.)",
+    "NOT_FOUND_IN_SCOPE": "Searched relevant directories/patterns; no producer found",
+    "ORIGIN_UNRESOLVED": "Artifact exists but producer cannot be established"
+  },
+  "producers": [
+    {
+      "name": "hw_producer",
+      "path": "scripts/hw_producer.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "cpu_physical_cores",
+        "cpu_logical_cores",
+        "cpu_load_pct",
+        "cpu_per_core_load_pct",
+        "cpu_max_freq_mhz",
+        "cpu_current_freq_mhz",
+        "cpu_min_freq_mhz",
+        "cpu_model",
+        "cpu_architecture",
+        "cpu_l2_cache_kb",
+        "cpu_l3_cache_kb",
+        "cpu_temperature_c",
+        "cpu_power_w",
+        "cpu_package_temp_c",
+        "cpu_core_temps_c",
+        "gpu_temperature_c",
+        "gpu_power_w",
+        "gpu_clocks_mhz_graphics",
+        "gpu_clocks_mhz_memory",
+        "gpu_clocks_mhz_sm",
+        "gpu_fan_rpm",
+        "gpu_utilization_gpu_pct",
+        "gpu_utilization_memory_pct",
+        "gpu_memory_mb_used",
+        "gpu_memory_mb_total",
+        "gpu_memory_mb_free",
+        "gpu_pstate",
+        "gpu_device_uuid",
+        "gpu_pci_bus_id",
+        "gpu_vbios_version",
+        "cuda_toolkit_nvcc_version",
+        "cuda_toolkit_nvcc_path",
+        "cuda_toolkit_cuda_path",
+        "cuda_toolkit_cuda_home",
+        "python_executable",
+        "python_version",
+        "python_implementation",
+        "python_numpy_version",
+        "python_scipy_version",
+        "python_cupy_version",
+        "python_torch_version",
+        "python_psutil_version",
+        "system_platform",
+        "system_system",
+        "system_release",
+        "system_version",
+        "system_machine",
+        "system_total_physical_memory_mb",
+        "system_available_physical_memory_mb",
+        "system_c_drive_free_gb",
+        "system_c_drive_total_gb",
+        "git_sha",
+        "git_branch",
+        "git_dirty",
+        "latency_network_min_ms",
+        "latency_network_avg_ms",
+        "latency_network_max_ms",
+        "latency_network_samples",
+        "latency_gpu_transfer_h2d_ms",
+        "latency_gpu_transfer_d2h_ms",
+        "latency_gpu_transfer_bandwidth_gb_s"
+      ],
+      "output_artifacts": [
+        "snapshot (direct return)",
+        "scripts/hw_producer.py --probe all (stdout)"
+      ],
+      "known_issues": [
+        "fan_rpm field misnamed — nvidia-smi reports percentage, not RPM",
+        "CPU probe: CIM readings overwrite psutil values for same fields",
+        "CPU temperature/power correctly NA but field names imply availability",
+        "Hardcoded workspace paths in git repo discovery"
+      ],
+      "source_verified": true,
+      "source_sha256": "67993ce1f69dfe5c6613542ebeac6c9e5d3bb192ec6f345d47b2541b3aa92f13"
+    },
+    {
+      "name": "acquire_telemetry",
+      "path": "forward/hw_telemetry/acquire_telemetry.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "idle_baseline_samples",
+        "cpu_workload_samples",
+        "gpu_workload_samples",
+        "cooldown_samples"
+      ],
+      "output_artifacts": [
+        "forward/hw_telemetry/records/HWTEL-*/samples.json",
+        "forward/hw_telemetry/records/HWTEL-*/telemetry_record.json",
+        "forward/hw_telemetry/records/HWTEL-*/source_identity.json"
+      ],
+      "known_issues": [
+        "Hardcoded workspace paths",
+        "Uses time.time() for loop timing (not monotonic)"
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "acquire_telemetry_v2",
+      "path": "forward/hw_telemetry/acquire_telemetry_v2.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "parallel_telemetry_sampling",
+        "execution_correlation"
+      ],
+      "output_artifacts": [
+        "forward/hw_telemetry/records/HWTEL-*/ (v2)"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "provenance_all",
+      "path": "forward/hw_telemetry/provenance_all.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "consolidated_telemetry",
+        "performance_attribution",
+        "environment_identity"
+      ],
+      "output_artifacts": [
+        "forward/hw_telemetry/records/HWTEL-*/ (consolidated)",
+        "forward/perf_attribution/records/PERFATT-*/performance_attribution_report.json",
+        "forward/perf_attribution/records/PERFATT-*/environment_identity.json"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "cpd_phase35_environment_probe",
+      "path": "cpd_phase35_environment_probe.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "python_environments",
+        "package_versions",
+        "cuda_driver_version",
+        "cuda_runtime_version",
+        "gpu_fft_test",
+        "test_suite_results"
+      ],
+      "output_artifacts": [
+        "environment_qualification_matrix_2026-11-29.md"
+      ],
+      "known_issues": [
+        "Documents discrepancy vs environment_fingerprint.json (Python 3.14.9 vs 3.11.9)"
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "nvml_diagnostic",
+      "path": "nvidia_validation/nvml_diagnostic.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "nvml_device_readings"
+      ],
+      "output_artifacts": [
+        "JSON output (stdout)"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "exec_a_production_cpu",
+      "path": "forward/d273/exec_a_production_cpu.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "cpu_split_step_fourier",
+        "per_step_ke_pe_total",
+        "conservation_residual"
+      ],
+      "output_artifacts": [
+        "forward/d273/records/EXEC-D273-0001.json"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "exec_b_reference_independent",
+      "path": "forward/d273/exec_b_reference_independent.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "standalone_numpy_fft",
+        "per_step_ke_pe_total"
+      ],
+      "output_artifacts": [
+        "forward/d273/records/EXEC-D273-0002.json"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "exec_c_production_gpu",
+      "path": "forward/d273/exec_c_production_gpu.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "gpu_split_step_cupy",
+        "explicit_synchronization",
+        "per_step_observables"
+      ],
+      "output_artifacts": [
+        "forward/d273/records/EXEC-D273-0003.json"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "attribute_performance",
+      "path": "forward/perf_attribution/attribute_performance.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "host_wallclock_timing",
+        "cuda_event_timing",
+        "cpu_baseline_timing",
+        "nsys_profiling_attempt"
+      ],
+      "output_artifacts": [
+        "forward/perf_attribution/records/PERFATT-*/performance_attribution_report.json",
+        "forward/perf_attribution/records/PERFATT-*/environment_identity.json"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "p2_profiling_harness",
+      "path": "benchmarks/priority2/p2_profiling_harness.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "h2d_transfer",
+        "kernel_cuda_event",
+        "kernel_wallclock",
+        "d2h_transfer",
+        "e2e_step_sequence",
+        "cold_vs_stabilized_clock"
+      ],
+      "output_artifacts": [
+        "benchmarks/priority2/results_cu12_controlled/p3_cu12_controlled_p2_profile.json"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "phase37_instrument_solver",
+      "path": "scripts/phase37_instrument_solver.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "7_stage_strang_splitting",
+        "array_fingerprints",
+        "operator_unitarity",
+        "conservation_tracking"
+      ],
+      "output_artifacts": [
+        "evidence/phase37_numerical_lineage/phase37_numerical_transformation_lineage.json",
+        "evidence/phase37_numerical_lineage/phase37_multi_step_lineage.json",
+        "evidence/phase37_numerical_lineage/phase37_raw_arrays.npz"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "cpd_phase35_environment_probe",
+      "path": "cpd_phase35_environment_probe.py",
+      "classification": "PRODUCER_VERIFIED",
+      "captures": [
+        "python_environments",
+        "package_versions",
+        "cuda_driver_version",
+        "cuda_runtime_version",
+        "gpu_fft_test",
+        "test_suite_results"
+      ],
+      "output_artifacts": [
+        "environment_qualification_matrix_2026-11-29.md"
+      ],
+      "known_issues": [
+        "Documents discrepancy vs environment_fingerprint.json (Python 3.14.9 vs 3.11.9)"
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "environment_fingerprint",
+      "path": "environment_fingerprint.json",
+      "classification": "ORIGIN_UNRESOLVED",
+      "captures": [
+        "hostname",
+        "host_os",
+        "python_version",
+        "python_executable",
+        "python_prefix",
+        "python_base_prefix",
+        "gpu_device",
+        "gpu_driver_version",
+        "cuda_version",
+        "compute_capability",
+        "gpu_memory_total_mb",
+        "wsl_status",
+        "python_environments",
+        "project_root",
+        "cuda_runtimes"
+      ],
+      "output_artifacts": [
+        "environment_fingerprint.json (self)"
+      ],
+      "known_issues": [
+        "No Python producer found in source tree",
+        "Generated 2026-11-29T21:45:00+00:00",
+        "Claims Python 3.11.9 + .venv_p3_cu12_runtime",
+        "environment_qualification_matrix claims it was generated with Python 3.14.9 (Hermes) — DISCREPANCY"
+      ],
+      "source_verified": false,
+      "discrepancy": "DISC-01: environment_fingerprint.json says Python 3.11.9; environment_qualification_matrix_2026-11-29.md line 14 says it was generated with Python 3.14.9 (Hermes)"
+    },
+    {
+      "name": "environment_qualification_matrix",
+      "path": "environment_qualification_matrix_2026-11-29.md",
+      "classification": "PRODUCER_VERIFIED",
+      "producer": "cpd_phase35_environment_probe.py",
+      "captures": [
+        "environment_inventory",
+        "cuda_driver_verification",
+        "environment_qualification_status",
+        "critical_findings",
+        "test_suite_summary"
+      ],
+      "output_artifacts": [
+        "environment_qualification_matrix_2026-11-29.md (self)"
+      ],
+      "known_issues": [
+        "Line 14: claims environment_fingerprint.json was generated with Python 3.14.9 (Hermes) — conflicts with fingerprint's own 3.11.9"
+      ],
+      "source_verified": true
+    },
+    {
+      "name": "environment_contract",
+      "path": "environment_contract.json",
+      "classification": "PRODUCER_VERIFIED",
+      "producer": "scripts/verify_environment_contract.py",
+      "captures": [
+        "environment_contract_schema"
+      ],
+      "output_artifacts": [
+        "environment_contract.json",
+        "environment_contract.md"
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "historical_cuda_benchmarks",
+      "classification": "SHELL_MANUAL_CAPTURE",
+      "artifacts": [
+        {
+          "path": "benchmarks/results_2026-11-20_cuda.json",
+          "description": "Historical GPU benchmark: CuPy 14.2.0, speedups 3.98x/7.51x/14.1x, relative_error ~1e-14"
+        },
+        {
+          "path": "benchmarks/results_2026-11-20_cuda.meta.json",
+          "description": "Metadata for above"
+        },
+        {
+          "path": "benchmarks/results_2026-11-20_gpu_unavailable.json",
+          "description": "Mirror with null GPU values"
+        },
+        {
+          "path": "benchmarks/results_2026-11-20_gpu_unavailable.meta.json",
+          "description": "Metadata for above"
+        },
+        {
+          "path": "benchmarks/results_live_cuda.json",
+          "description": "Live GPU benchmark run"
+        },
+        {
+          "path": "benchmarks/results_live_cuda.meta.json",
+          "description": "Metadata for above"
+        },
+        {
+          "path": "benchmarks/results_g9i_32_64_96.json",
+          "description": "G9i benchmark results"
+        }
+      ],
+      "known_issues": [
+        "Generated via shell commands, no Python producer in repo"
+      ],
+      "source_verified": false
+    },
+    {
+      "name": "hw_telemetry_records",
+      "classification": "PRODUCER_VERIFIED",
+      "producer": "acquire_telemetry.py / provenance_all.py",
+      "artifacts": [
+        {
+          "path": "forward/hw_telemetry/records/HWTEL-20261212-184958-7f4cef2b/telemetry_record.json",
+          "description": "Idle, CPU workload, GPU workload, cooldown samples with source_identity"
+        },
+        {
+          "path": "forward/hw_telemetry/records/HWTEL-20261212-185234-bc2280ed/telemetry_record.json",
+          "description": "Same with solver_correlation"
+        }
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "d273_execution_records",
+      "classification": "PRODUCER_VERIFIED",
+      "producer": "exec_a/b/c_production_*.py",
+      "artifacts": [
+        {
+          "path": "forward/d273/records/EXEC-D273-0001.json",
+          "description": "CPU production execution (NumPy), 200 steps, per-step observables"
+        },
+        {
+          "path": "forward/d273/records/EXEC-D273-0002.json",
+          "description": "Independent reference (standalone NumPy), 200 steps"
+        },
+        {
+          "path": "forward/d273/records/EXEC-D273-0003.json",
+          "description": "GPU production execution (CuPy), 200 steps, explicit sync"
+        }
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "perf_attribution_records",
+      "classification": "PRODUCER_VERIFIED",
+      "producer": "attribute_performance.py",
+      "artifacts": [
+        {
+          "path": "forward/perf_attribution/records/PERFATT-20261212-185912-fd58b4f9/performance_attribution_report.json",
+          "description": "Host wall-clock vs CUDA events vs CPU baseline"
+        },
+        {
+          "path": "forward/perf_attribution/records/PERFATT-20261212-213730-d55b0d26/performance_attribution_report.json",
+          "description": "Same with different run"
+        }
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "phase37_numerical_lineage",
+      "classification": "PRODUCER_VERIFIED",
+      "producer": "scripts/phase37_instrument_solver.py",
+      "artifacts": [
+        {
+          "path": "evidence/phase37_numerical_lineage/phase37_numerical_transformation_lineage.json",
+          "description": "7-stage Strang splitting with array fingerprints"
+        },
+        {
+          "path": "evidence/phase37_numerical_lineage/phase37_multi_step_lineage.json",
+          "description": "10-step conservation tracking (max deviation 3.55e-15)"
+        },
+        {
+          "path": "evidence/phase37_numerical_lineage/phase37_raw_arrays.npz",
+          "description": "Raw array samples"
+        }
+      ],
+      "known_issues": [],
+      "source_verified": true
+    },
+    {
+      "name": "diagnostic_runs",
+      "classification": "PRODUCER_VERIFIED",
+      "producer": "cache/scripts/tmp_20261215_gpu_env_diagnostic.py (this session)",
+      "artifacts": [
+        {
+          "path": "evidence/diagnostic_runs/DIAG-20261215-021159-81ff80f2.json",
+          "description": "Full hardware diagnostic with producer hashes"
+        },
+        {
+          "path": "evidence/diagnostic_runs/DIAG-20261215-021159-81ff80f2_SUMMARY.json",
+          "description": "Summary with GPU execution status = skipped"
+        }
+      ],
+      "known_issues": [],
+      "source_verified": true
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "DISC-01",
+      "title": "environment_fingerprint.json Python version conflict",
+      "artifacts": [
+        "environment_fingerprint.json",
+        "environment_qualification_matrix_2026-11-29.md"
+      ],
+      "description": "Fingerprint says Python 3.11.9 + .venv_p3_cu12_runtime; Matrix line 14 says fingerprint was generated with Python 3.14.9 (Hermes)",
+      "severity": "HIGH",
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "DISC-02",
+      "title": "hw_producer.py fan_rpm unit mismatch",
+      "artifacts": [
+        "scripts/hw_producer.py",
+        "schemas/hw_producer_field_contract_v1.json"
+      ],
+      "description": "Field named fan_rpm but nvidia-smi fan.speed returns percentage (0-100), not RPM",
+      "severity": "MEDIUM",
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "DISC-03",
+      "title": "hw_producer.py CPU probe CIM overwrite",
+      "artifacts": [
+        "scripts/hw_producer.py"
+      ],
+      "description": "Windows CIM readings overwrite psutil values for same fields (model, cores, freq, load) without preserving source provenance",
+      "severity": "MEDIUM",
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "DISC-04",
+      "title": "hw_producer.py CPU temperature/power correctly NA",
+      "artifacts": [
+        "scripts/hw_producer.py",
+        "schemas/hw_producer_field_contract_v1.json"
+      ],
+      "description": "Fields correctly return NA with reason 'no_standard_windows_api' — not a bug but must not be treated as zero",
+      "severity": "LOW",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "DISC-05",
+      "title": "g9l_measurement.py existence discrepancy",
+      "artifacts": [
+        "benchmarks/g9l_measurement.py",
+        "benchmarks/results_g9m_audit_report.md"
+      ],
+      "description": "Report claims file not saved, but file exists in repo at benchmarks/g9l_measurement.py",
+      "severity": "LOW",
+      "status": "DOCUMENTED"
+    },
+    {
+      "id": "DISC-06",
+      "title": "Hardcoded workspace paths in telemetry scripts",
+      "artifacts": [
+        "forward/hw_telemetry/acquire_telemetry.py",
+        "forward/hw_telemetry/acquire_telemetry_v2.py",
+        "forward/hw_telemetry/provenance_all.py"
+      ],
+      "description": "Scripts use absolute C:/Users/krist/... paths; portability unverified",
+      "severity": "MEDIUM",
+      "status": "UNRESOLVED"
+    },
+    {
+      "id": "DISC-07",
+      "title": "CUDA_PATH unset cosmetic warning",
+      "artifacts": [
+        "environment_dependency_inventory.json",
+        "environment_qualification_matrix_2026-11-29.md"
+      ],
+      "description": "CUDA_PATH not set; CuPy emits warning but GPU executes successfully. Headers missing but binaries run.",
+      "severity": "LOW",
+      "status": "DOCUMENTED"
+    }
+  ],
+  "qualifications": {
+    "hardware_availability": {
+      "status": "VERIFIED",
+      "evidence": "nvidia-smi output in all producers; DIAG shows RTX A1000 6GB, driver 597.06, 6144 MB"
+    },
+    "computational_capability": {
+      "status": "VERIFIED",
+      "evidence": "p3_probe.py tests: allocation, FFT, arithmetic, sync, readback — all SUCCESS; exec_c_production_gpu.py runs 200 steps with sync"
+    },
+    "numerical_qualification": {
+      "status": "PARTIAL",
+      "evidence": "CPU: 30/30 tests PASS; GPU: static potential 11/11 PASS; time-dependent: PENDING (DEF-001/002)"
+    }
+  }
+}

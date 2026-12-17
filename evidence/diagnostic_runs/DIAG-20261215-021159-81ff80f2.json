@@ -1,0 +1,472 @@
+{
+  "diagnostic_id": "DIAG-20261215-021159-81ff80f2",
+  "start_ts_utc": "2026-12-15T02:11:59.426468+00:00",
+  "start_ts_mono": 1488354.9535639,
+  "host": {
+    "platform": "Windows-10-10.0.26300-SP0",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+    "cwd": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20"
+  },
+  "stages": {
+    "hardware_telemetry": {
+      "stage": "hardware_telemetry",
+      "start_ts_utc": "2026-12-15T02:11:59.578162+00:00",
+      "start_ts_mono": 1488355.1051335,
+      "measurements": {
+        "cpu": {
+          "physical_cores": 14,
+          "logical_cores": 20,
+          "load_pct": 55.6,
+          "per_core_load_pct": [
+            29.2,
+            6.2,
+            38.5,
+            0.0,
+            33.3,
+            33.3,
+            54.2,
+            32.0,
+            30.8,
+            20.0,
+            33.3,
+            8.7,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "current_freq_mhz": 2400.0,
+          "min_freq_mhz": 0.0,
+          "max_freq_mhz": 2400.0,
+          "measurement_ts_utc": "2026-12-15T02:11:59.682160+00:00",
+          "measurement_ts_mono": 1488355.2088781,
+          "measurement_interval_ms": 103.72220003046095
+        },
+        "ram": {
+          "total_gb": 31.59,
+          "available_gb": 5.08,
+          "used_gb": 26.5,
+          "percent": 83.9,
+          "measurement_ts_utc": "2026-12-15T02:11:59.683162+00:00",
+          "measurement_ts_mono": 1488355.2105153,
+          "measurement_interval_ms": 1.6336000990122557
+        },
+        "gpu": {
+          "temperature_c": 57.0,
+          "power_draw_w": 12.8,
+          "power_limit_w": null,
+          "utilization_gpu_pct": 18.0,
+          "utilization_memory_pct": 3.0,
+          "memory_total_mb": 6144.0,
+          "memory_used_mb": 511.0,
+          "memory_free_mb": 5491.0,
+          "clocks_gr_mhz": 1297.0,
+          "clocks_mem_mhz": 5501.0,
+          "clocks_sm_mhz": 1297.0,
+          "fan_speed_pct": null,
+          "driver_version": "597.06",
+          "pstate": "P0",
+          "measurement_ts_utc": "2026-12-15T02:12:00.197655+00:00",
+          "measurement_ts_mono": 1488355.7248009,
+          "measurement_interval_ms": 514.2800000030547,
+          "pynvml_memory_total_mb": 6144.0,
+          "pynvml_memory_used_mb": 653.625,
+          "pynvml_memory_free_mb": 5490.375
+        }
+      },
+      "end_ts_utc": "2026-12-15T02:12:00.388870+00:00",
+      "end_ts_mono": 1488355.9161958,
+      "duration_ms": 811.0623001120985
+    },
+    "environment_discovery": {
+      "stage": "environment_discovery",
+      "start_ts_utc": "2026-12-15T02:12:00.388870+00:00",
+      "start_ts_mono": 1488355.9162027,
+      "interpreters": {
+        "windowsapps_311": {
+          "path": "C:/Users/krist/AppData/Local/Microsoft/WindowsApps/python3.11.exe",
+          "version": "Python 3.11.9"
+        },
+        "windowsapps_311_alt": {
+          "path": "C:/Users/krist/AppData/Local/Microsoft/WindowsApps/python3.exe",
+          "version": "Python 3.11.9"
+        },
+        "python311_programs": {
+          "path": "C:/Users/krist/AppData/Local/Programs/Python/Python311/python.exe",
+          "version": "Python 3.11.9"
+        },
+        "sys_executable": {
+          "path": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+          "version": "Python 3.11.9"
+        }
+      },
+      "virtual_environments": {
+        "ci_test_venv": {
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.ci-test-venv\\Scripts\\python.exe",
+          "version": "Python 3.14.9"
+        },
+        "venv_p3_cu12_runtime": {
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+          "error": "NOT FOUND"
+        },
+        "venv_p3_audit": {
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_audit\\Scripts\\python.exe",
+          "error": "NOT FOUND"
+        },
+        "p3_isolated_env": {
+          "path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\p3_isolated_env\\Scripts\\python.exe",
+          "error": "NOT FOUND"
+        },
+        "hermes": {
+          "path": "C:\\Users\\krist\\AppData\\Local\\hermes\\hermes-agent\\venv\\Scripts\\python.exe",
+          "version": "Python 3.11.9"
+        }
+      },
+      "packages": {
+        "windowsapps_311": {
+          "numpy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "scipy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "cupy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "psutil": {
+            "available": true,
+            "version": "7.2.2",
+            "error": null
+          },
+          "pynvml": {
+            "available": false,
+            "version": null,
+            "error": ""
+          }
+        },
+        "windowsapps_311_alt": {
+          "numpy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "scipy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "cupy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "psutil": {
+            "available": true,
+            "version": "7.2.2",
+            "error": null
+          },
+          "pynvml": {
+            "available": false,
+            "version": null,
+            "error": ""
+          }
+        },
+        "python311_programs": {
+          "numpy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "scipy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "cupy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "psutil": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "pynvml": {
+            "available": false,
+            "version": null,
+            "error": ""
+          }
+        },
+        "sys_executable": {
+          "numpy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "scipy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "cupy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "psutil": {
+            "available": true,
+            "version": "7.2.2",
+            "error": null
+          },
+          "pynvml": {
+            "available": false,
+            "version": null,
+            "error": ""
+          }
+        },
+        "ci_test_venv": {
+          "numpy": {
+            "available": true,
+            "version": "2.5.4",
+            "error": null
+          },
+          "scipy": {
+            "available": true,
+            "version": "1.18.1",
+            "error": null
+          },
+          "cupy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "psutil": {
+            "available": true,
+            "version": "7.2.2",
+            "error": null
+          },
+          "pynvml": {
+            "available": false,
+            "version": null,
+            "error": ""
+          }
+        },
+        "hermes": {
+          "numpy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "scipy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "cupy": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "torch": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "psutil": {
+            "available": false,
+            "version": null,
+            "error": ""
+          },
+          "pynvml": {
+            "available": false,
+            "version": null,
+            "error": ""
+          }
+        }
+      },
+      "end_ts_utc": "2026-12-15T02:12:28.028764+00:00",
+      "end_ts_mono": 1488383.5552873,
+      "duration_ms": 27639.084599912167
+    },
+    "cuda_qualification": {
+      "stage": "cuda_qualification",
+      "start_ts_utc": "2026-12-15T02:12:28.028764+00:00",
+      "start_ts_mono": 1488383.5552894,
+      "checks": {
+        "driver_version": {
+          "available": true,
+          "value": "597.06"
+        },
+        "cuda_runtime_reported_by_driver": {
+          "available": true,
+          "value": "597.06"
+        },
+        "nvcc": {
+          "available": true,
+          "value": "nvcc: NVIDIA (R) Cuda compiler driver",
+          "duration_ms": 55.62820006161928
+        },
+        "cuda_toolkit_path": {
+          "found": true,
+          "path": "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5"
+        },
+        "cuda_headers": {
+          "found": true,
+          "path": "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.5\\include\\cuda.h"
+        },
+        "cuda_libraries": {
+          "found": true,
+          "count": 36,
+          "sample": [
+            "cublas.lib",
+            "cublasLt.lib",
+            "cuda.lib",
+            "cudadevrt.lib",
+            "cudart.lib",
+            "cudart_static.lib",
+            "cufft.lib",
+            "cufftw.lib",
+            "cufilt.lib",
+            "curand.lib"
+          ]
+        },
+        "env_CUDA_PATH": {
+          "set": true,
+          "value": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5"
+        },
+        "env_CUDA_HOME": {
+          "set": false,
+          "value": null
+        },
+        "env_CUPY_CUDA_LIB_PATH": {
+          "set": false,
+          "value": null
+        },
+        "env_CUDA_VISIBLE_DEVICES": {
+          "set": false,
+          "value": null
+        },
+        "env_DEVICE_ID": {
+          "set": false,
+          "value": null
+        },
+        "cupy_import_windowsapps_311": {
+          "available": false,
+          "output": null,
+          "error": "",
+          "duration_ms": 254.40089986659586
+        },
+        "cupy_import_windowsapps_311_alt": {
+          "available": false,
+          "output": null,
+          "error": "",
+          "duration_ms": 261.59189990721643
+        },
+        "cupy_import_python311_programs": {
+          "available": false,
+          "output": null,
+          "error": "",
+          "duration_ms": 72.98589986748993
+        },
+        "cupy_import_sys_executable": {
+          "available": false,
+          "output": null,
+          "error": "",
+          "duration_ms": 256.18519983254373
+        },
+        "cupy_import_ci_test_venv": {
+          "available": false,
+          "output": null,
+          "error": "",
+          "duration_ms": 202.91109988465905
+        },
+        "cupy_import_hermes": {
+          "available": false,
+          "output": null,
+          "error": "",
+          "duration_ms": 90.31659993343055
+        }
+      },
+      "end_ts_utc": "2026-12-15T02:12:29.442625+00:00",
+      "end_ts_mono": 1488384.9696182,
+      "duration_ms": 1414.328800048679
+    },
+    "gpu_execution_test": {
+      "stage": "gpu_execution_test",
+      "start_ts_utc": "2026-12-15T02:12:29.442625+00:00",
+      "start_ts_mono": 1488384.9696238,
+      "executed": false,
+      "reason": "No functional CuPy environment found",
+      "end_ts_utc": "2026-12-15T02:12:29.442625+00:00",
+      "end_ts_mono": 1488384.9696386,
+      "duration_ms": 0.014800112694501877
+    },
+    "evidence_preservation": {
+      "stage": "evidence_preservation",
+      "start_ts_utc": "2026-12-15T02:12:29.442625+00:00",
+      "start_ts_mono": 1488384.9696419,
+      "producer_hashes": {
+        "scripts/hw_producer.py": "67993ce1f69dfe5c6613542ebeac6c9e5d3bb192ec6f345d47b2541b3aa92f13",
+        "scripts/hw_producer_reader.py": "0d7f1bf6a229ff047a310ee053ee3bb73a8a797975b8287dcf17b2fabf81a8ce",
+        "scripts/field_contract_consumer.py": "5a603e4a58e5aeef8d2fc8dd5133fde3f0991193e6b72ca53f11d5efbdd4cd26",
+        "schemas/hw_producer_field_contract_v1.json": "5cfadba6444969fa60c8c4390bc517239969a6ce24895930363b890b7caeddb0",
+        "schemas/hw_producer_snapshot_v1.json": "c893c1e888efb9b450548251bebc3d83fcc2bcd9a649f1605f261f12e2ef8a62"
+      },
+      "repository": {
+        "commit": "bfb08b48217ea38a43735978e0f3d1e194ec6567",
+        "branch": "main",
+        "status_short": "?? cache/scripts/tmp_20261215_gpu_env_diagnostic.py\n?? docs/"
+      },
+      "environment_fingerprint": {
+        "python_executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+        "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "platform": "Windows-10-10.0.26300-SP0",
+        "cuda_path_env": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5",
+        "cuda_home_env": null
+      },
+      "end_ts_utc": "2026-12-15T02:12:29.749312+00:00",
+      "end_ts_mono": 1488385.2768752,
+      "duration_ms": 307.2333000600338
+    }
+  },
+  "end_ts_utc": "2026-12-15T02:12:29.749312+00:00",
+  "end_ts_mono": 1488385.2768839,
+  "total_duration_ms": 30323.31999996677
+}

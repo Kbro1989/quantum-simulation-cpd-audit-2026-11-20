@@ -1,0 +1,886 @@
+{
+  "run_id": "REACQ-20261215-032246-0739ef2c",
+  "started_at_utc": "2026-12-15T03:22:46.830257+00:00",
+  "started_at_monotonic_s": 1492602.3567598,
+  "baseline_file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\environment_fingerprint.json",
+  "baseline_sha256": "88ba352cf4dbd143e5fbbbcc95c98c271d1f05d9ed567223b3f3faded4ff41b0",
+  "baseline_generated_at": "2026-11-29T21:45:00+00:00",
+  "workspace": {
+    "root": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20",
+    "git_commit": "bfb08b48217ea38a43735978e0f3d1e194ec6567",
+    "git_dirty": true
+  },
+  "host": {
+    "hostname": "POG2",
+    "os": "Windows",
+    "os_version": "10",
+    "architecture": "AMD64",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "python": {
+    "executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+    "version": "3.11.9",
+    "implementation": "CPython",
+    "prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+    "base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0"
+  },
+  "measurements": {
+    "cpu": {
+      "physical_cores": 14,
+      "logical_cores": 20,
+      "load_pct": 20.6,
+      "per_core_load_pct": [
+        14.3,
+        0.0,
+        25.0,
+        0.0,
+        28.6,
+        0.0,
+        14.3,
+        0.0,
+        14.3,
+        0.0,
+        14.3,
+        0.0,
+        42.9,
+        28.6,
+        42.9,
+        14.3,
+        50.0,
+        0.0,
+        28.6,
+        42.9
+      ],
+      "state": "ok",
+      "current_freq_mhz": 2400.0,
+      "min_freq_mhz": 0.0,
+      "max_freq_mhz": 2400.0,
+      "model": "13th Gen Intel(R) Core(TM) i7-13700H",
+      "cim_physical_cores": 14,
+      "cim_logical_cores": 20,
+      "cim_max_freq_mhz": 2400,
+      "cim_current_freq_mhz": 2400,
+      "cim_load_pct": 16,
+      "l2_cache_kb": 11776,
+      "l3_cache_kb": 24576,
+      "temperature_c": null,
+      "power_w": null,
+      "package_temp_c": null,
+      "core_temps_c": null,
+      "measurement_ts_utc": "2026-12-15T03:22:49.298648+00:00",
+      "measurement_ts_mono": 1492604.8257562,
+      "measurement_interval_ms": 2035.236399853602
+    },
+    "ram": {
+      "state": "error",
+      "reason": "KeyError: 'measurement_ts_mono'"
+    },
+    "gpu": {
+      "temperature_c": 55.0,
+      "power_draw_w": 12.59,
+      "power_limit_w": null,
+      "utilization_gpu_pct": 18.0,
+      "utilization_memory_pct": 3.0,
+      "memory_total_mb": 6144.0,
+      "memory_used_mb": 511.0,
+      "memory_free_mb": 5491.0,
+      "clocks_gr_mhz": 1297.0,
+      "clocks_mem_mhz": 5501.0,
+      "clocks_sm_mhz": 1297.0,
+      "fan_speed_pct": null,
+      "driver_version": "597.06",
+      "pstate": "P0",
+      "state": "ok",
+      "measurement_ts_utc": "2026-12-15T03:22:49.427912+00:00",
+      "measurement_ts_mono": 1492604.9548396,
+      "measurement_interval_ms": 128.6939000710845,
+      "pynvml_memory_total_mb": 6144.0,
+      "pynvml_memory_used_mb": 653.625,
+      "pynvml_memory_free_mb": 5490.375
+    },
+    "cuda": {
+      "state": "unavailable",
+      "reason": "ImportError: \n\nIMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!\n\nImporting the numpy C-extensions failed. This error can happen for\nmany reasons, often due to issues with your setup or how NumPy was\ninstalled.\nThe following compiled module files exist, but seem incompatible\nwith with either python 'cpython-311' or the platform 'win32':\n\n  * _multiarray_umath.cp314-win_amd64.lib\n  * _multiarray_umath.cp314-win_amd64.pyd\n\nWe have compiled some common reasons and troubleshooting tips at:\n\n    https://numpy.org/devdocs/user/troubleshooting-importerror.html\n\nPlease note and check the following:\n\n  * The Python version is: Python 3.11 from \"C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe\"\n  * The NumPy version is: \"2.5.4\"\n\nand make sure that they are the versions you expect.\n\nPlease carefully study the information and documentation linked above.\nThis is unlikely to be a NumPy issue but will be caused by a bad install\nor environment on your machine.\n\nOriginal error was: No module named 'numpy._core._multiarray_umath'\n"
+    }
+  },
+  "environment_fingerprint": {
+    "python_executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+    "python_version": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cuda_path_env": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5",
+    "cuda_home_env": null
+  },
+  "comparison": {
+    "baseline_path": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\environment_fingerprint.json",
+    "baseline_sha256": "88ba352cf4dbd143e5fbbbcc95c98c271d1f05d9ed567223b3f3faded4ff41b0",
+    "baseline_generated_at": "2026-11-29T21:45:00+00:00",
+    "comparison_note": "Historical and current readings are separate observations. Differences are descriptive, not evidence of measurement error.",
+    "fields": [
+      {
+        "path": "baseline_file",
+        "historical": null,
+        "current": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\environment_fingerprint.json",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "baseline_generated_at",
+        "historical": null,
+        "current": "2026-11-29T21:45:00+00:00",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "baseline_sha256",
+        "historical": null,
+        "current": "88ba352cf4dbd143e5fbbbcc95c98c271d1f05d9ed567223b3f3faded4ff41b0",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "cuda_runtimes[0].cuda_version",
+        "historical": "12.9",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "cuda_runtimes[0].runtime",
+        "historical": "CuPy 14.2.0 (cupy-cuda12x)",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "cuda_runtimes[0].status",
+        "historical": "installed",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "cuda_runtimes[1].cuda_version",
+        "historical": "13.2",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "cuda_runtimes[1].runtime",
+        "historical": "CUDA runtime via driver (nvidia-smi: 13.2)",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "cuda_runtimes[1].status",
+        "historical": "runtime_only",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "environment_fingerprint.cuda_home_env",
+        "historical": null,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "environment_fingerprint.cuda_path_env",
+        "historical": null,
+        "current": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "environment_fingerprint.platform",
+        "historical": null,
+        "current": "Windows-10-10.0.26300-SP0",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "environment_fingerprint.python_executable",
+        "historical": null,
+        "current": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "environment_fingerprint.python_version",
+        "historical": null,
+        "current": "3.11.9",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "generated_at",
+        "historical": "2026-11-29T21:45:00+00:00",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "gpu.compute_capability",
+        "historical": "8.6",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "gpu.cuda_version",
+        "historical": "12.9 (runtime)",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "gpu.device",
+        "historical": "NVIDIA RTX A1000 6GB Laptop GPU",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "gpu.driver_version",
+        "historical": "597.06",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "gpu.memory_total_mb",
+        "historical": 6144,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "host.architecture",
+        "historical": "AMD64",
+        "current": "AMD64",
+        "difference": "N/A",
+        "qualification": "SAME"
+      },
+      {
+        "path": "host.cpus",
+        "historical": 20,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "host.hostname",
+        "historical": null,
+        "current": "POG2",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "host.os",
+        "historical": "Windows",
+        "current": "Windows",
+        "difference": "N/A",
+        "qualification": "SAME"
+      },
+      {
+        "path": "host.os_version",
+        "historical": "11",
+        "current": "10",
+        "difference": "N/A",
+        "qualification": "DIFFERENT"
+      },
+      {
+        "path": "host.platform",
+        "historical": null,
+        "current": "Windows-10-10.0.26300-SP0",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "hostname",
+        "historical": "POG2",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "measurements.cpu.cim_current_freq_mhz",
+        "historical": null,
+        "current": 2400,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.cim_load_pct",
+        "historical": null,
+        "current": 16,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.cim_logical_cores",
+        "historical": null,
+        "current": 20,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.cim_max_freq_mhz",
+        "historical": null,
+        "current": 2400,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.cim_physical_cores",
+        "historical": null,
+        "current": 14,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.core_temps_c",
+        "historical": null,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.current_freq_mhz",
+        "historical": null,
+        "current": 2400.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.l2_cache_kb",
+        "historical": null,
+        "current": 11776,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.l3_cache_kb",
+        "historical": null,
+        "current": 24576,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.load_pct",
+        "historical": null,
+        "current": 20.6,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.logical_cores",
+        "historical": null,
+        "current": 20,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.max_freq_mhz",
+        "historical": null,
+        "current": 2400.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.min_freq_mhz",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.model",
+        "historical": null,
+        "current": "13th Gen Intel(R) Core(TM) i7-13700H",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.package_temp_c",
+        "historical": null,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[0]",
+        "historical": null,
+        "current": 14.3,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[10]",
+        "historical": null,
+        "current": 14.3,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[11]",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[12]",
+        "historical": null,
+        "current": 42.9,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[13]",
+        "historical": null,
+        "current": 28.6,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[14]",
+        "historical": null,
+        "current": 42.9,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[15]",
+        "historical": null,
+        "current": 14.3,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[16]",
+        "historical": null,
+        "current": 50.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[17]",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[18]",
+        "historical": null,
+        "current": 28.6,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[19]",
+        "historical": null,
+        "current": 42.9,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[1]",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[2]",
+        "historical": null,
+        "current": 25.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[3]",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[4]",
+        "historical": null,
+        "current": 28.6,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[5]",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[6]",
+        "historical": null,
+        "current": 14.3,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[7]",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[8]",
+        "historical": null,
+        "current": 14.3,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.per_core_load_pct[9]",
+        "historical": null,
+        "current": 0.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.physical_cores",
+        "historical": null,
+        "current": 14,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.power_w",
+        "historical": null,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.state",
+        "historical": null,
+        "current": "ok",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cpu.temperature_c",
+        "historical": null,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cuda.reason",
+        "historical": null,
+        "current": "ImportError: \n\nIMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!\n\nImporting the numpy C-extensions failed. This error can happen for\nmany reasons, often due to issues with your setup or how NumPy was\ninstalled.\nThe following compiled module files exist, but seem incompatible\nwith with either python 'cpython-311' or the platform 'win32':\n\n  * _multiarray_umath.cp314-win_amd64.lib\n  * _multiarray_umath.cp314-win_amd64.pyd\n\nWe have compiled some common reasons and troubleshooting tips at:\n\n    https://numpy.org/devdocs/user/troubleshooting-importerror.html\n\nPlease note and check the following:\n\n  * The Python version is: Python 3.11 from \"C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe\"\n  * The NumPy version is: \"2.5.4\"\n\nand make sure that they are the versions you expect.\n\nPlease carefully study the information and documentation linked above.\nThis is unlikely to be a NumPy issue but will be caused by a bad install\nor environment on your machine.\n\nOriginal error was: No module named 'numpy._core._multiarray_umath'\n",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.cuda.state",
+        "historical": null,
+        "current": "unavailable",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.clocks_gr_mhz",
+        "historical": null,
+        "current": 1297.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.clocks_mem_mhz",
+        "historical": null,
+        "current": 5501.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.clocks_sm_mhz",
+        "historical": null,
+        "current": 1297.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.driver_version",
+        "historical": null,
+        "current": "597.06",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.fan_speed_pct",
+        "historical": null,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.memory_free_mb",
+        "historical": null,
+        "current": 5491.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.memory_total_mb",
+        "historical": null,
+        "current": 6144.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.memory_used_mb",
+        "historical": null,
+        "current": 511.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.power_draw_w",
+        "historical": null,
+        "current": 12.59,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.power_limit_w",
+        "historical": null,
+        "current": null,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.pstate",
+        "historical": null,
+        "current": "P0",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.pynvml_memory_free_mb",
+        "historical": null,
+        "current": 5490.375,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.pynvml_memory_total_mb",
+        "historical": null,
+        "current": 6144.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.pynvml_memory_used_mb",
+        "historical": null,
+        "current": 653.625,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.state",
+        "historical": null,
+        "current": "ok",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.temperature_c",
+        "historical": null,
+        "current": 55.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.utilization_gpu_pct",
+        "historical": null,
+        "current": 18.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.gpu.utilization_memory_pct",
+        "historical": null,
+        "current": 3.0,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.ram.reason",
+        "historical": null,
+        "current": "KeyError: 'measurement_ts_mono'",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "measurements.ram.state",
+        "historical": null,
+        "current": "error",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "project_name",
+        "historical": "quantum-simulation-cpd-audit-2026-11-20",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "project_root",
+        "historical": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "python.base_prefix",
+        "historical": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+        "current": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+        "difference": "N/A",
+        "qualification": "SAME"
+      },
+      {
+        "path": "python.executable",
+        "historical": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+        "current": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+        "difference": "N/A",
+        "qualification": "DIFFERENT"
+      },
+      {
+        "path": "python.implementation",
+        "historical": null,
+        "current": "CPython",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "python.prefix",
+        "historical": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime",
+        "current": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0",
+        "difference": "N/A",
+        "qualification": "DIFFERENT"
+      },
+      {
+        "path": "python.version",
+        "historical": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+        "current": "3.11.9",
+        "difference": "N/A",
+        "qualification": "DIFFERENT"
+      },
+      {
+        "path": "python_environments[0].name",
+        "historical": ".venv_p3_cu12_runtime",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "python_environments[0].packages.cupy",
+        "historical": "14.2.0",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "python_environments[0].packages.numpy",
+        "historical": "2.4.6",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "python_environments[0].packages.scipy",
+        "historical": "1.17.1",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "python_environments[0].path",
+        "historical": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/.venv_p3_cu12_runtime",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "python_environments[0].python",
+        "historical": "3.11.9",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "python_environments[0].test",
+        "historical": "nvidia-smi works, cupy import works, GPU FFT passes",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "run_id",
+        "historical": null,
+        "current": "REACQ-20261215-032246-0739ef2c",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "schema",
+        "historical": "quantumlab-environment-fingerprint-1.0",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "workspace.git_commit",
+        "historical": null,
+        "current": "bfb08b48217ea38a43735978e0f3d1e194ec6567",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "workspace.git_dirty",
+        "historical": null,
+        "current": true,
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "workspace.root",
+        "historical": null,
+        "current": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20",
+        "difference": "N/A",
+        "qualification": "CURRENT_ONLY"
+      },
+      {
+        "path": "wsl.distributions[0]",
+        "historical": "Ubuntu",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "wsl.status",
+        "historical": "stopped",
+        "current": null,
+        "difference": "N/A",
+        "qualification": "HISTORICAL_ONLY"
+      }
+    ]
+  },
+  "ended_at_utc": "2026-12-15T03:22:49.805925+00:00",
+  "duration_ms": 2976.267
+}

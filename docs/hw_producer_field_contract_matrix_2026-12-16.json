@@ -1,0 +1,2636 @@
+{
+  "matrix_version": "1.0.0",
+  "generated_utc": "2026-12-16T04:00:00Z",
+  "contract_source": "schemas/hw_producer_field_contract_v1.json",
+  "contract_version": "1.1.0",
+  "total_fields": 88,
+  "fields": [
+    {
+      "field_index": 1,
+      "field_identity": "snapshot_id",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "snapshot() generator",
+      "conditionality": "Always (generator-level)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "NA sentinel"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 2,
+      "field_identity": "timestamp_utc",
+      "type": "string",
+      "unit": "ISO8601 UTC",
+      "cardinality": "scalar",
+      "producer": "snapshot() generator",
+      "conditionality": "Always (generator-level)",
+      "schema": {
+        "type": "string",
+        "unit": "ISO8601 UTC",
+        "na_convention": "NA sentinel"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "ISO8601 UTC",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 3,
+      "field_identity": "producer",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "snapshot() generator",
+      "conditionality": "Always (generator-level)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "NA sentinel"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 4,
+      "field_identity": "cpu.state",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_cpu_detailed",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 5,
+      "field_identity": "cpu.reason",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_cpu_detailed",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 6,
+      "field_identity": "cpu.producer",
+      "type": "unknown",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "unknown",
+      "conditionality": "Unavailable",
+      "schema": {
+        "type": null,
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 7,
+      "field_identity": "cpu.model",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.processor() / Win32_Processor.Name",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 8,
+      "field_identity": "cpu.architecture",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.architecture()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 9,
+      "field_identity": "cpu.physical_cores",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "count",
+      "cardinality": "scalar",
+      "producer": "psutil.cpu_count(logical=False) / Win32_Processor.NumberOfCores",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "unit": "count",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "count",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 10,
+      "field_identity": "cpu.logical_cores",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "count",
+      "cardinality": "scalar",
+      "producer": "psutil.cpu_count(logical=True) / Win32_Processor.NumberOfLogicalProcessors",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "unit": "count",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "count",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 11,
+      "field_identity": "cpu.max_freq_mhz",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "MHz",
+      "cardinality": "scalar",
+      "producer": "psutil.cpu_freq().max / Win32_Processor.MaxClockSpeed",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "MHz",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "MHz",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 12,
+      "field_identity": "cpu.current_freq_mhz",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "MHz",
+      "cardinality": "scalar",
+      "producer": "psutil.cpu_freq().current / Win32_Processor.CurrentClockSpeed",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "MHz",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "MHz",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 13,
+      "field_identity": "cpu.min_freq_mhz",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "MHz",
+      "cardinality": "scalar",
+      "producer": "psutil.cpu_freq().min",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "MHz",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "MHz",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 14,
+      "field_identity": "cpu.load_pct",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "percent",
+      "cardinality": "scalar",
+      "producer": "psutil.cpu_percent() / Win32_Processor.LoadPercentage",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "percent",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "percent",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 15,
+      "field_identity": "cpu.per_core_load_pct",
+      "type": [
+        "array",
+        "null"
+      ],
+      "unit": "percent",
+      "cardinality": "array[logical_cores]",
+      "producer": "psutil.cpu_percent(percpu=True)",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "unit": "percent",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "percent",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 16,
+      "field_identity": "cpu.l2_cache_kb",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "KB",
+      "cardinality": "scalar",
+      "producer": "Win32_Processor.L2CacheSize",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "unit": "KB",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "KB",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 17,
+      "field_identity": "cpu.l3_cache_kb",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "KB",
+      "cardinality": "scalar",
+      "producer": "Win32_Processor.L3CacheSize",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "unit": "KB",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "KB",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 18,
+      "field_identity": "cpu.temperature_c",
+      "type": "unknown",
+      "unit": "\u00b0C",
+      "cardinality": "scalar",
+      "producer": "none",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": null,
+        "unit": "\u00b0C",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "\u00b0C",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 19,
+      "field_identity": "cpu.power_w",
+      "type": "unknown",
+      "unit": "W",
+      "cardinality": "scalar",
+      "producer": "none",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": null,
+        "unit": "W",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "W",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 20,
+      "field_identity": "cpu.package_temp_c",
+      "type": "unknown",
+      "unit": "\u00b0C",
+      "cardinality": "scalar",
+      "producer": "none",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": null,
+        "unit": "\u00b0C",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "\u00b0C",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 21,
+      "field_identity": "cpu.core_temps_c",
+      "type": "unknown",
+      "unit": "\u00b0C",
+      "cardinality": "scalar",
+      "producer": "none",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": null,
+        "unit": "\u00b0C",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "\u00b0C",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 22,
+      "field_identity": "gpu.state",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_gpu",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 23,
+      "field_identity": "gpu.reason",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_gpu",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 24,
+      "field_identity": "gpu.producer",
+      "type": "unknown",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "unknown",
+      "conditionality": "Unavailable",
+      "schema": {
+        "type": null,
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "alternate_probe_branch",
+      "omission_explanation": "CuPy path (probe_cupy) does not emit gpu.producer; nvidia_smi_fallback does. Conditional on probe selection.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 25,
+      "field_identity": "gpu.cupy_version",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "cupy.__version__",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 26,
+      "field_identity": "gpu.cupy_available",
+      "type": "boolean",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "cupy import + device_count > 0",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "boolean",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 27,
+      "field_identity": "gpu.device_name",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "cupy DeviceProperties.name / nvidia-smi",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 28,
+      "field_identity": "gpu.device_uuid",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "cupy DeviceProperties.uuid / nvidia-smi",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 29,
+      "field_identity": "gpu.pci_bus_id",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "cupy DeviceProperties.pciBusID / nvidia-smi",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 30,
+      "field_identity": "gpu.driver_version",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi driver_version",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 31,
+      "field_identity": "gpu.compute_capability",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "major.minor",
+      "cardinality": "scalar",
+      "producer": "cupy DeviceProperties.major.minor / nvidia-smi compute_cap",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "major.minor",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "major.minor",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 32,
+      "field_identity": "gpu.memory_total_mb",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "MB",
+      "cardinality": "scalar",
+      "producer": "cupy DeviceProperties.totalGlobalMem / nvidia-smi memory.total",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "unit": "MB",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "MB",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 33,
+      "field_identity": "gpu.cuda_driver_version",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "driver_version_int",
+      "cardinality": "scalar",
+      "producer": "cupy.cuda.runtime.driverGetVersion()",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "driver_version_int",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "driver_version_int",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 34,
+      "field_identity": "gpu.cuda_runtime_version",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "runtime_version_int",
+      "cardinality": "scalar",
+      "producer": "cupy.cuda.runtime.runtimeGetVersion()",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "runtime_version_int",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "runtime_version_int",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 35,
+      "field_identity": "gpu.device_count",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "count",
+      "cardinality": "scalar",
+      "producer": "cupy.cuda.runtime.getDeviceCount()",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "unit": "count",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "count",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 36,
+      "field_identity": "gpu.device_props_failed",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "exception detail if device properties query failed",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "exception_path",
+      "omission_explanation": "Only emitted when device properties query fails. Normal path does not include this field.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 37,
+      "field_identity": "gpu_detailed.state",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_gpu_detailed",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "alternate_probe_branch",
+      "omission_explanation": "nvidia_smi probe (probe_nvidia_smi) does not emit gpu_detailed.state/reason/producer. These are from the nvidia_smi_fallback path.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 38,
+      "field_identity": "gpu_detailed.reason",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_gpu_detailed",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "alternate_probe_branch",
+      "omission_explanation": "Same as above - nvidia_smi_fallback only.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 39,
+      "field_identity": "gpu_detailed.producer",
+      "type": "unknown",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "unknown",
+      "conditionality": "Unavailable",
+      "schema": {
+        "type": null,
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "alternate_probe_branch",
+      "omission_explanation": "Same as above - nvidia_smi_fallback only.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 40,
+      "field_identity": "gpu_detailed.temperature_c",
+      "type": [
+        "integer",
+        "null"
+      ],
+      "unit": "\u00b0C",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi temperature.gpu",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "unit": "\u00b0C",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "\u00b0C",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 41,
+      "field_identity": "gpu_detailed.power_w",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "W",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi power.draw",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "W",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "W",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 42,
+      "field_identity": "gpu_detailed.clocks_mhz",
+      "type": "object",
+      "unit": "none",
+      "cardinality": "object",
+      "producer": "nvidia-smi clocks.gr, clocks.mem, clocks.sm",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "object",
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "nested_representation",
+      "omission_explanation": "Contract expects gpu_detailed.clocks_mhz but actual is gpu_detailed.clocks_mhz.graphics/.memory/.sm (3 nested keys). Requires path mapping.",
+      "is_conditional_omission": false
+    },
+    {
+      "field_index": 43,
+      "field_identity": "gpu_detailed.fan_rpm",
+      "type": "unknown",
+      "unit": "RPM",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi fan.speed",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": null,
+        "unit": "RPM",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "RPM",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 44,
+      "field_identity": "gpu_detailed.utilization",
+      "type": "object",
+      "unit": "none",
+      "cardinality": "object",
+      "producer": "nvidia-smi utilization.gpu, utilization.memory",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "object",
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "nested_representation",
+      "omission_explanation": "Contract expects gpu_detailed.utilization but actual is gpu_detailed.utilization.gpu_pct/.memory_pct (2 nested keys). Requires path mapping.",
+      "is_conditional_omission": false
+    },
+    {
+      "field_index": 45,
+      "field_identity": "gpu_detailed.memory_mb",
+      "type": "object",
+      "unit": "none",
+      "cardinality": "object",
+      "producer": "nvidia-smi memory.used, memory.total, memory.free",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "object",
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "nested_representation",
+      "omission_explanation": "Contract expects gpu_detailed.memory_mb but actual is gpu_detailed.memory_mb.used/.total/.free (3 nested keys). Requires path mapping.",
+      "is_conditional_omission": false
+    },
+    {
+      "field_index": 46,
+      "field_identity": "gpu_detailed.pstate",
+      "type": "unknown",
+      "unit": "P-state",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi pstate",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": null,
+        "unit": "P-state",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "P-state",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 47,
+      "field_identity": "gpu_detailed.device_uuid",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi uuid",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 48,
+      "field_identity": "gpu_detailed.pci_bus_id",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi gpu_bus_id",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 49,
+      "field_identity": "gpu_detailed.vbios_version",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "nvidia-smi vbios_version",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 50,
+      "field_identity": "cuda_toolkit.state",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_cuda_toolkit",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 51,
+      "field_identity": "cuda_toolkit.reason",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_cuda_toolkit",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 52,
+      "field_identity": "cuda_toolkit.producer",
+      "type": "unknown",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "unknown",
+      "conditionality": "Unavailable",
+      "schema": {
+        "type": null,
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "environment_dependent",
+      "omission_explanation": "probe_cuda_toolkit does not emit cuda_toolkit.producer. The producer_meta is not included in the readings.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 53,
+      "field_identity": "cuda_toolkit.nvcc_version",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "nvcc --version",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 54,
+      "field_identity": "cuda_toolkit.nvcc_path",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "found nvcc path",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 55,
+      "field_identity": "cuda_toolkit.cuda_path",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "path",
+      "cardinality": "scalar",
+      "producer": "CUDA_PATH env var",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "path",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "path",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "environment_dependent",
+      "omission_explanation": "Only emitted when CUDA_PATH env var is set. Not present in current environment.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 56,
+      "field_identity": "cuda_toolkit.cuda_home",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "path",
+      "cardinality": "scalar",
+      "producer": "CUDA_HOME env var",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "path",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "path",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "MISSING",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "UNVERIFIED",
+      "provenance": "COMMIT:Blob:scripts/hw_producer.py",
+      "omission_category": "environment_dependent",
+      "omission_explanation": "Only emitted when CUDA_HOME env var is set. Not present in current environment.",
+      "is_conditional_omission": true
+    },
+    {
+      "field_index": 57,
+      "field_identity": "python_env.state",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_python_env",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 58,
+      "field_identity": "python_env.reason",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_python_env",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 59,
+      "field_identity": "python_env.producer",
+      "type": "unknown",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "unknown",
+      "conditionality": "Unavailable",
+      "schema": {
+        "type": null,
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 60,
+      "field_identity": "python_env.python_executable",
+      "type": "string",
+      "unit": "path",
+      "cardinality": "scalar",
+      "producer": "sys.executable",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "path",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "path",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 61,
+      "field_identity": "python_env.python_version",
+      "type": "string",
+      "unit": "major.minor.patch",
+      "cardinality": "scalar",
+      "producer": "platform.python_version()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "major.minor.patch",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "major.minor.patch",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 62,
+      "field_identity": "python_env.python_implementation",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.python_implementation()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 63,
+      "field_identity": "python_env.numpy",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "version",
+      "cardinality": "scalar",
+      "producer": "importlib.metadata / module.__version__",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "version",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "version",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 64,
+      "field_identity": "python_env.scipy",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "version",
+      "cardinality": "scalar",
+      "producer": "importlib.metadata / module.__version__",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "version",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "version",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 65,
+      "field_identity": "python_env.cupy",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "version",
+      "cardinality": "scalar",
+      "producer": "importlib.metadata('cupy') or cupy.__version__ fallback",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "version",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "version",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 66,
+      "field_identity": "python_env.torch",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "version",
+      "cardinality": "scalar",
+      "producer": "importlib.metadata",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "version",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "version",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 67,
+      "field_identity": "python_env.cupy_cuda13x",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "version",
+      "cardinality": "scalar",
+      "producer": "importlib.metadata('cupy-cuda13x')",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "version",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "version",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 68,
+      "field_identity": "python_env.psutil",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "version",
+      "cardinality": "scalar",
+      "producer": "importlib.metadata",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "version",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "version",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 69,
+      "field_identity": "system.state",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_system",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 70,
+      "field_identity": "system.reason",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_system",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 71,
+      "field_identity": "system.producer",
+      "type": "unknown",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "unknown",
+      "conditionality": "Unavailable",
+      "schema": {
+        "type": null,
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 72,
+      "field_identity": "system.platform",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.platform()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 73,
+      "field_identity": "system.system",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.system()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 74,
+      "field_identity": "system.release",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.release()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 75,
+      "field_identity": "system.version",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.version()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 76,
+      "field_identity": "system.machine",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "platform.machine()",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 77,
+      "field_identity": "system.total_physical_memory_mb",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "MB",
+      "cardinality": "scalar",
+      "producer": "psutil.virtual_memory().total",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "MB",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "MB",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 78,
+      "field_identity": "system.available_physical_memory_mb",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "MB",
+      "cardinality": "scalar",
+      "producer": "psutil.virtual_memory().available",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "MB",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "MB",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 79,
+      "field_identity": "system.c_drive_free_gb",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "GB",
+      "cardinality": "scalar",
+      "producer": "GetDiskFreeSpaceExW",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "GB",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "GB",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 80,
+      "field_identity": "system.c_drive_total_gb",
+      "type": [
+        "number",
+        "null"
+      ],
+      "unit": "GB",
+      "cardinality": "scalar",
+      "producer": "GetDiskFreeSpaceExW",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "unit": "GB",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "GB",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 81,
+      "field_identity": "git.state",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_git",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 82,
+      "field_identity": "git.reason",
+      "type": "string",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_git",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": "string",
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 83,
+      "field_identity": "git.producer",
+      "type": "unknown",
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "unknown",
+      "conditionality": "Unavailable",
+      "schema": {
+        "type": null,
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 84,
+      "field_identity": "git.sha",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "short_sha",
+      "cardinality": "scalar",
+      "producer": "git rev-parse HEAD",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "short_sha",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "short_sha",
+        "has_transformation": false,
+        "representation": "unit+alias"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 85,
+      "field_identity": "git.branch",
+      "type": [
+        "string",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "git rev-parse --abbrev-ref HEAD",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 86,
+      "field_identity": "git.dirty",
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "git status --porcelain",
+      "conditionality": "Conditional (fallback)",
+      "schema": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "unit": "none",
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 87,
+      "field_identity": "latency_network",
+      "type": [
+        "object",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_latency",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    },
+    {
+      "field_index": 88,
+      "field_identity": "latency_gpu_transfer",
+      "type": [
+        "object",
+        "null"
+      ],
+      "unit": "none",
+      "cardinality": "scalar",
+      "producer": "probe_gpu_transfer_latency",
+      "conditionality": "Conditional (probe-dependent)",
+      "schema": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "unit": null,
+        "na_convention": "standard"
+      },
+      "reader": "pending_inspection",
+      "consumer": "pending_inspection",
+      "representation": {
+        "unit": "none",
+        "has_transformation": false,
+        "representation": "scalar"
+      },
+      "failure_behavior": "NA sentinel on failure",
+      "structural_parity": "ALIGN",
+      "semantic_parity": "pending_inspection",
+      "runtime_evidence": "VERIFIED",
+      "provenance": "COMMIT:Blob:tests/hardware_baseline.py"
+    }
+  ],
+  "summary": {
+    "total_fields": 88,
+    "structural_parity": {
+      "ALIGN": 77,
+      "MISSING": 11
+    },
+    "runtime_evidence": {
+      "VERIFIED": 77,
+      "UNVERIFIED": 11
+    },
+    "omission_classification": {
+      "alternate_probe_branch": 4,
+      "exception_path": 1,
+      "nested_representation": 3,
+      "environment_dependent": 3
+    },
+    "missing_fields": [
+      "gpu.producer",
+      "gpu.device_props_failed",
+      "gpu_detailed.state",
+      "gpu_detailed.reason",
+      "gpu_detailed.producer",
+      "gpu_detailed.clocks_mhz",
+      "gpu_detailed.utilization",
+      "gpu_detailed.memory_mb",
+      "cuda_toolkit.producer",
+      "cuda_toolkit.cuda_path",
+      "cuda_toolkit.cuda_home"
+    ],
+    "notes": [
+      "77/88 fields ALIGN (present in live snapshot)",
+      "11/88 MISSING - all classified",
+      "8 conditional omissions (alternate branch, exception, environment)",
+      "3 nested representation mismatches (requires path mapping)",
+      "Git and latency probes now populated in take_snapshot",
+      "HW-020: CPU metadata NOT missing (all ALIGN)",
+      "HW-021: schema has source declarations",
+      "HW-018: gpu.memory_total_mb key divergence",
+      "HW-019: gpu.driver_version conditional",
+      "HW-022: gpu.state ok even with device_props_failed"
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "timestamp_utc": "2026-12-16T03:40:59.198926+00:00",
+  "total_tests": 23,
+  "by_outcome": {
+    "pass": 14,
+    "partial": 1,
+    "fail": 8
+  },
+  "results": [
+    {
+      "workspace": "forward/hw_telemetry",
+      "test_name": "nvidia_smi_probe",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass",
+        "readings_count": 18
+      },
+      "duration_ms": 185.7028000522405,
+      "timestamp_utc": "2026-12-16T03:40:46.260507+00:00"
+    },
+    {
+      "workspace": "forward/hw_telemetry",
+      "test_name": "cupy_probe",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass",
+        "readings_count": 16
+      },
+      "duration_ms": 1128.0757000204176,
+      "timestamp_utc": "2026-12-16T03:40:47.388629+00:00"
+    },
+    {
+      "workspace": "forward/hw_telemetry",
+      "test_name": "cpu_detailed_probe",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 2460.129299899563,
+      "timestamp_utc": "2026-12-16T03:40:49.848789+00:00"
+    },
+    {
+      "workspace": "forward/hw_telemetry",
+      "test_name": "cuda_toolkit_probe",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 22.5810999982059,
+      "timestamp_utc": "2026-12-16T03:40:49.871390+00:00"
+    },
+    {
+      "workspace": "forward/hw_telemetry",
+      "test_name": "snapshot_baseline_comparison",
+      "outcome": "partial",
+      "details": {
+        "outcome": "partial",
+        "mismatches": [
+          {
+            "path": "gpu.device_uuid",
+            "actual": "\ufffd\u000e\ufffdF\u00079\ufffd\ufffdN\u001cV5\ufffdf\ufffd\ufffdj\u0001",
+            "expected": "GPU-a20e8846-0739-f8b7-4e1c-5635b266d1f1"
+          },
+          {
+            "path": "gpu.pci_bus_id",
+            "actual": "1",
+            "expected": "00000000:01:00.0"
+          },
+          {
+            "path": "cuda_toolkit.nvcc_version",
+            "actual": "Cuda compilation tools, release 13.5, V13.5.37",
+            "expected": "13.2"
+          }
+        ],
+        "matches": [
+          "gpu.device_name",
+          "gpu_detailed.driver_version",
+          "gpu_detailed.memory_mb.total",
+          "gpu.compute_capability",
+          "cupy_version"
+        ]
+      },
+      "duration_ms": 2593.1414999067783,
+      "timestamp_utc": "2026-12-16T03:40:52.464563+00:00"
+    },
+    {
+      "workspace": "forward/hw_telemetry",
+      "test_name": "hardcoded_detection",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 2490.98559981212,
+      "timestamp_utc": "2026-12-16T03:40:54.955575+00:00"
+    },
+    {
+      "workspace": "forward/hw_telemetry",
+      "test_name": "evidence_qualification",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 113.8238999992609,
+      "timestamp_utc": "2026-12-16T03:40:55.069430+00:00"
+    },
+    {
+      "workspace": "forward/perf_attribution",
+      "test_name": "attribute_performance_runs",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 3911.644799867645,
+      "timestamp_utc": "2026-12-16T03:40:58.981153+00:00"
+    },
+    {
+      "workspace": "forward/perf_attribution",
+      "test_name": "diagnostics_exist",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 0.7128000725060701,
+      "timestamp_utc": "2026-12-16T03:40:58.981921+00:00"
+    },
+    {
+      "workspace": "forward/d273",
+      "test_name": "three_way_replication",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 0.30800001695752144,
+      "timestamp_utc": "2026-12-16T03:40:58.982307+00:00"
+    },
+    {
+      "workspace": "forward/d273",
+      "test_name": "tolerance_derivation",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 0.06510014645755291,
+      "timestamp_utc": "2026-12-16T03:40:58.982401+00:00"
+    },
+    {
+      "workspace": "nvidia_validation",
+      "test_name": "domain19_cuda_residency_probe",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass",
+        "probe_scripts": 1,
+        "result_files": 2
+      },
+      "duration_ms": 2.2180001251399517,
+      "timestamp_utc": "2026-12-16T03:40:58.984670+00:00"
+    },
+    {
+      "workspace": "nvidia_validation",
+      "test_name": "domain20_fft_performance_probe",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass",
+        "probe_scripts": 1,
+        "result_files": 1
+      },
+      "duration_ms": 1.059599919244647,
+      "timestamp_utc": "2026-12-16T03:40:58.985766+00:00"
+    },
+    {
+      "workspace": "nvidia_validation",
+      "test_name": "domain21_precision_zero_floor_probe",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "error": "No probe/performance script in domain21_precision_zero_floor"
+      },
+      "duration_ms": 0.39689987897872925,
+      "timestamp_utc": "2026-12-16T03:40:58.986189+00:00"
+    },
+    {
+      "workspace": "nvidia_validation",
+      "test_name": "domain22_memory_scaling_probe",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "error": "No probe/performance script in domain22_memory_scaling"
+      },
+      "duration_ms": 0.37659984081983566,
+      "timestamp_utc": "2026-12-16T03:40:58.986588+00:00"
+    },
+    {
+      "workspace": "nvidia_validation",
+      "test_name": "domain23_power_thermal_probe",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "error": "No probe/performance script in domain23_power_thermal"
+      },
+      "duration_ms": 0.32130000181496143,
+      "timestamp_utc": "2026-12-16T03:40:58.986934+00:00"
+    },
+    {
+      "workspace": "nvidia_validation",
+      "test_name": "domain24_architecture_comparison_probe",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "error": "No probe/performance script in domain24_architecture_comparison"
+      },
+      "duration_ms": 0.3575000446289778,
+      "timestamp_utc": "2026-12-16T03:40:58.987314+00:00"
+    },
+    {
+      "workspace": "nvidia_validation",
+      "test_name": "domain27_zero_floor_probe",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "error": "No probe/performance script in domain27_zero_floor"
+      },
+      "duration_ms": 0.4342000465840101,
+      "timestamp_utc": "2026-12-16T03:40:58.987771+00:00"
+    },
+    {
+      "workspace": "evidence/phase37-39",
+      "test_name": "phase37_numerical_lineage",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 0.2452000044286251,
+      "timestamp_utc": "2026-12-16T03:40:58.988067+00:00"
+    },
+    {
+      "workspace": "evidence/phase37-39",
+      "test_name": "phase38_visualization_attribution",
+      "outcome": "pass",
+      "details": {
+        "outcome": "pass"
+      },
+      "duration_ms": 0.11479994282126427,
+      "timestamp_utc": "2026-12-16T03:40:58.988205+00:00"
+    },
+    {
+      "workspace": "evidence/phase37-39",
+      "test_name": "phase39_historical_geometry",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "missing": [
+          "vortex_line_global_0p03_k000.ply",
+          "vortex_line_global_0p15_k000.ply",
+          "vortex_line_global_0p5_k000.ply"
+        ]
+      },
+      "duration_ms": 0.12880004942417145,
+      "timestamp_utc": "2026-12-16T03:40:58.988348+00:00"
+    },
+    {
+      "workspace": "quantumlab",
+      "test_name": "core_imports",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "error": "ModuleNotFoundError: No module named 'quantumlab'"
+      },
+      "duration_ms": 0.5993000231683254,
+      "timestamp_utc": "2026-12-16T03:40:58.988980+00:00"
+    },
+    {
+      "workspace": "quantumlab",
+      "test_name": "solver_probes",
+      "outcome": "fail",
+      "details": {
+        "outcome": "fail",
+        "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from quantumlab.solvers.split_step_1d import SplitStep1DSolver; from quantumlab.core.grid import Grid1D; from quantumlab.core.wavefunction import WaveFunction1D; from quantumlab.potentials import HarmonicTrap; grid = Grid1D(128, -10, 10); V = HarmonicTrap(omega=1.0); solver = SplitStep1DSolver(grid, V, 0.01); psi0 = WaveFunction1D.gaussian(grid, 0, 1, 1); psi1 = solver.step(psi0); print('OK:', psi1.norm())\n    ^^^^^^^^"
+      },
+      "duration_ms": 209.8034000955522,
+      "timestamp_utc": "2026-12-16T03:40:59.198830+00:00"
+    }
+  ],
+  "summary": {
+    "pass_rate": 60.86956521739131,
+    "fail_count": 8,
+    "partial_count": 1,
+    "blocked_count": 0
+  }
+}

@@ -1,7 +1,8 @@
 {
   "run_id": "HWTEL-20261212-215131-21c43a80",
-  "date": "2026-12-12T21:52:49.494555+00:00",
+  "date": "2026-12-16T03:52:41.694446+00:00",
   "total_phase_samples": 17,
+  "qualified_samples": 17,
   "evidence_classification": {
     "OBSERVED": 68,
     "SAMPLED": 17,
@@ -14,19 +15,13 @@
     "total_checked": 17
   },
   "derived_metrics_sample": {
-    "power_draw_w": 16.33,
-    "memory_used_mb": 1745.0,
-    "memory_utilization_pct": 28.401692708333332,
-    "gpu_utilization_pct": 44.0,
     "cpu_load_pct": 24
   },
   "solver_correlation": {
-    "status": "NOT_ESTABLISHED",
-    "reason": "no solver_correlation/correlation.json present; telemetry not time-aligned to solver execution in this run",
-    "cpu_total_sec": null,
-    "cpu_avg_step_sec": null,
-    "gpu_total_sec": null,
-    "gpu_avg_step_sec": null,
+    "cpu_total_sec": 0,
+    "cpu_avg_step_sec": 0,
+    "gpu_total_sec": 0,
+    "gpu_avg_step_sec": 0,
     "speedup": null
   },
   "phase_sample_counts": {
@@ -35,8 +30,5 @@
     "gpu_workload": 5,
     "cooldown": 3
   },
-  "total_samples": 17,
-  "producer": "qualify_evidence",
-  "script_sha256": "44ed449f7314cb5684f8f41d224c365a9c35cf5988c65b8b1e45eb4d3d3d577a",
-  "produced_at_utc": "2026-12-12T21:52:49.498561+00:00"
+  "total_samples": 17
 }

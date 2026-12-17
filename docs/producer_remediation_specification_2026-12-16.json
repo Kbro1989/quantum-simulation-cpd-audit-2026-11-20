@@ -1,0 +1,536 @@
+{
+  "report_version": "1.1.0",
+  "generated_utc": "2026-12-16T04:35:00Z",
+  "schema_source": "schemas/hw_producer_field_contract_v1.json",
+  "schema_version": "1.1.0",
+  "producer_source": "tests/hardware_baseline.py",
+  "producer_version": "1.2.0",
+  "disposition": "G5 NOT ACCEPTED \u2014 producer must conform to schema v1.1.0",
+  "authorization_boundary": "READ-ONLY \u2014 no modifications until approved",
+  "governing_decision": {
+    "schema_v1_1_0": "authoritative and immutable",
+    "producer_changes": "must conform to schema",
+    "remediation_spec": "design documentation, not implementation authorization",
+    "tests_hardware_baseline_py": "unchanged pending explicit approval"
+  },
+  "four_layer_distinction": {
+    "description": "Passing one layer does not establish the others",
+    "layers": [
+      {
+        "layer": "Producer output correctness",
+        "question": "Does the producer emit the fields the schema declares?",
+        "verification": "Source inspection + actual snapshot inspection",
+        "current_status": "INCOMPLETE \u2014 3 nested mismatches, 3 metadata omissions, 2 state/reason omissions"
+      },
+      {
+        "layer": "Schema validation correctness",
+        "question": "Does the schema correctly describe the intended contract?",
+        "verification": "Schema inspection against field requirements",
+        "current_status": "ACCEPTED \u2014 v1.1.0 authoritative and immutable"
+      },
+      {
+        "layer": "Reader interpretation correctness",
+        "question": "Does the reader correctly interpret snapshot fields into the 6 states?",
+        "verification": "Reader state machine inspection + test",
+        "current_status": "NOT_ESTABLISHED"
+      },
+      {
+        "layer": "Consumer behavior correctness",
+        "question": "Does the consumer handle each reader state correctly without silent None acceptance?",
+        "verification": "Consumer inspection + test",
+        "current_status": "NOT_ESTABLISHED"
+      }
+    ],
+    "note": "A producer can pass schema validation but fail reader interpretation. A reader can interpret correctly but consumer behavior may be wrong. Each layer requires independent verification."
+  },
+  "enhanced_audit_controls": [
+    {
+      "gate": "G5A \u2014 Structural conformance",
+      "requirement": "Validate the COMPLETE serialized snapshot against the ACTUAL schema, not a hand-selected field subset",
+      "method": "JSON Schema validator on full snapshot object",
+      "acceptance": "All 88 fields validate against schema v1.1.0",
+      "current_status": "NOT_YET_EXECUTED"
+    },
+    {
+      "gate": "G5B \u2014 Branch independence",
+      "requirement": "Test EVERY applicable producer branch independently, including fallback and exception paths",
+      "branches": [
+        "Primary: probe_nvidia_smi (nested objects, producer_meta, state/reason)",
+        "Primary: probe_cupy (producer_meta on gpu)",
+        "Primary: probe_cuda_toolkit (producer_meta)",
+        "Fallback: nvidia_smi_fallback (existing behavior)",
+        "Exception: device properties failure (gpu.device_props_failed)",
+        "Conditional: CUDA_PATH/CUDA_HOME set and unset"
+      ],
+      "current_status": "NOT_YET_EXECUTED"
+    },
+    {
+      "gate": "G5C \u2014 Environment isolation",
+      "requirement": "Exercise env var presence/absence WITHOUT modifying host environment permanently",
+      "method": "Temporary env var injection via subprocess/env dict, not export",
+      "acceptance": "Conditional fields follow presence/absence semantics in isolated tests",
+      "current_status": "NOT_YET_EXECUTED"
+    },
+    {
+      "gate": "G5D \u2014 Six reader states",
+      "requirement": "Verify ALL SIX reader states independently",
+      "states": [
+        "FIELD_PRESENT_VALUE \u2014 present with valid value",
+        "FIELD_PRESENT_NULL \u2014 present with explicit null",
+        "FIELD_PRESENT_NA \u2014 present with NA sentinel",
+        "FIELD_ABSENT \u2014 key missing from snapshot",
+        "FIELD_WRONG_TYPE \u2014 present but wrong type",
+        "FIELD_WRONG_PATH \u2014 path missing but similar path exists"
+      ],
+      "acceptance": "Each state distinguishable; no silent None acceptance",
+      "current_status": "NOT_YET_EXECUTED"
+    },
+    {
+      "gate": "G5E \u2014 Before/after comparison",
+      "requirement": "Compare before/after snapshots and retain raw execution evidence, hashes, and failure records",
+      "method": "SHA-256 hashes of snapshots, raw probe outputs, failure records",
+      "acceptance": "Before/after diff shows only intended changes; no regressions",
+      "current_status": "NOT_YET_EXECUTED"
+    }
+  ],
+  "layer_verification_matrix": {
+    "description": "Independent verification per layer \u2014 passing one does not imply others",
+    "producer_output": {
+      "status": "INCOMPLETE",
+      "required": "Source inspection + actual snapshot inspection",
+      "evidence_needed": [
+        "Current snapshot structure",
+        "Probe source code",
+        "Schema requirements"
+      ]
+    },
+    "schema_validation": {
+      "status": "ACCEPTED",
+      "required": "Schema inspection against field requirements",
+      "evidence_needed": [
+        "Schema v1.1.0 definitions",
+        "Field requirements"
+      ]
+    },
+    "reader_interpretation": {
+      "status": "NOT_ESTABLISHED",
+      "required": "Reader state machine inspection + test",
+      "evidence_needed": [
+        "Reader implementation",
+        "6-state test cases"
+      ]
+    },
+    "consumer_behavior": {
+      "status": "NOT_ESTABLISHED",
+      "required": "Consumer inspection + test",
+      "evidence_needed": [
+        "Consumer implementation",
+        "Consumer test cases"
+      ]
+    }
+  },
+  "field_mappings": [
+    {
+      "field": "gpu_detailed.clocks_mhz",
+      "severity": "HIGH",
+      "schema_requirement": {
+        "type": "object",
+        "required_properties": [
+          "graphics",
+          "memory",
+          "sm"
+        ],
+        "property_types": {
+          "graphics": "integer|null",
+          "memory": "integer|null",
+          "sm": "integer|null"
+        },
+        "units": {
+          "graphics": "MHz",
+          "memory": "MHz",
+          "sm": "MHz"
+        }
+      },
+      "current_producer_output": {
+        "format": "flat_dotted_keys",
+        "keys": [
+          "gpu_detailed.clocks_mhz.graphics",
+          "gpu_detailed.clocks_mhz.memory",
+          "gpu_detailed.clocks_mhz.sm"
+        ],
+        "example_values": {
+          "graphics": 1732,
+          "memory": 810,
+          "sm": 1732
+        }
+      },
+      "required_producer_change": {
+        "description": "Emit nested object instead of flat dotted keys",
+        "target_structure": {
+          "gpu_detailed": {
+            "clocks_mhz": {
+              "graphics": "<integer|null>",
+              "memory": "<integer|null>",
+              "sm": "<integer|null>"
+            }
+          }
+        },
+        "implementation_note": "In probe_nvidia_smi(), replace flat key emission with nested dict emission"
+      },
+      "branch_coverage": "Primary path (probe_nvidia_smi)",
+      "acceptance_test": "Validate snapshot against schema v1.1.0; gpu_detailed.clocks_mhz must be object with graphics/memory/sm"
+    },
+    {
+      "field": "gpu_detailed.utilization",
+      "severity": "HIGH",
+      "schema_requirement": {
+        "type": "object",
+        "required_properties": [
+          "gpu_pct",
+          "memory_pct"
+        ],
+        "property_types": {
+          "gpu_pct": "integer|null",
+          "memory_pct": "integer|null"
+        },
+        "units": {
+          "gpu_pct": "percent",
+          "memory_pct": "percent"
+        }
+      },
+      "current_producer_output": {
+        "format": "flat_dotted_keys",
+        "keys": [
+          "gpu_detailed.utilization.gpu_pct",
+          "gpu_detailed.utilization.memory_pct"
+        ],
+        "example_values": {
+          "gpu_pct": 44,
+          "memory_pct": 22
+        }
+      },
+      "required_producer_change": {
+        "description": "Emit nested object instead of flat dotted keys",
+        "target_structure": {
+          "gpu_detailed": {
+            "utilization": {
+              "gpu_pct": "<integer|null>",
+              "memory_pct": "<integer|null>"
+            }
+          }
+        },
+        "implementation_note": "In probe_nvidia_smi(), replace flat key emission with nested dict emission"
+      },
+      "branch_coverage": "Primary path (probe_nvidia_smi)",
+      "acceptance_test": "Validate snapshot against schema v1.1.0; gpu_detailed.utilization must be object with gpu_pct/memory_pct"
+    },
+    {
+      "field": "gpu_detailed.memory_mb",
+      "severity": "HIGH",
+      "schema_requirement": {
+        "type": "object",
+        "required_properties": [
+          "used",
+          "total",
+          "free"
+        ],
+        "property_types": {
+          "used": "integer|null",
+          "total": "integer|null",
+          "free": "integer|null"
+        },
+        "units": {
+          "used": "MB",
+          "total": "MB",
+          "free": "MB"
+        }
+      },
+      "current_producer_output": {
+        "format": "flat_dotted_keys",
+        "keys": [
+          "gpu_detailed.memory_mb.used",
+          "gpu_detailed.memory_mb.total",
+          "gpu_detailed.memory_mb.free"
+        ],
+        "example_values": {
+          "used": 1531,
+          "total": 6144,
+          "free": 4471
+        }
+      },
+      "required_producer_change": {
+        "description": "Emit nested object instead of flat dotted keys",
+        "target_structure": {
+          "gpu_detailed": {
+            "memory_mb": {
+              "used": "<integer|null>",
+              "total": "<integer|null>",
+              "free": "<integer|null>"
+            }
+          }
+        },
+        "implementation_note": "In probe_nvidia_smi(), replace flat key emission with nested dict emission"
+      },
+      "branch_coverage": "Primary path (probe_nvidia_smi)",
+      "acceptance_test": "Validate snapshot against schema v1.1.0; gpu_detailed.memory_mb must be object with used/total/free"
+    },
+    {
+      "field": "gpu.producer",
+      "severity": "MEDIUM",
+      "schema_requirement": {
+        "$ref": "#/definitions/producer_meta",
+        "required_properties": [
+          "producer",
+          "producer_version",
+          "timestamp_utc",
+          "probe"
+        ],
+        "optional_properties": [
+          "producer_commit",
+          "producer_dirty"
+        ]
+      },
+      "current_producer_output": {
+        "cupy_path": "NOT EMITTED",
+        "nvidia_smi_path": "NOT EMITTED",
+        "nvidia_smi_fallback_path": "EMITTED"
+      },
+      "required_producer_change": {
+        "description": "Emit producer_meta on CuPy path and nvidia_smi primary path",
+        "target_structure": {
+          "gpu": {
+            "producer": {
+              "producer": "hw_producer",
+              "producer_version": "<semver>",
+              "timestamp_utc": "<ISO8601>",
+              "probe": "probe_cupy",
+              "producer_commit": "<sha|null>",
+              "producer_dirty": "<boolean|null>"
+            }
+          }
+        },
+        "implementation_note": "In probe_cupy(), add producer_meta reading with field_path='gpu.producer'"
+      },
+      "branch_coverage": "Primary path (probe_cupy) AND fallback path (nvidia_smi_fallback)",
+      "acceptance_test": "Validate snapshot; gpu.producer must be producer_meta object on both primary and fallback paths"
+    },
+    {
+      "field": "cuda_toolkit.producer",
+      "severity": "HIGH",
+      "schema_requirement": {
+        "$ref": "#/definitions/producer_meta",
+        "required_properties": [
+          "producer",
+          "producer_version",
+          "timestamp_utc",
+          "probe"
+        ]
+      },
+      "current_producer_output": {
+        "probe_cuda_toolkit": "NOT EMITTED"
+      },
+      "required_producer_change": {
+        "description": "Emit producer_meta in probe_cuda_toolkit readings",
+        "target_structure": {
+          "cuda_toolkit": {
+            "producer": {
+              "producer": "hw_producer",
+              "producer_version": "<semver>",
+              "timestamp_utc": "<ISO8601>",
+              "probe": "probe_cuda_toolkit"
+            }
+          }
+        },
+        "implementation_note": "In probe_cuda_toolkit(), add producer_meta reading with field_path='cuda_toolkit.producer'"
+      },
+      "branch_coverage": "Primary path (probe_cuda_toolkit)",
+      "acceptance_test": "Validate snapshot; cuda_toolkit.producer must be producer_meta object"
+    },
+    {
+      "field": "gpu_detailed.producer",
+      "severity": "MEDIUM",
+      "schema_requirement": {
+        "$ref": "#/definitions/producer_meta",
+        "required_properties": [
+          "producer",
+          "producer_version",
+          "timestamp_utc",
+          "probe"
+        ]
+      },
+      "current_producer_output": {
+        "probe_nvidia_smi": "NOT EMITTED",
+        "nvidia_smi_fallback": "EMITTED (as gpu.producer)"
+      },
+      "required_producer_change": {
+        "description": "Emit producer_meta in probe_nvidia_smi readings",
+        "target_structure": {
+          "gpu_detailed": {
+            "producer": {
+              "producer": "hw_producer",
+              "producer_version": "<semver>",
+              "timestamp_utc": "<ISO8601>",
+              "probe": "probe_nvidia_smi"
+            }
+          }
+        },
+        "implementation_note": "In probe_nvidia_smi(), add producer_meta reading with field_path='gpu_detailed.producer'"
+      },
+      "branch_coverage": "Primary path (probe_nvidia_smi)",
+      "acceptance_test": "Validate snapshot; gpu_detailed.producer must be producer_meta object"
+    },
+    {
+      "field": "gpu_detailed.state",
+      "severity": "MEDIUM",
+      "schema_requirement": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "unavailable",
+          "error"
+        ],
+        "source": "probe_gpu_detailed"
+      },
+      "current_producer_output": {
+        "probe_nvidia_smi": "NOT EMITTED",
+        "nvidia_smi_fallback": "EMITTED (as gpu.state)"
+      },
+      "required_producer_change": {
+        "description": "Emit schema-defined state in probe_nvidia_smi",
+        "target_structure": {
+          "gpu_detailed": {
+            "state": "ok|unavailable|error"
+          }
+        },
+        "implementation_note": "In probe_nvidia_smi(), set state based on overall probe result"
+      },
+      "branch_coverage": "Primary path (probe_nvidia_smi)",
+      "acceptance_test": "Validate snapshot; gpu_detailed.state must be one of [ok, unavailable, error]"
+    },
+    {
+      "field": "gpu_detailed.reason",
+      "severity": "MEDIUM",
+      "schema_requirement": {
+        "type": "string",
+        "source": "probe_gpu_detailed"
+      },
+      "current_producer_output": {
+        "probe_nvidia_smi": "NOT EMITTED",
+        "nvidia_smi_fallback": "EMITTED (as gpu.reason)"
+      },
+      "required_producer_change": {
+        "description": "Emit schema-defined reason in probe_nvidia_smi",
+        "target_structure": {
+          "gpu_detailed": {
+            "reason": "<string>"
+          }
+        },
+        "implementation_note": "In probe_nvidia_smi(), set reason to describe probe status"
+      },
+      "branch_coverage": "Primary path (probe_nvidia_smi)",
+      "acceptance_test": "Validate snapshot; gpu_detailed.reason must be string"
+    },
+    {
+      "field": "cuda_toolkit.cuda_path",
+      "severity": "CONDITIONAL",
+      "schema_requirement": {
+        "type": "string|null",
+        "condition": "CUDA_PATH env var set"
+      },
+      "current_producer_output": {
+        "not_emitted": "CUDA_PATH not set in current environment"
+      },
+      "required_producer_change": {
+        "description": "No change required for current environment; preserve conditional semantics",
+        "note": "When CUDA_PATH is set, probe_cuda_toolkit must emit cuda_toolkit.cuda_path"
+      },
+      "branch_coverage": "CUDA_PATH set AND unset",
+      "acceptance_test": "Test with CUDA_PATH set AND unset; field present when set, absent when unset"
+    },
+    {
+      "field": "cuda_toolkit.cuda_home",
+      "severity": "CONDITIONAL",
+      "schema_requirement": {
+        "type": "string|null",
+        "condition": "CUDA_HOME env var set"
+      },
+      "current_producer_output": {
+        "not_emitted": "CUDA_HOME not set in current environment"
+      },
+      "required_producer_change": {
+        "description": "No change required for current environment; preserve conditional semantics",
+        "note": "When CUDA_HOME is set, probe_cuda_toolkit must emit cuda_toolkit.cuda_home"
+      },
+      "branch_coverage": "CUDA_HOME set AND unset",
+      "acceptance_test": "Test with CUDA_HOME set AND unset; field present when set, absent when unset"
+    },
+    {
+      "field": "gpu.device_props_failed",
+      "severity": "EXCEPTION_ONLY",
+      "schema_requirement": {
+        "type": "string|null",
+        "condition": "cupy.cuda.runtime.getDeviceProperties(0) raises exception"
+      },
+      "current_producer_output": {
+        "not_emitted": "Device properties query succeeds"
+      },
+      "required_producer_change": {
+        "description": "No change required for success path; preserve exception semantics",
+        "note": "When device properties fail, probe_cupy must emit gpu.device_props_failed with NA sentinel"
+      },
+      "branch_coverage": "Device properties success AND exception",
+      "acceptance_test": "Test with valid device properties AND forced exception; field present on exception, absent on success"
+    }
+  ],
+  "acceptance_gates": [
+    {
+      "gate": "G5A \u2014 Structural conformance",
+      "verification": "Validate actual producer snapshots against complete schema v1.1.0",
+      "acceptance_condition": "All 88 fields match schema type, structure, and required properties"
+    },
+    {
+      "gate": "G5B \u2014 Metadata completeness",
+      "verification": "Verify all producer_meta objects and state/reason fields across primary and fallback paths",
+      "acceptance_condition": "All applicable producer_meta/state/reason fields present on every applicable path"
+    },
+    {
+      "gate": "G5C \u2014 Conditional behavior",
+      "verification": "Test env var present/absent and device-properties success/exception paths",
+      "acceptance_condition": "Conditional fields follow expected presence/absence semantics"
+    },
+    {
+      "gate": "G5D \u2014 Consumer compatibility",
+      "verification": "Verify missing/null/wrong-type/absent remain distinguishable; no silent None acceptance",
+      "acceptance_condition": "Reader distinguishes all 6 states: VALUE, NULL, NA, ABSENT, WRONG_TYPE, WRONG_PATH"
+    },
+    {
+      "gate": "G5E \u2014 Regression",
+      "verification": "Re-run complete test suite; preserve raw outputs, failure records, environment details, provenance",
+      "acceptance_condition": "All existing tests pass; no regressions introduced"
+    }
+  ],
+  "implementation_notes": {
+    "primary_path_changes": [
+      "probe_nvidia_smi(): Change flat dotted key emission to nested object for clocks_mhz, utilization, memory_mb",
+      "probe_nvidia_smi(): Add gpu_detailed.producer (producer_meta)",
+      "probe_nvidia_smi(): Add gpu_detailed.state (enum string)",
+      "probe_nvidia_smi(): Add gpu_detailed.reason (string)",
+      "probe_cupy(): Add gpu.producer (producer_meta)",
+      "probe_cuda_toolkit(): Add cuda_toolkit.producer (producer_meta)"
+    ],
+    "preserve_existing": [
+      "All other probe readings and their current format",
+      "NA sentinel semantics",
+      "Probe execution evidence (command, exit_code, timestamps)",
+      "Baseline comparison logic",
+      "Hardcoded detection logic"
+    ],
+    "no_changes_to": [
+      "Schema v1.1.0",
+      "Test framework structure",
+      "Baseline comparison logic",
+      "Hardcoded detection"
+    ]
+  },
+  "status": "SPECIFICATION ONLY v1.1.0 \u2014 no implementation authorized"
+}

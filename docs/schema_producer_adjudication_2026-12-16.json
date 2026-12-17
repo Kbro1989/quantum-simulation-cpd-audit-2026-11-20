@@ -1,0 +1,221 @@
+{
+  "report_version": "1.0.0",
+  "generated_utc": "2026-12-16T04:20:00Z",
+  "schema_source": "schemas/hw_producer_field_contract_v1.json",
+  "schema_version": "1.1.0",
+  "producer_source": "tests/hardware_baseline.py",
+  "producer_version": "1.2.0",
+  "snapshot_source": "take_snapshot() in tests/hardware_baseline.py",
+  "summary": {
+    "total_fields": 88,
+    "schema_declared": 88,
+    "producer_emitted": 77,
+    "schema_only": 11,
+    "nested_representation_mismatches": 3,
+    "producer_metadata_omitted": 3,
+    "state_reason_omitted": 2,
+    "environment_dependent": 3,
+    "exception_path": 1,
+    "alternate_branch": 4
+  },
+  "nested_representation_mismatches": [
+    {
+      "field": "gpu_detailed.clocks_mhz",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "graphics": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "MHz"
+          },
+          "memory": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "MHz"
+          },
+          "sm": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "MHz"
+          }
+        }
+      },
+      "producer_output": {
+        "gpu_detailed.clocks_mhz.graphics": 1732,
+        "gpu_detailed.clocks_mhz.memory": 810,
+        "gpu_detailed.clocks_mhz.sm": 1732
+      },
+      "incompatibility": "Producer emits FLAT dotted keys; schema expects NESTED object",
+      "resolution": "Producer must emit nested object: {\"gpu_detailed\": {\"clocks_mhz\": {\"graphics\": 1732, \"memory\": 810, \"sm\": 1732}}}",
+      "severity": "HIGH"
+    },
+    {
+      "field": "gpu_detailed.utilization",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "gpu_pct": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "percent"
+          },
+          "memory_pct": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "percent"
+          }
+        }
+      },
+      "producer_output": {
+        "gpu_detailed.utilization.gpu_pct": 44,
+        "gpu_detailed.utilization.memory_pct": 22
+      },
+      "incompatibility": "Producer emits FLAT dotted keys; schema expects NESTED object",
+      "resolution": "Producer must emit nested object",
+      "severity": "HIGH"
+    },
+    {
+      "field": "gpu_detailed.memory_mb",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "used": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "MB"
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "MB"
+          },
+          "free": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "unit": "MB"
+          }
+        }
+      },
+      "producer_output": {
+        "gpu_detailed.memory_mb.used": 1531,
+        "gpu_detailed.memory_mb.total": 6144,
+        "gpu_detailed.memory_mb.free": 4471
+      },
+      "incompatibility": "Producer emits FLAT dotted keys; schema expects NESTED object",
+      "resolution": "Producer must emit nested object",
+      "severity": "HIGH"
+    }
+  ],
+  "producer_metadata_omitted": [
+    {
+      "field": "gpu.producer",
+      "schema": {
+        "$ref": "#/definitions/producer_meta"
+      },
+      "producer_status": "NOT EMITTED in CuPy path",
+      "where_present": "nvidia_smi_fallback emits gpu.producer",
+      "severity": "MEDIUM"
+    },
+    {
+      "field": "cuda_toolkit.producer",
+      "schema": {
+        "$ref": "#/definitions/producer_meta"
+      },
+      "producer_status": "NOT EMITTED - probe_cuda_toolkit does not include producer_meta in readings",
+      "severity": "HIGH"
+    },
+    {
+      "field": "gpu_detailed.producer",
+      "schema": {
+        "$ref": "#/definitions/producer_meta"
+      },
+      "producer_status": "NOT EMITTED in nvidia_smi path",
+      "where_present": "nvidia_smi_fallback emits gpu.producer",
+      "severity": "MEDIUM"
+    }
+  ],
+  "state_reason_omitted": [
+    {
+      "field": "gpu_detailed.state",
+      "schema": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "unavailable",
+          "error"
+        ]
+      },
+      "producer_status": "NOT EMITTED in probe_nvidia_smi",
+      "where_present": "nvidia_smi_fallback emits gpu.state",
+      "severity": "MEDIUM"
+    },
+    {
+      "field": "gpu_detailed.reason",
+      "schema": {
+        "type": "string"
+      },
+      "producer_status": "NOT EMITTED in probe_nvidia_smi",
+      "where_present": "nvidia_smi_fallback emits gpu.reason",
+      "severity": "MEDIUM"
+    }
+  ],
+  "environment_dependent": [
+    {
+      "field": "cuda_toolkit.cuda_path",
+      "condition": "CUDA_PATH env var set"
+    },
+    {
+      "field": "cuda_toolkit.cuda_home",
+      "condition": "CUDA_HOME env var set"
+    }
+  ],
+  "exception_path": [
+    {
+      "field": "gpu.device_props_failed",
+      "condition": "cupy.cuda.runtime.getDeviceProperties(0) raises"
+    }
+  ],
+  "alternate_branch": [
+    {
+      "field": "gpu.producer",
+      "note": "CuPy path doesn't emit; nvidia_smi_fallback does"
+    },
+    {
+      "field": "gpu.device_props_failed",
+      "note": "Exception path only"
+    },
+    {
+      "field": "gpu_detailed.state",
+      "note": "probe_nvidia_smi doesn't emit; nvidia_smi_fallback does"
+    },
+    {
+      "field": "gpu_detailed.reason",
+      "note": "Same as state"
+    }
+  ],
+  "reader_distinction_required": [
+    "FIELD_PRESENT_VALUE",
+    "FIELD_PRESENT_NULL",
+    "FIELD_PRESENT_NA",
+    "FIELD_ABSENT",
+    "FIELD_WRONG_TYPE",
+    "FIELD_WRONG_PATH"
+  ]
+}

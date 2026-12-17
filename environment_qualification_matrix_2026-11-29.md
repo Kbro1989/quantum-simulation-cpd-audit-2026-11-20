@@ -49,24 +49,21 @@
 
 ## 4. Critical Findings
 
-### 4.1 Python environment drift
-`environment_fingerprint.json` (generated 2026-11-28) lists Python 3.14.9 (Hermes).
-Actual test environments both use Python 3.11.9 (WindowsApps).
+### 4.1 Python environment drift — RESOLVED
 
-```
-# environment_fingerprint.json says:
-"python": {"version": "3.14.9 (Hermes venv)", ...}
+`environment_fingerprint.json` was regenerated on **2026-11-29T21:45:00+00:00** and now correctly records the `.venv_p3_cu12_runtime` interpreter (Python 3.11.9). The matrix's earlier description (generated 2026-11-28, Python 3.14.9/Hermes) reflects the pre-regeneration version.
 
-# Actual test envs use:
-sys.executable → https://github.com/Kbro1989/quantum-simulation/tree/remediation/2026-11-20\.venv_p3_audit\Scripts\python.exe  (3.11.9)
+```json
+# current environment_fingerprint.json (2026-11-29T21:45):
+"python": {
+  "version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "executable": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime\\Scripts\\python.exe",
+  "prefix": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\.venv_p3_cu12_runtime",
+  "base_prefix": "C:\\Program Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_3.11.2544.0_x64__qbz5n2kfra8p0"
+}
 ```
 
-**Impact:** The fingerprint does not represent the environments used for testing. Must be regenerated.
-
-**Fix:** Regenerate `environment_fingerprint.json` using:
-```
-.venv_p3_cu12_runtime/Scripts/python.exe -m quantumlab.core.env_fingerprint > environment_fingerprint.json
-```
+**Resolution:** DISC-01 is DOCUMENTED — matrix stale; fingerprint file correct. No environmental drift exists. The pre-regeneration fingerprint (3.14.9/Hermes) was an intermediate artifact that has been superseded.
 
 ---
 

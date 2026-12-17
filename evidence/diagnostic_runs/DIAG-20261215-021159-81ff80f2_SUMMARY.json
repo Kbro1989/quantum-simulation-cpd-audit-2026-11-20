@@ -1,0 +1,11 @@
+{
+  "diagnostic_id": "DIAG-20261215-021159-81ff80f2",
+  "start_ts_utc": "2026-12-15T02:11:59.426468+00:00",
+  "end_ts_utc": "2026-12-15T02:12:29.749312+00:00",
+  "total_duration_ms": 30323.31999996677,
+  "hardware_telemetry": "ok",
+  "environment_discovery": "4 interpreters, 5 venvs",
+  "cuda_qualification": "6 checks passed",
+  "gpu_execution_test": "skipped",
+  "evidence_file": "C:\\Users\\krist\\Desktop\\quantum-simulation-cpd-audit-2026-11-20\\evidence\\diagnostic_runs\\DIAG-20261215-021159-81ff80f2.json"
+}

@@ -1,0 +1,250 @@
+{
+  "comparison_generated_at": "TEMPLATE -- TO BE POPULATED AFTER LIVE RUN",
+  "baseline_file": "environment_fingerprint.json",
+  "baseline_sha256": "TO_BE_COMPUTED",
+  "baseline_generated_at": "2026-11-29T21:45:00+00:00",
+  "comparison_note": "Historical and current readings are separate observations. Differences are descriptive, not evidence of measurement error.",
+  "producer": {
+    "name": "reacquire_hardware_baseline",
+    "script": "scripts/reacquire_hardware_baseline.py",
+    "script_sha256": "TO_BE_COMPUTED",
+    "run_id": "TO_BE_GENERATED",
+    "started_at_utc": "TO_BE_GENERATED",
+    "started_at_monotonic_s": 0.0,
+    "workspace": {
+      "root": "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20",
+      "git_commit": "bfb08b48217ea38a43735978e0f3d1e194ec6567",
+      "git_dirty": false
+    },
+    "host": {
+      "hostname": "TO_BE_GENERATED",
+      "os": "Windows",
+      "os_version": "11",
+      "architecture": "AMD64",
+      "platform": "TO_BE_GENERATED"
+    },
+    "python": {
+      "executable": "C:/Users/krist/AppData/Local/Microsoft/WindowsApps/python3.11.exe",
+      "version": "3.11.9",
+      "implementation": "CPython",
+      "prefix": "TO_BE_GENERATED",
+      "base_prefix": "TO_BE_GENERATED"
+    }
+  },
+  "cpu": {
+    "physical_cores": 0,
+    "logical_cores": 0,
+    "load_pct": 0.0,
+    "per_core_load_pct": [],
+    "max_freq_mhz": 0.0,
+    "current_freq_mhz": 0.0,
+    "min_freq_mhz": 0.0,
+    "model": "TO_BE_GENERATED",
+    "architecture": "TO_BE_GENERATED",
+    "l2_cache_kb": null,
+    "l3_cache_kb": null,
+    "temperature_c": null,
+    "power_w": null,
+    "measurement_ts_utc": "TO_BE_GENERATED",
+    "measurement_ts_monotonic_s": 0.0
+  },
+  "gpu": {
+    "temperature_c": 0.0,
+    "power_draw_w": 0.0,
+    "power_limit_w": null,
+    "utilization_gpu_pct": 0.0,
+    "utilization_memory_pct": 0.0,
+    "memory_total_mb": 0,
+    "memory_used_mb": 0,
+    "memory_free_mb": 0,
+    "clocks_gr_mhz": 0.0,
+    "clocks_mem_mhz": 0.0,
+    "clocks_sm_mhz": 0.0,
+    "fan_speed_pct": null,
+    "driver_version": "TO_BE_GENERATED",
+    "pstate": "TO_BE_GENERATED",
+    "cupy": {
+      "status": "TO_BE_GENERATED",
+      "version": null,
+      "device_count": 0,
+      "device_name": "TO_BE_GENERATED",
+      "compute_capability": "TO_BE_GENERATED",
+      "total_global_mem_mb": 0.0,
+      "multiprocessor_count": 0,
+      "clock_rate_khz": 0
+    },
+    "measurement_ts_utc": "TO_BE_GENERATED",
+    "measurement_ts_monotonic_s": 0.0
+  },
+  "ram": {
+    "total_gb": 0.0,
+    "available_gb": 0.0,
+    "used_gb": 0.0,
+    "percent": 0.0,
+    "measurement_ts_utc": "TO_BE_GENERATED",
+    "measurement_ts_monotonic_s": 0.0
+  },
+  "cuda": {
+    "driver_version": "TO_BE_GENERATED",
+    "runtime_version": "TO_BE_GENERATED",
+    "nvcc_available": false,
+    "nvcc_version": null,
+    "cuda_path": null,
+    "cuda_home": null,
+    "cupy_available": false,
+    "cupy_version": null,
+    "nvrtc_version": null,
+    "cufft_test": "NOT_RUN",
+    "measurement_ts_utc": "TO_BE_GENERATED"
+  },
+  "comparison": {
+    "baseline_path": "environment_fingerprint.json",
+    "baseline_sha256": "TO_BE_COMPUTED",
+    "baseline_generated_at": "2026-11-29T21:45:00+00:00",
+    "comparison_note": "Historical and current readings are separate observations. Differences are descriptive, not evidence of measurement error.",
+    "fields": [
+      {
+        "path": "cpu.physical_cores",
+        "historical": 14,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "SAME"
+      },
+      {
+        "path": "cpu.logical_cores",
+        "historical": 20,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "SAME"
+      },
+      {
+        "path": "cpu.max_freq_mhz",
+        "historical": 2400,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "SAME"
+      },
+      {
+        "path": "cpu.current_freq_mhz",
+        "historical": null,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "cpu.load_pct",
+        "historical": null,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "gpu.temperature_c",
+        "historical": 57.0,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.power_draw_w",
+        "historical": 12.8,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.utilization_gpu_pct",
+        "historical": 18.0,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.memory_total_mb",
+        "historical": 6144,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "SAME"
+      },
+      {
+        "path": "gpu.memory_used_mb",
+        "historical": 511,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.memory_free_mb",
+        "historical": 5491,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.clocks_gr_mhz",
+        "historical": 1297,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.clocks_mem_mhz",
+        "historical": 5501,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.clocks_sm_mhz",
+        "historical": 1297,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.fan_speed_pct",
+        "historical": null,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "HISTORICAL_ONLY"
+      },
+      {
+        "path": "gpu.driver_version",
+        "historical": "597.06",
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "SAME"
+      },
+      {
+        "path": "ram.total_gb",
+        "historical": 31.59,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "SAME"
+      },
+      {
+        "path": "ram.available_gb",
+        "historical": 5.08,
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "COMPARABLE"
+      },
+      {
+        "path": "gpu.cupy.status",
+        "historical": "FAIL",
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "DIFFERENT_IF_AVAILABLE"
+      },
+      {
+        "path": "cuda.driver_version",
+        "historical": "597.06",
+        "current": "TO_BE_GENERATED",
+        "difference": "TO_BE_COMPUTED",
+        "qualification": "SAME"
+      }
+    ]
+  },
+  "ended_at_utc": "TO_BE_GENERATED",
+  "duration_ms": 0
+}
