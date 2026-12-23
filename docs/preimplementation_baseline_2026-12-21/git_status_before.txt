@@ -1,0 +1,17 @@
+## main...origin/main
+ M scripts/reacquire_hardware_baseline.py
+?? "])\357\200\242\357\200\212"
+?? docs/classification_framework_audit_2026-12-21.md
+?? docs/preimplementation_baseline_2026-12-21/
+?? docs/reacq_2c2_design_record_2026-12-20.md
+?? docs/reacq_2c2_freeze_2026-12-20.md
+?? docs/reacq_regular_file_acquisition_followon_design_2026-12-20.md
+?? docs/reporting_contract_decision_record_2026-12-21.md
+?? docs/reporting_contract_remediation_spec_2026-12-21.md
+?? forward/hw_telemetry/reacquisitions/REACQ-20261215-032246-c7ecdd5f.manifest.json
+?? forward/hw_telemetry/reacquisitions/REACQ_IDENTITY_AND_CONSUMER_SPEC.md
+?? forward/hw_telemetry/reacquisitions/REACQ_MANIFEST_LEDGER.jsonl
+?? nul
+?? scripts/verify_reacq_pair.py
+?? tests/test_verify_reacq_pair.py
+?? tests/test_verify_reacq_pair_adversarial.py

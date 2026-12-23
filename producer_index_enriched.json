@@ -1,0 +1,4826 @@
+[
+  {
+    "path": "scripts\\06_3d_gaussian_barrier.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer",
+      "from quantumlab.visualization.plots_2d import plot_orthogonal_slices_3d"
+    ],
+    "mkdir_calls": [
+      "os.makedirs('output', exist_ok=True)"
+    ],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\cross_dimension_comparison.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [
+      "scripts/evidence/simulation_visualization"
+    ],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import numpy as np",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\domain27_ieee754_reference.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import os",
+      "import json",
+      "import hashlib",
+      "import struct",
+      "import numpy as np",
+      "from quantumlab.solvers.backends import numpy_backend, cupy_available"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(os.path.dirname(baseline_path), exist_ok=True)",
+      "os.makedirs(os.path.dirname(check_path), exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(baseline, f, indent=2, default=lambda o: o.item() if isinstance(o, (np.integer, np.floating)) else str(o))",
+      "json.dump({"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\energy_audit.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "import sys",
+      "from quantumlab.core.grid import Grid2D, Grid3D",
+      "from quantumlab.potentials import GaussianBarrier"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\fft_norm_audit.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\field_contract_consumer.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run([PY311, \"C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/scripts/hw_producer.py\", \"--probe\", \"all\"],"
+    ],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "from pathlib import Path",
+      "from typing import Any, Optional",
+      "from dataclasses import dataclass",
+      "import sys",
+      "import subprocess"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(\"GPU Thermals:\", json.dumps(gpu_thermals(snap), indent=2, default=str))",
+      "print(\"\\nAdaptive Quality:\", json.dumps(adaptive_quality_preset(snap), indent=2, default=str))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\g04_gpu_execution_verification.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys, json, time",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "import numpy as np",
+      "import importlib"
+    ],
+    "mkdir_calls": [
+      "OUTPUT.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(combined, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\hw_producer.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([",
+      "r = subprocess.run([nvcc_path, \"--version\"], capture_output=True, text=True, timeout=10)",
+      "out[\"branch\"] = subprocess.run([\"git\", \"rev-parse\", \"--abbrev-ref\", \"HEAD\"], capture_output=True, text=True, check=True).stdout.strip()",
+      "out[\"dirty\"] = bool(subprocess.run([\"git\", \"status\", \"--porcelain\"], capture_output=True, text=True, check=True).stdout.strip())",
+      "out[\"sha\"] = subprocess.run([\"git\", \"rev-parse\", \"HEAD\"], capture_output=True, text=True, check=True).stdout.strip()",
+      "r = subprocess.run([ns, \"--query-gpu=name,uuid,pci.bus_id,driver_version,compute_cap,memory.total\",",
+      "result = subprocess.run(["
+    ],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import platform",
+      "import subprocess",
+      "import sys",
+      "import time",
+      "from dataclasses import dataclass, asdict, field",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "from typing import Any, Optional",
+      "import git",
+      "import psutil",
+      "import socket",
+      "import cupy as cp",
+      "import numpy as np",
+      "import cupy",
+      "import os",
+      "import importlib.metadata as im",
+      "import cupy",
+      "import psutil",
+      "import ctypes",
+      "import argparse"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "Path(args.output).write_text(out, encoding=\"utf-8\")",
+      "out = json.dumps(result, indent=2 if args.pretty else None, ensure_ascii=False, default=_json_enc)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\hw_producer_reader.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import os",
+      "import signal",
+      "import sys",
+      "import threading",
+      "import time",
+      "from dataclasses import dataclass",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "from typing import Any, Callable, Optional",
+      "from hw_producer import snapshot, probe_cpu_detailed, probe_gpu, probe_gpu_detailed, \\",
+      "import jsonschema",
+      "import argparse"
+    ],
+    "mkdir_calls": [
+      "config.output_dir.mkdir(parents=True, exist_ok=True)",
+      "self.config.output_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "out = json.dumps(snap, indent=2 if pretty else None, ensure_ascii=False, default=_json_enc)",
+      "(config.output_dir / f\"snap_{ts}.json\").write_text(out, encoding=\"utf-8\")",
+      "fpath.write_text(json.dumps(snap, default=_json_enc, ensure_ascii=False), encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": [
+      "output_dir=args.output_dir,",
+      "(config.output_dir / f\"snap_{ts}.json\").write_text(out, encoding=\"utf-8\")",
+      "if config.output_dir:",
+      "print(f\"Output dir: {config.output_dir or 'none'}\")",
+      "self.config.output_dir.mkdir(parents=True, exist_ok=True)",
+      "fpath = self.config.output_dir / fname",
+      "output_dir: Optional[Path] = None",
+      "if self.config.output_dir:",
+      "config.output_dir.mkdir(parents=True, exist_ok=True)"
+    ]
+  },
+  {
+    "path": "scripts\\phase37_instrument_solver.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import numpy as np",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.potentials import HarmonicTrap"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(trace, f, indent=2)",
+      "np.savez_compressed("
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\phase37_multi_step.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import numpy as np",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.potentials import HarmonicTrap"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(trace, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\phase38_attribution_1d.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import numpy as np",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.potentials import HarmonicOscillator",
+      "from PIL import Image"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)",
+      "frame_dir.mkdir(parents=True, exist_ok=True)",
+      "numerical_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "fig2.savefig(verify_path, dpi=150)",
+      "np.savez_compressed(",
+      "frames[0].save(",
+      "json.dump(trace, f, indent=2)",
+      "fig.savefig(frame_path, dpi=150)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\phase38_attribution_2d.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import numpy as np",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "from quantumlab.core.grid import Grid2D",
+      "from quantumlab.core.wavefunction import WaveFunction2D",
+      "from quantumlab.solvers.split_step_2d import SplitStep2DSolver",
+      "from quantumlab.potentials import GaussianBarrier",
+      "from PIL import Image"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)",
+      "frame_dir.mkdir(parents=True, exist_ok=True)",
+      "numerical_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "fig2.savefig(verify_path, dpi=150)",
+      "np.savez_compressed(",
+      "json.dump(trace, f, indent=2)",
+      "frames[0].save(gif_path, format=\"GIF\", append_images=frames[1:], save_all=True, duration=200, loop=0)",
+      "fig.savefig(frame_path, dpi=150)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\phase38_attribution_3d.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import numpy as np",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.potentials import GaussianBarrier",
+      "from PIL import Image"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)",
+      "frame_dir.mkdir(parents=True, exist_ok=True)",
+      "numerical_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "fig2.savefig(verify_path, dpi=150)",
+      "np.savez_compressed(",
+      "json.dump(trace, f, indent=2)",
+      "frames[0].save(gif_path, format=\"GIF\", append_images=frames[1:], save_all=True, duration=200, loop=0)",
+      "fig.savefig(frame_path, dpi=150)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\phase39_vortex_line_reproduction.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import numpy as np",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import imageio.v2 as imageio",
+      "from matplotlib.colors import hsv_to_rgb",
+      "from scipy.ndimage import map_coordinates",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.visualization.volume_3d import extract_isosurface, IsosurfaceRenderer"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "renderer.save(psi_frame, frame_path, t=step_idx,",
+      "json.dump(trace, f, indent=2)",
+      "path.write_text(\"\\n\".join(L) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\reacquire_hardware_baseline.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)",
+      "result = subprocess.run(["
+    ],
+    "imports": [
+      "import json",
+      "import sys",
+      "import os",
+      "import subprocess",
+      "import platform",
+      "import time",
+      "import hashlib",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import argparse",
+      "import psutil",
+      "import psutil",
+      "import pynvml",
+      "import cupy as cp",
+      "import shutil",
+      "import argparse"
+    ],
+    "mkdir_calls": [
+      "output_file.parent.mkdir(parents=True, exist_ok=True)",
+      "output_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(manifest, f, indent=2)",
+      "print(json.dumps({",
+      "print(json.dumps(report, indent=2), file=sys.stderr)",
+      "json.dump(snapshot, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": [
+      "output_dir = Path(args.output)",
+      "output_file = output_dir / f\"{run_id}.json\"",
+      "output_dir.mkdir(parents=True, exist_ok=True)"
+    ]
+  },
+  {
+    "path": "scripts\\run_lineage_instrumentation.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import subprocess",
+      "import inspect",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import numpy",
+      "from numpy.dtype import _dtype",
+      "import cupy",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "import cupy",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials import GaussianBarrier",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials import GaussianBarrier",
+      "import numpy as np",
+      "from pathlib import Path",
+      "import inspect"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)",
+      "artifacts_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(self.execution, f, indent=2, default=str)",
+      "np.savez_compressed(",
+      "json.dump(chain, f, indent=2, default=str)",
+      "json.dump(data, f, indent=2, default=str)",
+      "json.dump(manifest, f, indent=2, default=str)",
+      "npz_path = self.save_numerical_archive(g, wf)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\temporal_simulation_evidence_pipeline.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run(cmd, capture_output=True, text=True)"
+    ],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import hashlib",
+      "import subprocess",
+      "import numpy as np",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_step_2d import SplitStep2DSolver",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.potentials import HarmonicOscillator, GaussianBarrier",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "from PIL import Image",
+      "from PIL import Image",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(out_dir, exist_ok=True)",
+      "os.makedirs(frame_dir, exist_ok=True)",
+      "OUT_ROOT.mkdir(parents=True, exist_ok=True)",
+      "os.makedirs(numerical_dir, exist_ok=True)"
+    ],
+    "write_calls": [
+      "np.savez_compressed(",
+      "frames[0].save(",
+      "json.dump(combined, f, indent=2)",
+      "f.write(\"checkpoint_index,dimension,time,norm_integral,norm_raw_sum,max_density,mean_density,std_density\\n\")",
+      "f.write(f\"{m['checkpoint_index']},{m['dimension']},{m['time']:.6f},\"",
+      "json.dump(manifest, f, indent=2)",
+      "fig.savefig(out_dir / f\"frame_{i:03d}.png\", dpi=150)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\verify_audit_repo.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json, numpy as np"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\verify_environment_contract.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([py, \"-c\", code], capture_output=True, text=True, timeout=30)"
+    ],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import subprocess",
+      "import platform"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps(results, indent=2))",
+      "json.dump(results, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "scripts\\verify_reacq_pair.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import argparse",
+      "import ctypes",
+      "import hashlib",
+      "import json",
+      "import os",
+      "import re",
+      "import stat",
+      "import sys",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps({",
+      "print(json.dumps(_policy_report(prepared), indent=2))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\d273\\common.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "out = subprocess.run("
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import os",
+      "import platform",
+      "import sys",
+      "import numpy as np",
+      "import scipy",
+      "import subprocess"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(RECORDS_DIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(record, fh, indent=2, allow_nan=False)",
+      "payload = json.dumps(INPUTS, sort_keys=True, separators=(\",\", \":\"))",
+      "fh.write(\"\\n\")"
+    ],
+    "heuristic_output_dirs": [
+      "os.makedirs(RECORDS_DIR, exist_ok=True)",
+      "RECORDS_DIR = os.path.join(AUDIT_ROOT, \"forward\", \"d273\", \"records\")",
+      "path = os.path.join(RECORDS_DIR, record[\"execution_id\"] + \".json\")",
+      "def ensure_records_dir() -> str:"
+    ]
+  },
+  {
+    "path": "forward\\d273\\compare.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import common  # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps(out[\"acceptance\"], indent=2))",
+      "json.dump(obj, fh, indent=2, allow_nan=False)",
+      "fh.write(\"\\n\")"
+    ],
+    "heuristic_output_dirs": [
+      "out_path = os.path.join(RECORDS, \"comparison_record.json\")",
+      "RECORDS = common.RECORDS_DIR",
+      "rec_a = load(os.path.join(RECORDS, \"EXEC-D273-0001.json\"))",
+      "rec_c = load(os.path.join(RECORDS, \"EXEC-D273-0003.json\"))",
+      "rec_b = load(os.path.join(RECORDS, \"EXEC-D273-0002.json\"))"
+    ]
+  },
+  {
+    "path": "forward\\d273\\exec_a_production_cpu.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import os",
+      "import sys",
+      "import numpy as np",
+      "import common  # noqa: E402",
+      "from quantumlab.core.grid import Grid1D  # noqa: E402",
+      "from quantumlab.core.wavefunction import WaveFunction1D  # noqa: E402",
+      "from quantumlab.observables.expectation import (  # noqa: E402",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator  # noqa: E402",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver  # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "path = common.write_record(record)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\d273\\exec_b_reference_independent.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import os",
+      "import sys",
+      "import numpy as np",
+      "import common  # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "path = common.write_record(record)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\d273\\exec_c_production_gpu.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import os",
+      "import sys",
+      "import numpy as np",
+      "import common  # noqa: E402",
+      "from quantumlab.core.grid import Grid1D  # noqa: E402",
+      "from quantumlab.core.wavefunction import WaveFunction1D  # noqa: E402",
+      "from quantumlab.observables.expectation import (  # noqa: E402",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator  # noqa: E402",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver  # noqa: E402",
+      "import cupy as cp"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "path = common.write_record(record)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\hw_telemetry\\acquire_telemetry.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=5)"
+    ],
+    "imports": [
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import time",
+      "import uuid",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import cupy as cp",
+      "import cupy as cp",
+      "import threading",
+      "import numpy as np",
+      "import cupy as cp"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(RECORDS, exist_ok=True)",
+      "os.makedirs(RUN_DIR, exist_ok=True)",
+      "os.makedirs(phase_dir, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(record, f, indent=2, default=str)",
+      "json.dump(identity, f, indent=2, default=str)",
+      "f.write(\"\\n\")",
+      "json.dump(samples, f, indent=2, default=str)",
+      "\"stdout\": json.dumps({"
+    ],
+    "heuristic_output_dirs": [
+      "RECORDS = os.path.join(OUTDIR, \"records\")",
+      "RUN_DIR = os.path.join(RECORDS, RUN_ID)",
+      "os.makedirs(RECORDS, exist_ok=True)"
+    ]
+  },
+  {
+    "path": "forward\\hw_telemetry\\acquire_telemetry_v2.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=timeout)"
+    ],
+    "imports": [
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import threading",
+      "import time",
+      "import uuid",
+      "from concurrent.futures import ThreadPoolExecutor, as_completed",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import cupy as cp",
+      "import cupy as cp",
+      "import numpy as np",
+      "import cupy as cp",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(RECORDS, exist_ok=True)",
+      "os.makedirs(RUN_DIR, exist_ok=True)",
+      "os.makedirs(phase_dir, exist_ok=True)",
+      "os.makedirs(correlation_dir, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(samples, f, indent=2, default=str); f.write(\"\\n\")",
+      "json.dump(correlation, f, indent=2, default=str); f.write(\"\\n\")",
+      "json.dump(record, f, indent=2, default=str); f.write(\"\\n\")",
+      "json.dump(identity, f, indent=2, default=str); f.write(\"\\n\")",
+      "\"sample\": {\"exit_code\": 0, \"stdout\": json.dumps({"
+    ],
+    "heuristic_output_dirs": [
+      "RECORDS = os.path.join(OUTDIR, \"records\")",
+      "RUN_DIR = os.path.join(RECORDS, RUN_ID)",
+      "os.makedirs(RECORDS, exist_ok=True)"
+    ]
+  },
+  {
+    "path": "forward\\hw_telemetry\\evidence_qualification.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "from datetime import datetime, timezone"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(report, f, indent=2, default=str); f.write(\"\\n\")",
+      "print(json.dumps(report, indent=2, default=str))"
+    ],
+    "heuristic_output_dirs": [
+      "d = os.path.join(BASE, \"forward\", \"hw_telemetry\", \"records\")"
+    ]
+  },
+  {
+    "path": "forward\\hw_telemetry\\provenance_all.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=timeout)"
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import os",
+      "import shutil",
+      "import subprocess",
+      "import sys",
+      "import threading",
+      "import time",
+      "import uuid",
+      "from concurrent.futures import ThreadPoolExecutor, as_completed",
+      "from datetime import datetime, timezone",
+      "import cupy as cp",
+      "import cupy as cp",
+      "import numpy as np",
+      "import cupy as cp",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(os.path.join(d, \"records\"), exist_ok=True)",
+      "os.makedirs(path, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "\"sample\": {\"exit_code\": 0, \"stdout\": json.dumps({",
+      "json.dump(obj, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": [
+      "os.makedirs(os.path.join(d, \"records\"), exist_ok=True)",
+      "{\"path\": f\"forward/perf_attribution/records/{perf_run_id}/environment_identity.json\", \"producer\": \"build_environment_identity\"},",
+      "phase_dir = ensure_dir(os.path.join(HW_TELEMETRY_DIR, \"records\", run_id, phase_name))",
+      "{\"path\": f\"forward/hw_telemetry/records/{hw_run_id}/evidence_qualification_report.json\", \"producer\": \"qualify_evidence\"},",
+      "hw_run_dir = ensure_dir(os.path.join(HW_TELEMETRY_DIR, \"records\", hw_run_id))",
+      "{\"path\": f\"forward/perf_attribution/records/{perf_run_id}/performance_attribution_report.json\", \"producer\": \"run_performance_attribution\"},",
+      "p = os.path.join(HW_TELEMETRY_DIR, \"records\", run_id, phase, \"samples.json\")",
+      "\"phase_sample_counts\": {p: len(load_json(os.path.join(HW_TELEMETRY_DIR, \"records\", run_id, p, \"samples.json\")) or []) for p in [\"idle_baseline\", \"cpu_workload\", \"gpu_workload\", \"cooldown\"]},",
+      "perf_run_dir = ensure_dir(os.path.join(PERF_ATTR_DIR, \"records\", perf_run_id))",
+      "{\"path\": f\"forward/hw_telemetry/records/{hw_run_id}/source_identity.json\", \"producer\": \"acquire_source_identity\"},"
+    ]
+  },
+  {
+    "path": "forward\\hw_telemetry\\executions\\inspect_run.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib, json, os, sys, glob"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": [
+      "PERF_ROOT = os.path.join(REPO, \"forward\", \"perf_attribution\", \"records\")",
+      "HW_ROOT = os.path.join(REPO, \"forward\", \"hw_telemetry\", \"records\")"
+    ]
+  },
+  {
+    "path": "forward\\perf_attribution\\attribute_performance.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)"
+    ],
+    "imports": [
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import time",
+      "import uuid",
+      "from datetime import datetime, timezone",
+      "import cupy as cp",
+      "import cupy as cp",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation",
+      "import cupy as cp",
+      "import numpy as np",
+      "import sys",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation",
+      "import cupy as cp",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(RECORDS, exist_ok=True)",
+      "os.makedirs(RUN_DIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(profile_script)",
+      "g = {json.dumps(PINNED_CONFIG[\"grid\"])}",
+      "json.dump(ident, f, indent=2, default=str); f.write(\"\\n\")",
+      "ic = {json.dumps(PINNED_CONFIG[\"initial_condition\"])}",
+      "json.dump(report, f, indent=2, default=str); f.write(\"\\n\")"
+    ],
+    "heuristic_output_dirs": [
+      "RECORDS = os.path.join(OUTDIR, \"records\")",
+      "RUN_DIR = os.path.join(RECORDS, RUN_ID)",
+      "os.makedirs(RECORDS, exist_ok=True)"
+    ]
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import time",
+      "from datetime import datetime, timezone",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_final.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import time",
+      "from datetime import datetime, timezone",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_timed.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import time",
+      "from datetime import datetime, timezone",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_trimmed.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import time",
+      "from datetime import datetime, timezone",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_cuda_host_inversion.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run("
+    ],
+    "imports": [
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import time",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_longrun_residency_stability.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "from datetime import datetime, timezone",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_memory_lifecycle.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "from datetime import datetime, timezone",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_performance_attribution.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "out = subprocess.run("
+    ],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import subprocess",
+      "import time",
+      "from datetime import datetime, timezone",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_transfer_overhead.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import time",
+      "from datetime import datetime, timezone",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import total_energy_expectation"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUTDIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(\"\\n\")",
+      "print(json.dumps(out[\"agreement\"], indent=2, default=str))",
+      "print(json.dumps(out[\"transfer_analysis\"], indent=2, default=str))",
+      "json.dump(out, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\vortex_gate\\diagnose_covariance.py",
+    "type": "forward_producer",
+    "category": "forward",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import os",
+      "import sys",
+      "import hashlib",
+      "import numpy as np",
+      "import importlib.util"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT_DIR, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(sanitize(out), fh, indent=2)",
+      "fh.write(\"\\n\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "forward\\vortex_gate\\preflight_input_contract.py",
+    "type": "forward_producer",
+    "category": "forward",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import ast",
+      "import hashlib",
+      "import json",
+      "import os",
+      "import sys"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)"
+    ],
+    "write_calls": [
+      "print(json.dumps({c[\"id\"]: c[\"status\"] for c in checks}, indent=2))",
+      "json.dump(report, fh, indent=2)",
+      "fh.write(\"\\n\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\debug_vortex.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from scipy.ndimage import gaussian_filter",
+      "from quantumlab.core.grid import Grid2D",
+      "from quantumlab.core.wavefunction import WaveFunction2D",
+      "from quantumlab.observables import vortex_positions"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_01_strang_ordering.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from numpy.fft import fft, ifft, fft2, ifft2",
+      "from quantumlab.core.grid import Grid1D, Grid2D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_operator import ("
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_02_hermiticity.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from numpy.fft import fft, ifft",
+      "from quantumlab.core.grid import Grid1D, Grid2D",
+      "from quantumlab.core.spectral import k_squared",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.stationary.hamiltonian import apply_hamiltonian"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_03_normalization.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_04_fourier.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from numpy.fft import fft, ifft, fftfreq",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_05_potentials.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from the stationary eigensolver).",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.potentials import (",
+      "from quantumlab.stationary.eigensolver import eigenstates"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_06_time_dependent.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.base import Potential",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.potentials.time_dependent import (",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_07_convergence.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_08_energy_momentum.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.observables import (",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_09_vortex.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from scipy.ndimage import map_coordinates",
+      "from quantumlab.core.grid import Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction2D, WaveFunction3D",
+      "from quantumlab.observables import vortex_positions"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_10_absorber.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_11_cpu_gpu.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_12_resolution.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_13_performance.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "info[key] = subprocess.run(cmd, capture_output=True, text=True,",
+      "subprocess.run(['git', 'status', '--porcelain'], capture_output=True,"
+    ],
+    "imports": [
+      "import argparse",
+      "import datetime",
+      "import json",
+      "import platform",
+      "import subprocess",
+      "import sys",
+      "import time",
+      "from collections import Counter",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import scipy",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU, CUPY_AVAILABLE",
+      "import cupy",
+      "import cupy",
+      "import torch"
+    ],
+    "mkdir_calls": [
+      "out.parent.mkdir(exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(meta, f, indent=2)",
+      "json.dump(results, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_E_consumer_correctness.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer",
+      "from quantumlab.observables.expectation import (position_expectation, momentum_expectation,",
+      "from quantumlab.observables.current import vortex_positions",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import get_backend",
+      "from quantumlab.visualization.animation import WavePacketAnimator",
+      "from quantumlab.potentials.time_dependent import DipoleDrive"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "OUT.write(line + \"\\n\")",
+      "print(f\"\\n=== {t} ===\"); OUT.write(f\"\\n=== {t} ===\\n\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probes\\probe_L5_runtime.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([sys.executable, launcher], cwd=REPO,"
+    ],
+    "imports": [
+      "import os",
+      "import subprocess",
+      "import sys"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(os.path.dirname(CFG), exist_ok=True)"
+    ],
+    "write_calls": [
+      "open(launcher, \"w\", encoding=\"utf-8\").write(launcher_code)",
+      "open(CFG, \"w\", encoding=\"utf-8\").write(cfg)"
+    ],
+    "heuristic_output_dirs": [
+      "cfg = \"\"\"output_dir: output/evidence_L5"
+    ]
+  },
+  {
+    "path": "evidence\\build_relationship_graph.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import ast",
+      "import json",
+      "import sys",
+      "from collections import defaultdict",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [
+      "OUT.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "OUT.write_text(json.dumps(graph, indent=2), encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\compare_all_files_md.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "return subprocess.run("
+    ],
+    "imports": [
+      "import subprocess",
+      "import sys",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\make_evidence_index.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import os",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "out.write_text(json.dumps({\"audit\": \"quantum-simulation CPD\", \"date\": \"2026-11-20\","
+    ],
+    "heuristic_output_dirs": [
+      "records.sort(key=lambda r: r[\"path\"])"
+    ]
+  },
+  {
+    "path": "evidence\\query_graph.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "from collections import defaultdict",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_fix.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import io"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "open(p, \"w\", encoding=\"utf-8\").write(s)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_fix2.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import io"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "open(p, \"w\", encoding=\"utf-8\").write(s)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_gen.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "from collections import OrderedDict"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "open(path, \"w\", encoding=\"utf-8\").write(\"\\n\".join(out))",
+      "json.dump(dict(total=len(defs),"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_l5_launcher.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import yaml, quantumlab.runner as rn"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_probe.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "import quantumlab",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer",
+      "from quantumlab.core import spectral",
+      "from quantumlab.potentials import SoftCoulomb, HarmonicTrap",
+      "from quantumlab import strongfield as sf"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_prodtest.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_query.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json, sys"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_refs.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "from collections import defaultdict"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(out, open(AUD + \"/_refs.json\", \"w\", encoding=\"utf-8\"), indent=1)",
+      "fh.write(f\"SIG: {o['signature']}\\n\")",
+      "fh.write(f\"INT_CALLS ({len(o['int_calls'])}): \" +",
+      "fh.write(f\"IMPORTS ({len(o['imports'])}): \" +",
+      "fh.write(f\"EXT_OTHER ({len(o['ext_other'])}):\\n\")",
+      "fh.write(f\"  {f}:{ln}: {t}\\n\")",
+      "fh.write(f\"\\n## {o['qualname']}  [{o['module']}:{o['lineno']}] ({o['kind']})\\n\")",
+      "fh.write(f\"EXT_CALLS ({len(o['ext_calls'])}):\\n\")",
+      "fh.write(f\"INT_OTHER ({len(o['int_other'])}): \" +"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\_scan.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import ast",
+      "import json",
+      "import os",
+      "import sys"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(dict(defs=defs, refs=refs, imports=imports), open(OUT, \"w\", encoding=\"utf-8\"), indent=1)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\hw_evidence_harness.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import hashlib",
+      "import time",
+      "import os",
+      "from pathlib import Path",
+      "from typing import Any, Callable, Dict, List, Optional, Union",
+      "from dataclasses import dataclass, field, asdict",
+      "from datetime import datetime, timezone",
+      "from hw_measurement_contract import ("
+    ],
+    "mkdir_calls": [
+      "self.evidence_dir.mkdir(parents=True, exist_ok=True)",
+      "self.output_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(record.to_jsonl() + \"\\n\")",
+      "f.write(meta.to_json())",
+      "self.write_metadata_sidecar()"
+    ],
+    "heuristic_output_dirs": [
+      "def __init__(self, output_dir: Union[str, Path]):",
+      "self.output_dir = Path(output_dir)",
+      "self.output_dir.mkdir(parents=True, exist_ok=True)",
+      "self.evidence_dir = self.output_dir / \"evidence\"",
+      "self.meta_file = self.output_dir / \"evidence\" / \"hw_contract_records.meta.json\"",
+      "self.records_file = self.output_dir / \"evidence\" / \"hw_contract_records.jsonl\"",
+      "def create_evidence_harness(output_dir: Union[str, Path]) -> EvidenceHarness:"
+    ]
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\hw_measurement_contract.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "git_sha = subprocess.run(",
+      "git_branch = subprocess.run(",
+      "dirty = subprocess.run(",
+      "out = subprocess.run("
+    ],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import hashlib",
+      "import platform",
+      "import sys",
+      "import subprocess",
+      "import os",
+      "from dataclasses import dataclass, field, asdict",
+      "from datetime import datetime, timezone",
+      "from typing import Any, Optional, Dict, List, Union",
+      "from enum import Enum",
+      "from pathlib import Path",
+      "import cupy"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "\"cpu_time_std\": self.cpu_time_std.to_json(),",
+      "\"gpu_time_std\": self.gpu_time_std.to_json(),",
+      "\"speedup\": self.speedup.to_json(),",
+      "canonical = json.dumps(record_dict, sort_keys=True, separators=(\",\", \":\"))",
+      "\"cpu_time_mean\": self.cpu_time_mean.to_json(),",
+      "return json.dumps({",
+      "\"relative_error\": self.relative_error.to_json(),",
+      "\"gpu_time_mean\": self.gpu_time_mean.to_json(),"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\run_tests.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import os",
+      "import json",
+      "import tempfile",
+      "import shutil",
+      "from datetime import datetime",
+      "from hw_measurement_contract import (",
+      "from hw_evidence_harness import EvidenceHarness, MeasurementConfig"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "assert record.gpu_time_mean.to_json() == 0.005",
+      "assert mv_val.to_json() == 3.14",
+      "assert mv_missing.to_json() is None",
+      "assert mv_zero.to_json() == 0.0",
+      "jsonl = r1.to_jsonl()",
+      "assert record.cpu_time_mean.to_json() == 0.01"
+    ],
+    "heuristic_output_dirs": [
+      "meta_file = os.path.join(temp_dir, \"evidence\", \"hw_contract_records.meta.json\")",
+      "with open(os.path.join(temp_dir, \"evidence\", \"hw_contract_records.jsonl\")) as f:"
+    ]
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\test_hw_measurement_contract.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import tempfile",
+      "import os",
+      "from pathlib import Path",
+      "from typing import Dict, Any",
+      "import pytest",
+      "import sys",
+      "from hw_measurement_contract import (",
+      "from hw_evidence_harness import EvidenceHarness, MeasurementConfig",
+      "from datetime import datetime",
+      "from datetime import datetime",
+      "from datetime import datetime",
+      "from datetime import datetime",
+      "import shutil",
+      "import shutil",
+      "from datetime import datetime"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "assert mv.to_json() is None",
+      "assert mv.to_json() == 0.0",
+      "jsonl = record.to_jsonl()",
+      "assert mv.to_json() == 3.14"
+    ],
+    "heuristic_output_dirs": [
+      "meta_file = Path(self.temp_dir) / \"evidence\" / \"hw_contract_records.meta.json\"",
+      "records_file = Path(self.temp_dir) / \"evidence\" / \"hw_contract_records.jsonl\""
+    ]
+  },
+  {
+    "path": "nvidia_validation\\nvml_diagnostic.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import cupy",
+      "import pynvml"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain19_cuda_residency\\g0_domain19_probe.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_step_2d import SplitStep2DSolver",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import get_backend, cupy_available",
+      "import cupy",
+      "import cupyx.scipy.fft as cp_fft",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_step_2d import SplitStep2DSolver",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.potentials.base import Potential"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(output, f, indent=2)",
+      "print(f\"Device: {json.dumps(dev_info, indent=2)}\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain20_fft_performance\\domain20_fft_performance.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "import time",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import get_backend, cupy_available",
+      "import cupy",
+      "import cupyx.scipy.fft as cp_fft",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "import cupy"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(results, f, indent=2)",
+      "print(f\"Device: {json.dumps(dev_info, indent=2)}\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain21_precision_zero_floor\\domain21_precision_zero_floor.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "import time",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.current import vortex_positions",
+      "from quantumlab.observables.expectation import total_energy_expectation, position_expectation, momentum_expectation",
+      "from quantumlab.solvers.backends import get_backend, cupy_available",
+      "import cupy",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.current import vortex_positions",
+      "import traceback",
+      "import cupy"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(all_results, f, indent=2)",
+      "print(f\"Device: {json.dumps(dev_info, indent=2)}\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain22_memory_scaling\\domain22_memory_scaling.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "import time",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import cupy_available",
+      "import cupy",
+      "from cupy import get_default_memory_pool, get_default_pinned_memory_pool",
+      "import pynvml",
+      "import cupy"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(output, f, indent=2)",
+      "print(f\"\\nVRAM Baseline: {json.dumps(vram, indent=2)}\")",
+      "print(f\"Device: {json.dumps(dev_info, indent=2)}\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain23_power_thermal\\domain23_power_thermal.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "import time",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import cupy_available",
+      "import cupy",
+      "import pynvml",
+      "import traceback",
+      "import cupy"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(output, f, indent=2)",
+      "print(f\"Device: {json.dumps(dev_info, indent=2)}\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain24_architecture_comparison\\domain24_architecture_comparison.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import time",
+      "import platform",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import cupy_available, get_backend",
+      "import cupy",
+      "import numpy as np",
+      "import pynvml",
+      "import cupy",
+      "import numpy as np",
+      "import pynvml",
+      "import cupy"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(data, f, indent=2, default=lambda x: int(x) if isinstance(x, (np.integer, np.bool_)) else x.item() if hasattr(x, 'item') else str(x))",
+      "print(json.dumps(cupy_info, indent=2))",
+      "print(json.dumps(occ, indent=2))",
+      "print(json.dumps(bw, indent=2))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain27_zero_floor\\generate_validation_artifacts.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import json",
+      "import numpy as np",
+      "import imageio",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "import traceback"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "f.write(f\"\"\"<!DOCTYPE html>",
+      "f.write(f'<div class=\"artifact\"><a href=\"{rel}\">'",
+      "f.write(\"</body></html>\\n\")",
+      "f.write('</div>\\n')",
+      "f.write(f'<div class=\"test-card\"><h2>{test_name}</h2>')"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain27_zero_floor\\physics_integration.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "import imageio",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "import cupy",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import get_backend, cupy_available",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D",
+      "from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.observables.current import vortex_positions",
+      "from quantumlab.observables.expectation import (position_expectation,",
+      "import cupy",
+      "import traceback"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(test_dir, exist_ok=True)",
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(all_results, f, indent=2, default=str)",
+      "fig.savefig(path, dpi=150, bbox_inches='tight')"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "nvidia_validation\\domain27_zero_floor\\zero_floor_classification.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "import time",
+      "from pathlib import Path",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import get_backend, cupy_available",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.observables.current import vortex_positions",
+      "from quantumlab.observables.expectation import total_energy_expectation, position_expectation",
+      "import cupy",
+      "import traceback",
+      "import cupy"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(all_results, f, indent=2)",
+      "print(f\"Device: {json.dumps(dev_info, indent=2)}\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\g9l_measurement.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import time",
+      "import json",
+      "import statistics",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "import cupy as cp",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "import inspect",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver"
+    ],
+    "mkdir_calls": [
+      "OUT_DIR.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(results, f, indent=2)",
+      "f.write(json.dumps(sample) + \"\\n\")",
+      "print(f\"  [{r.get('gate', '?')}] {json.dumps(r)[:120]}...\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\gpu_split_operator.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import argparse",
+      "import sys",
+      "import time",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import cupy_available"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\perf_comparison.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "info[key] = subprocess.run(cmd, capture_output=True, text=True,",
+      "subprocess.run(['git', 'status', '--porcelain'], capture_output=True,"
+    ],
+    "imports": [
+      "import argparse",
+      "import datetime",
+      "import json",
+      "import platform",
+      "import subprocess",
+      "import sys",
+      "import time",
+      "from collections import Counter",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import scipy",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU, CUPY_AVAILABLE",
+      "import cupy",
+      "import cupy"
+    ],
+    "mkdir_calls": [
+      "out.parent.mkdir(exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(meta, f, indent=2)",
+      "json.dump(results, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\reconciliation_env_probe.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "res = subprocess.run([sys.executable, \"-m\", \"pip\", \"list\", \"--format=json\"], capture_output=True, text=True)"
+    ],
+    "imports": [
+      "import sys",
+      "import os",
+      "import site",
+      "import json",
+      "import hashlib",
+      "import subprocess",
+      "import cupy as cp",
+      "from cuda.pathfinder import load_nvidia_dynamic_lib"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(info, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\validation_suite.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import platform",
+      "import sys",
+      "import time",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials import (HarmonicTrap, DipoleDrive, CustomPotential, GaussianBarrier, SoftCoulomb,",
+      "from quantumlab.core.absorbing_boundary import AbsorbingBoundaryLayer",
+      "from quantumlab import strongfield as sf",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.stationary import eigenstates, ground_state",
+      "from quantumlab.observables import (",
+      "from scipy.signal import find_peaks",
+      "from quantumlab.solvers.multicomponent import CoupledGPESolver",
+      "from quantumlab.stationary import coupled_ground_state",
+      "from quantumlab.stationary import ground_state_pcg"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "Path(path).write_text('\\n'.join(lines), encoding='utf-8')"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\priority2\\p2_profiling_harness.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "res = subprocess.run(cmd, capture_output=True, text=True, timeout=5)"
+    ],
+    "imports": [
+      "import argparse",
+      "import csv",
+      "import datetime",
+      "import importlib.metadata",
+      "import io",
+      "import json",
+      "import os",
+      "import site",
+      "import statistics",
+      "import subprocess",
+      "import sys",
+      "import threading",
+      "import time",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import cupy as cp",
+      "import cupyx.scipy.fft as cp_fft",
+      "import quantumlab",
+      "from quantumlab.solvers.backends import cupy_available, get_backend",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "(out_dir / f\"{args.epoch_label}_verify.json\").write_text(json.dumps(env_meta, indent=2), encoding=\"utf-8\")",
+      "out_file.write_text(json.dumps(result, indent=2), encoding=\"utf-8\")",
+      "print(\"Verification PASS:\", json.dumps(env_meta, indent=2))"
+    ],
+    "heuristic_output_dirs": [
+      "out_dir = Path(args.output_dir)"
+    ]
+  },
+  {
+    "path": "benchmarks\\priority2\\clock_state\\run_experiment_c.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run(["
+    ],
+    "imports": [
+      "import json",
+      "import sys",
+      "import time",
+      "import os",
+      "import random",
+      "import subprocess",
+      "import threading",
+      "from pathlib import Path",
+      "from datetime import datetime, timezone",
+      "from collections import defaultdict",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.observables.expectation import position_expectation",
+      "import psutil",
+      "import platform",
+      "import wmi",
+      "import csv"
+    ],
+    "mkdir_calls": [
+      "output_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "writer.writerows(rows)",
+      "json.dump(env_meta, f, indent=2)",
+      "json.dump(manifest, f, indent=2)",
+      "f.write(json.dumps({",
+      "writer = csv.writer(f)",
+      "json.dump(analysis, f, indent=2)",
+      "json.dump(all_randomization, f, indent=2)",
+      "writer.writerow(["
+    ],
+    "heuristic_output_dirs": [
+      "output_dir = Path(__file__).parent",
+      "with open(output_dir / \"statistical_analysis.json\", \"w\") as f:",
+      "output_dir.mkdir(parents=True, exist_ok=True)",
+      "with open(output_dir / \"telemetry.csv\", \"r\") as f:",
+      "with open(output_dir / \"randomized_trial_order.json\", \"w\") as f:",
+      "with open(output_dir / \"environment_metadata.json\", \"w\") as f:",
+      "with open(output_dir / \"telemetry.csv\", \"w\", newline=\"\") as f:",
+      "with open(output_dir / \"workload_manifest.json\", \"w\") as f:",
+      "with open(output_dir / \"raw_samples.jsonl\", \"w\") as f:"
+    ]
+  },
+  {
+    "path": "benchmarks\\priority2\\cpu_gpu_crossover\\run_experiment_b.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import sys",
+      "import time",
+      "import os",
+      "import random",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.observables.expectation import total_energy_expectation, position_expectation"
+    ],
+    "mkdir_calls": [
+      "output_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(manifest, f, indent=2)",
+      "f.write(json.dumps(s) + \"\\n\")",
+      "json.dump(analysis, f, indent=2)",
+      "json.dump(correctness_results, f, indent=2)"
+    ],
+    "heuristic_output_dirs": [
+      "output_dir = Path(__file__).parent",
+      "with open(output_dir / \"statistical_analysis.json\", \"w\") as f:",
+      "output_dir.mkdir(parents=True, exist_ok=True)",
+      "with open(output_dir / \"correctness_results.json\", \"w\") as f:",
+      "with open(output_dir / \"workload_manifest.json\", \"w\") as f:",
+      "with open(output_dir / \"raw_samples.jsonl\", \"w\") as f:"
+    ]
+  },
+  {
+    "path": "benchmarks\\priority2\\warmup_characterization\\run_experiment_a.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import sys",
+      "import time",
+      "import os",
+      "import cupy as cp",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "import cupy",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials import Gaussian3DBarrier"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(os.path.dirname(output_path), exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(results, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\priority3\\p3_collect_postinstall.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "subprocess.check_output([sys.executable, \"-m\", \"pip\", \"list\", \"--format=json\"], text=True)",
+      "freeze = subprocess.check_output(",
+      "pip_check = subprocess.run([sys.executable, \"-m\", \"pip\", \"check\"], capture_output=True, text=True)"
+    ],
+    "imports": [
+      "import importlib.metadata",
+      "import json",
+      "import pathlib",
+      "import site",
+      "import subprocess",
+      "import sys"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "out_path.write_text(json.dumps(data, indent=2), encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "benchmarks\\priority3\\p3_probe.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import importlib.metadata",
+      "import importlib.util",
+      "import json",
+      "import os",
+      "import site",
+      "import sys",
+      "import traceback",
+      "from pathlib import Path",
+      "import quantumlab",
+      "import cupy as cp",
+      "from cuda.pathfinder import load_nvidia_dynamic_lib",
+      "import cupy as cp",
+      "import cupy as cp",
+      "import cupy as cp",
+      "import cupyx.scipy.fft as cp_fft",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.backends import cupy_available, get_backend",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "import numpy as np"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "out_path.write_text(json.dumps(report, indent=2), encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\convergence_def002.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import numpy as np",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_step_2d import SplitStep2DSolver",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps(output, indent=2))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_20261215_gpu_env_diagnostic.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [
+      "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/evidence/diagnostic_runs"
+    ],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)"
+    ],
+    "imports": [
+      "import json",
+      "import sys",
+      "import os",
+      "import subprocess",
+      "import platform",
+      "import time",
+      "import hashlib",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "import psutil",
+      "import numpy as np",
+      "import cupy as cp",
+      "import pynvml",
+      "import cupy as cp",
+      "import numpy as np",
+      "import time"
+    ],
+    "mkdir_calls": [
+      "out_dir.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dump(summary, f, indent=2)",
+      "json.dump(evidence, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_acceptance_all_gates.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=1800)"
+    ],
+    "imports": [
+      "import os, subprocess, sys"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_def002_cpu_conv2.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "import sys",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.solvers import split_step_1d, split_step_2d, split_step_3d",
+      "from quantumlab.potentials.traps import HarmonicTrap"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_def002_cpu_convergence.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "import sys",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.solvers import split_step_1d, split_step_2d, split_step_3d",
+      "from quantumlab.potentials.traps import HarmonicTrap"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_def002_gpu_test.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import subprocess",
+      "import cupy  # noqa: F401",
+      "import cupy.cuda.runtime",
+      "import cupy as cp  # noqa: E402",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.potentials.traps import HarmonicTrap"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_deps_check.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import importlib"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_gate2_probe.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([venv, '-c', code], capture_output=True, text=True, timeout=120, cwd=AUD)"
+    ],
+    "imports": [
+      "import os, subprocess"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_gate2_probe2.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([venv, '-c', code], capture_output=True, text=True, timeout=120, cwd=AUD)"
+    ],
+    "imports": [
+      "import os, subprocess"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_gate8_run.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run(cmd, cwd=AUDIT, capture_output=True, text=True, timeout=1200)"
+    ],
+    "imports": [
+      "import os, subprocess, sys"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_pillow_diag.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([venv, \"-c\", CODE], capture_output=True, text=True,"
+    ],
+    "imports": [
+      "import _imaging.  Runs with inherited PYTHONPATH removed.",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "from io import BytesIO",
+      "import sys, os",
+      "import PIL",
+      "from PIL import Image, _imaging"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "Image.new(\"RGB\", (64, 64), (255, 0, 0)).save(buffer, format=\"PNG\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_pillow_probe.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os, sys"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_pillow_probe2.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os, sys",
+      "import PIL",
+      "import _imaging"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "provenance_audit\\build_unified_manifest.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json, os, hashlib",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dumps({",
+      "print(f\"Size: {len(json.dumps(loaded))} bytes\")",
+      "json.dump(unified_manifest, f, indent=2, default=str)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "provenance_audit\\phase1_final.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run(env_cmd, capture_output=True, text=True, timeout=30)"
+    ],
+    "imports": [
+      "import os, sys, json, shutil, subprocess",
+      "from dataclasses import dataclass, field",
+      "from typing import Any, Callable, Dict, List, Mapping, Optional, Literal",
+      "from datetime import datetime, timezone",
+      "from collections import Counter",
+      "from phase1_registry import CANONICAL_REGISTRY, EnvVarObservation",
+      "import shutil",
+      "from datetime import datetime, timezone",
+      "from collections import Counter",
+      "import os, sys, json, shutil, subprocess",
+      "import shutil",
+      "from collections import Counter",
+      "from datetime import datetime, timezone",
+      "from collections import Counter",
+      "import os, sys, json, shutil, subprocess",
+      "from phase1_registry import CANONICAL_REGISTRY, EnvVarObservation",
+      "from collections import Counter",
+      "from datetime import datetime, timezone",
+      "import shutil",
+      "from collections import Counter",
+      "from datetime import datetime, timezone",
+      "from collections import Counter",
+      "import os, sys, json, shutil, subprocess",
+      "from phase1_registry import CANONICAL_REGISTRY, EnvVarObservation",
+      "from collections import Counter",
+      "from datetime import datetime, timezone",
+      "import shutil",
+      "from collections import Counter"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(results, f, indent=2)",
+      "env_cmd = [python_exe, \"-c\", \"import os, json; print(json.dumps(dict(os.environ)))\"]"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "provenance_audit\\phase1_observe.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run([\"cmd\", \"/c\", env_cmd], capture_output=True, text=True, timeout=30)"
+    ],
+    "imports": [
+      "from __future__ import annotations",
+      "import os",
+      "import sys",
+      "import json",
+      "import shutil",
+      "from dataclasses import dataclass, field",
+      "from typing import Any, Callable, Dict, List, Optional, Literal",
+      "from datetime import datetime, timezone",
+      "from pathlib import Path",
+      "from phase1_registry import CANONICAL_REGISTRY, EnvVarObservation, ObservationState",
+      "from datetime import datetime, timezone",
+      "from phase1_registry import CANONICAL_REGISTRY",
+      "from collections import Counter",
+      "import subprocess"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "env_cmd = f'\"{python_exe}\" -c \"import os, json; print(json.dumps(dict(os.environ)))\"'",
+      "json.dump(audit, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "provenance_audit\\phase1_observe_fixed.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run([\"cmd\", \"/c\", env_cmd], capture_output=True, text=True, timeout=30)"
+    ],
+    "imports": [
+      "import os, sys, json, shutil, subprocess",
+      "from dataclasses import dataclass, field",
+      "from typing import Any, Callable, Dict, List, Mapping, Optional, Literal",
+      "from datetime import datetime, timezone",
+      "from collections import Counter",
+      "from phase1_registry import CANONICAL_REGISTRY, EnvVarObservation",
+      "from datetime import datetime, timezone",
+      "from collections import Counter",
+      "import os, sys, json, shutil, subprocess",
+      "from datetime import datetime, timezone",
+      "from collections import Counter",
+      "import os, sys, json, shutil, subprocess"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "env_cmd = f'\"{python_exe}\" -c \"import os, json; print(json.dumps(dict(os.environ)))\"'",
+      "json.dump(output, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "provenance_audit\\phase1_registry.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import os",
+      "import sys",
+      "import shutil",
+      "import json",
+      "from dataclasses import dataclass, field",
+      "from typing import Any, Callable, Dict, List, Mapping, Optional, Literal",
+      "from datetime import datetime, timezone",
+      "from collections import Counter"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "check_path.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_build_citation_index_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from disk. Nothing is hand-typed from the research narrative.",
+      "import hashlib",
+      "import json",
+      "from pathlib import Path",
+      "import pymupdf"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "OUT_MD.write_text(\"\\n\".join(lines), encoding=\"utf-8\")",
+      "OUT_JSON.write_text(json.dumps(out, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_chain_index_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(out, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_domain27_index_repair_verify_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import importlib.util",
+      "import os",
+      "import re",
+      "import sys",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_independent_recomputation.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from first principles. This script independently calculates the values",
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import cupy_available",
+      "from quantumlab.core.grid import Grid1D, Grid2D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.observables.expectation import (",
+      "from quantumlab.observables.current import vortex_positions",
+      "import cupy as cp",
+      "import cupy as cp"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(results, f, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_legacy_td_probe_2026-11-21.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import os",
+      "import sys",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction3D",
+      "from quantumlab.potentials.time_dependent import DipoleDrive",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(results, fh, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_legacy_td_verdict_2026-11-21.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import sys",
+      "import numpy as np",
+      "from scipy.fft import fft, ifft",
+      "from quantumlab.core.grid import Grid1D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction3D",
+      "from quantumlab.potentials.time_dependent import DipoleDrive",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "json.dump(results, fh, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_phase35_environment_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "proc = subprocess.run("
+    ],
+    "imports": [
+      "import argparse",
+      "import json",
+      "import subprocess",
+      "import sys",
+      "import traceback",
+      "from pathlib import Path",
+      "import sys, json, os",
+      "import importlib, json",
+      "import json",
+      "from PIL import Image",
+      "import io",
+      "import cupy, json",
+      "import cupy",
+      "import numpy as np",
+      "import json",
+      "from cupy.cuda import nvrtc",
+      "from cupy.cuda import nvrtc",
+      "import subprocess",
+      "import cupy as cp",
+      "import numpy as np"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "img.save(buffer, format=\"PNG\")",
+      "json.dump(results, f, indent=2, default=str)",
+      "print(json.dumps(result))",
+      "print(json.dumps(out))",
+      "print(json.dumps(info))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_pks_capture_pilot_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([\"curl\", \"-sSL\", \"--max-time\", \"90\", \"-A\", UA,"
+    ],
+    "imports": [
+      "import csv",
+      "import hashlib",
+      "import json",
+      "import subprocess",
+      "import time",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [
+      "BODIES.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "json.dumps({\"criterion\": [\"longitudinal continuity\", \"peak-year coverage\",",
+      "json.dumps({\"retrieved\": RETRIEVED, \"replay_modifier\": \"id_ (raw archived response)\",",
+      "w.writeheader()",
+      "raw.write_bytes(data)",
+      "w.writerows(log)",
+      "(IDX / \"pks_sampling_frame.json\").write_text(",
+      "(IDX / \"pks_capture_content_index.json\").write_text("
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_pks_equation_audit_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "from pathlib import Path",
+      "import hashlib"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "(IDX / \"pks_equation_audit.json\").write_text(json.dumps(audit, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "print(f\"        {json.dumps(c['result'])[:150]}\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_pks_research_index_builder_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import csv",
+      "import hashlib",
+      "import json",
+      "import re",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [
+      "OUT.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "w.writerows(rows)",
+      "(OUT / \"pks_source_provenance.json\").write_text(json.dumps(prov, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "(OUT / \"pks_equation_inventory.json\").write_text(json.dumps(eq, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "w.writerow([\"capture_timestamp\", \"year\", \"month\", \"original_url\",",
+      "w.writerow([\"claim_id\", \"claim\", \"classification\", \"source\", \"evidence_note\", \"status\"])",
+      "(OUT / \"pks_geometry_inventory.json\").write_text(json.dumps(geo, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "w = csv.writer(fh)",
+      "w.writerow([ts, ts[:4], ts[4:6], original, wayback_url(ts, original),"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_pks_temporal_diff_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import csv",
+      "import hashlib",
+      "import html as htmllib",
+      "import json",
+      "import re",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [
+      "DIFF_DIR.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "w.writerows(rows)",
+      "w.writeheader()",
+      "(IDX / \"pks_temporal_content_diffs.json\").write_text(",
+      "json.dumps({\"outcomes\": outcomes, \"urls\": diffs}, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "(DIFF_DIR / fn).write_text(\"\\n\".join(lines) + \"\\n\", encoding=\"utf-8\")",
+      "(IDX / \"pks_reconstruction_report.md\").write_text(\"\\n\".join(rpt) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_quantum_3d_assets.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from matplotlib.colors import hsv_to_rgb",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.visualization.volume_3d import extract_isosurface",
+      "from scipy.ndimage import map_coordinates",
+      "from quantumlab.observables.current import vortex_positions"
+    ],
+    "mkdir_calls": [
+      "OUT.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "path.write_text(\"\\n\".join(lines) + \"\\n\", encoding=\"utf-8\")",
+      "mpath.write_text(json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_quantum_3d_asset_suite.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from matplotlib.colors import hsv_to_rgb",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.visualization.volume_3d import extract_isosurface, IsosurfaceRenderer",
+      "from scipy.ndimage import map_coordinates",
+      "import imageio.v2 as imageio",
+      "import cupy  # noqa: F401"
+    ],
+    "mkdir_calls": [
+      "case_dir.mkdir(parents=True, exist_ok=True)",
+      "OUT.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "p.write_text(json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "renderer.save(frames[k], p, t=k, title=f\"{tag}  step {k}\", dpi=110)",
+      "path.write_text(\"\\n\".join(L) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_retrieve_primary_references_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([\"curl\", \"-sS\", \"-L\", \"--max-time\", \"180\","
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import subprocess",
+      "import sys",
+      "from pathlib import Path",
+      "import pymupdf"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_stage1_test_consumer_contract.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D, Grid3D              # noqa: E402",
+      "from quantumlab.potentials.base import Potential             # noqa: E402",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver  # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_stage1_test_cpd_p0_1.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D                     # noqa: E402",
+      "from quantumlab.potentials.wells import (                   # noqa: E402",
+      "from quantumlab.potentials.periodic import CrystalPotential  # noqa: E402",
+      "from quantumlab.potentials.disorder import RandomDisorder    # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_stage1_test_cpd_v1.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid2D                     # noqa: E402",
+      "from quantumlab.core.wavefunction import WaveFunction2D     # noqa: E402",
+      "from quantumlab.observables.current import vortex_positions  # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_stage1_test_cpd_v1_gpu.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid2D, Grid3D                # noqa: E402",
+      "from quantumlab.core.wavefunction import WaveFunction2D, WaveFunction3D  # noqa: E402",
+      "from quantumlab.observables.current import vortex_positions     # noqa: E402",
+      "from quantumlab.potentials.base import Potential                # noqa: E402",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU, CUPY_AVAILABLE  # noqa: E402",
+      "import cupy as cp"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_v1_acceptance_predicate_audit.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_v1_b_phase_defect_verification.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid2D                       # noqa: E402",
+      "from quantumlab.core.wavefunction import WaveFunction2D       # noqa: E402",
+      "from quantumlab.observables.current import vortex_positions    # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_v1_closure_gate.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid2D                       # noqa: E402",
+      "from quantumlab.core.wavefunction import WaveFunction2D       # noqa: E402",
+      "from quantumlab.observables.current import vortex_positions    # noqa: E402"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_v1_evaluator_contract.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid2D",
+      "from quantumlab.core.wavefunction import WaveFunction2D",
+      "from quantumlab.observables.current import vortex_positions",
+      "from cpd_stage1_test_cpd_v1 import contour_winding as boundary_winding   # estimator C",
+      "from cpd_stage1_test_cpd_v1 import bilinear                              # shared sampler",
+      "from cpd_v1_b_phase_defect_verification import (                       # estimators B, D, E",
+      "import json"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps(conformance_report(_wf, [(1.0, 0.0, +1), (-1.0, 0.0, -1)]),"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_v1_field_adversarial_tests.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid2D",
+      "from quantumlab.core.wavefunction import WaveFunction2D",
+      "from quantumlab.observables.current import vortex_positions",
+      "from cpd_v1_evaluator_contract import (",
+      "from cpd_v1_b_phase_defect_verification import method_D  # estimator D: zero localization",
+      "import cupy  # noqa: F401"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_core_finder_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps({\"vortex_core_density_at_origin\": vortex_core_density,"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_d3_acceptance_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(\"criteria fixed before the run:\", json.dumps(acc))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_d3_acceptance_v4_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import sys",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(out, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_v2_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(sanitize(out), indent=2, allow_nan=False) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_v3_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from the missing core.",
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(sanitize(out), indent=2, allow_nan=False) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_v4_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(sanitize(out), indent=2, allow_nan=False) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_detector_v2_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(out, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_detector_v3_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(out, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_diagnostics_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "import imageio.v2 as imageio",
+      "from matplotlib.colors import hsv_to_rgb",
+      "from quantumlab.visualization.volume_3d import extract_isosurface, IsosurfaceRenderer",
+      "from scipy.ndimage import map_coordinates"
+    ],
+    "mkdir_calls": [
+      "case.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "p.write_text(json.dumps(out, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "renderer.save(psi_k, p, t=k, title=f\"vortex line, global thresholds, step {k}\", dpi=110)",
+      "path.write_text(\"\\n\".join(L) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_domain_experiment_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import importlib.util",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(rev4.sanitize(out), indent=2, allow_nan=False) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_gate1_d3_convergence_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(out, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_gate_derivation_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from the Gauss-Newton parameter covariance  sigma^2 (J^T J)^-1.",
+      "import hashlib",
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import importlib.util",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(sanitize(out), indent=2, allow_nan=False) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_origin_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np, math, sys",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "cpd_vortex_regularized_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "p.write_text(json.dumps(out, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "inspect_dipole.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import cupy as cp",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.potentials.time_dependent import DipoleDrive"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "p3_cu12_runtime_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import cupy",
+      "import cupy.cuda.runtime as rt",
+      "import ctypes",
+      "from cupy.cuda import nvidia_nvcc as nvcc",
+      "import cupy as cp"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "p3_probe_cuda.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import site",
+      "import subprocess",
+      "from cupy.cuda import nvrtc",
+      "import nvidia.cuda_nvrtc",
+      "import cupy as cp",
+      "import cupy as cp"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probe_cuda.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from quantumlab.solvers.environment import probe_site_cuda_assets",
+      "import json"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps(result, indent=2))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "probe_def002.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.core.grid import Grid1D, Grid3D",
+      "from quantumlab.potentials.periodic import CrystalPotential"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "run_verify_dipole.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import os"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "testbench_interlock.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import hashlib",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.core.wavefunction import WaveFunction1D",
+      "from quantumlab.solvers import SplitStep1DSolver",
+      "from quantumlab.potentials import GaussianBarrier",
+      "from quantumlab.observables import ("
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "test_gpu.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from quantumlab.solvers.backends import get_backend, cupy_available, detect_backends"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "test_runner_fix.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import numpy as np",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import get_backend, cupy_available",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.potentials import oscillator as osc"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "test_solver.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from quantumlab.solvers.backends import get_backend",
+      "from quantumlab.solvers.base import Solver",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.potentials import oscillator as osc"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "test_solver2.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "import numpy as np",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.solvers.backends import get_backend, cupy_available",
+      "from quantumlab.core.grid import Grid1D",
+      "from quantumlab.potentials import oscillator as osc"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "tmp_circulation_map.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from cpd_v1_evaluator_contract import state_from_cores",
+      "from scipy.ndimage import gaussian_filter",
+      "import numpy as np"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "tmp_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import sys",
+      "from cpd_v1_evaluator_contract import state_from_cores, vortex_positions"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "validation_ext_generator.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import os",
+      "import sys",
+      "import json",
+      "import numpy as np",
+      "from pathlib import Path",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.solvers.split_step_2d import SplitStep2DSolver",
+      "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.observables.expectation import (",
+      "from quantumlab.observables.current import vortex_positions, probability_current",
+      "from quantumlab.visualization.plots_1d import plot_wavefunction_1d",
+      "from quantumlab.visualization.plots_2d import plot_density_2d",
+      "import matplotlib",
+      "import matplotlib.pyplot as plt",
+      "from quantumlab.potentials.base import Potential",
+      "from quantumlab.potentials.base import Potential",
+      "from quantumlab.visualization.plots_1d import plot_wavefunction_1d",
+      "from quantumlab.potentials.base import Potential",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.potentials.oscillator import HarmonicOscillator",
+      "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+      "from quantumlab.observables.expectation import position_expectation, total_energy_expectation",
+      "import traceback"
+    ],
+    "mkdir_calls": [
+      "os.makedirs(OUT, exist_ok=True)"
+    ],
+    "write_calls": [
+      "plt.savefig(fname1, dpi=300); plt.close()",
+      "plt.savefig(fname5, dpi=300); plt.close()",
+      "plt.savefig(fname2, dpi=300); plt.close()",
+      "json.dump({",
+      "plt.savefig(fname3, dpi=300); plt.close()"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "verify_def002.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.potentials.time_dependent import DipoleDrive",
+      "from quantumlab.potentials import HarmonicOscillator",
+      "from quantumlab.core.wavefunction import WaveFunction3D"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "verify_time_contract.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import numpy as np",
+      "import cupy as cp",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.potentials.time_dependent import DipoleDrive",
+      "from quantumlab.potentials import HarmonicOscillator",
+      "from quantumlab.core.wavefunction import WaveFunction3D"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "tests\\hardware_baseline.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "result = subprocess.run([",
+      "result = subprocess.run("
+    ],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import subprocess",
+      "import sys",
+      "import platform",
+      "import os",
+      "import time",
+      "import socket",
+      "import hashlib",
+      "from pathlib import Path",
+      "from datetime import datetime, timezone",
+      "from typing import Any, Dict, List, Optional, Tuple, Union",
+      "from dataclasses import dataclass, field, asdict",
+      "from enum import Enum",
+      "from typing import Callable",
+      "import cupy",
+      "import psutil",
+      "import os",
+      "import importlib.metadata as im",
+      "import cupy",
+      "import psutil",
+      "import ctypes",
+      "import cupy as cp",
+      "import numpy as np",
+      "import argparse"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "out = json.dumps(snap, indent=2 if args.pretty else None, ensure_ascii=False, default=str)",
+      "json_val = tc.to_json()",
+      "Path(args.output).write_text(out, encoding=\"utf-8\")",
+      "out = json.dumps(results, indent=2 if args.pretty else None)",
+      "'value': self.value.to_json() if isinstance(self.value, NA) else self.value,",
+      "snap[\"git\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in git_result.readings}",
+      "snap[name] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in result.readings}",
+      "out = json.dumps(suspicious, indent=2 if args.pretty else None)",
+      "snap[\"latency_network\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value)",
+      "snap[\"gpu\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in cupy_result.readings}",
+      "snap[\"latency_gpu_transfer\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value)",
+      "snap[\"gpu_detailed\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in nvidia_smi_result.readings}"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "tests\\test_verify_reacq_pair.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "proc = subprocess.run("
+    ],
+    "imports": [
+      "import builtins",
+      "import ctypes",
+      "import hashlib",
+      "import importlib.util",
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import tempfile",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [
+      "pair_dir.mkdir()",
+      "links.mkdir()",
+      "incoming.mkdir()",
+      "target.mkdir()",
+      "(root / \"empty\").mkdir()",
+      "real.mkdir()",
+      "store.mkdir()"
+    ],
+    "write_calls": [
+      "path.write_bytes(b\"\")",
+      "sidecar_path.write_text(text + \"\\n\", encoding=\"utf-8\")",
+      "sidecar_path.write_text(sidecar_raw, encoding=\"utf-8\")",
+      "path.with_suffix(\".manifest.json\").write_bytes(b\"\\xff\\xfe{}\")",
+      "text = json.dumps(sidecar, indent=2)",
+      "sidecar_raw = json.dumps(sidecar, indent=2) + \"\\n\"",
+      "path.with_suffix(\".manifest.json\").write_text(\"[]\\n\", encoding=\"utf-8\")",
+      "f'  \"producer\": {json.dumps(producer_block(run_id), indent=4)},\\n'",
+      "path.with_suffix(\".manifest.json\").write_bytes(b\"\")",
+      "handle.write(b\" \")",
+      "sidecar_path.write_bytes(sidecar_path.read_bytes()[:20])",
+      "artifact_raw = json.dumps(artifact, indent=2) + \"\\n\"",
+      "artifact_path.write_text(json.dumps(artifact, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "(target / \"notes.txt\").write_text(\"not json\\n\", encoding=\"utf-8\")",
+      "sidecar_path.write_text(json.dumps(sidecar, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "tests\\test_verify_reacq_pair_adversarial.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "proc = subprocess.run([sys.executable, str(VERIFIER), str(target)],",
+      "proc = subprocess.run("
+    ],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import tempfile",
+      "from pathlib import Path"
+    ],
+    "mkdir_calls": [
+      "pair_dir.mkdir()",
+      "(root / \"ambiguous\").mkdir()"
+    ],
+    "write_calls": [
+      "path.with_suffix(\".manifest.json\").write_text(\"[]\\n\", encoding=\"utf-8\")",
+      "path.write_bytes(b\"\\xff\\xfe{}\")",
+      "path.write_text('{\"run_id\": ', encoding=\"utf-8\")",
+      "same = code_abs == code_rel == 0 and json.dumps(payload_abs, sort_keys=True) == json.dumps(payload_rel, sort_keys=True)",
+      "same = code1 == code2 == 0 and json.dumps(payload1, sort_keys=True) == json.dumps(payload2, sort_keys=True)",
+      "path.write_text(\"\", encoding=\"utf-8\")",
+      "sidecar_path.write_text(json.dumps(sidecar, indent=2) + \"\\n\", encoding=\"utf-8\")",
+      "path.write_text(\"[]\\n\", encoding=\"utf-8\")",
+      "sidecar_path.write_text('{\"schema\": ', encoding=\"utf-8\")",
+      "truncated.with_suffix(\".manifest.json\").write_text(\"{bad\", encoding=\"utf-8\")",
+      "path.write_text(json.dumps(artifact, indent=2) + \"\\n\", encoding=\"utf-8\")"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "tests\\workspace_tests.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [
+      "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/evidence/phase37_numerical_lineage",
+      "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/evidence/phase38_visualization_attribution",
+      "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/forward/d273/records",
+      "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/evidence/phase39_historical_geometry/A_vortex_line"
+    ],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import sys",
+      "import tempfile",
+      "import time",
+      "import traceback",
+      "from pathlib import Path",
+      "from typing import Any, Dict, List, Optional",
+      "from dataclasses import dataclass, field, asdict",
+      "from datetime import datetime, timezone",
+      "from enum import Enum",
+      "from hardware_baseline import (",
+      "from hardware_baseline import run_cmd",
+      "from hardware_baseline import run_cmd",
+      "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+      "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+      "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+      "from quantumlab.potentials import HarmonicTrap, GaussianBarrier",
+      "from hardware_baseline import run_cmd",
+      "import argparse"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "summary_path.write_text(json.dumps(summary, indent=2))",
+      "runner.save_report_fallback(args.output, args.allow_non_pass)",
+      "Path(output_path).write_text(json.dumps(report, indent=2))",
+      "runner6.save_report_fallback(str(fallback_path))",
+      "runner7.save_report(str(partial_path))",
+      "print(json.dumps(report, indent=2 if args.pretty else None))",
+      "runner5.save_report(Path(tmp) / \"missing\" / \"report.json\")",
+      "runner.save_report(args.output, args.allow_non_pass)",
+      "runner7.save_report(str(allow_path), allow_non_pass=True)"
+    ],
+    "heuristic_output_dirs": [
+      "records_dir = Path(\"C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/forward/d273/records\")",
+      "missing = [f for f in expected if not (records_dir / f).exists()]"
+    ]
+  },
+  {
+    "path": "B1_tf_profile\\benchmark_01_tf_profile.py",
+    "type": "specialized_producer",
+    "category": "B1_tf_profile",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import math",
+      "import sys",
+      "import json",
+      "from pathlib import Path",
+      "import numpy as np",
+      "from quantumlab.core.grid import Grid3D                      # noqa: E402",
+      "from quantumlab.potentials.traps import HarmonicTrap          # noqa: E402",
+      "from quantumlab.stationary import ground_state                # noqa: E402"
+    ],
+    "mkdir_calls": [
+      "out.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "out.write_text(json.dumps({\"benchmark\": \"B1_tf_profile\","
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "literature_gpe_benchmarks\\benchmark_01_tf_profile.py",
+    "type": "specialized_producer",
+    "category": "literature_gpe_benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "import hashlib",
+      "import json",
+      "import math",
+      "import sys",
+      "from pathlib import Path",
+      "import numpy as np",
+      "import quantumlab",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.potentials.traps import HarmonicTrap",
+      "from quantumlab.stationary import ground_state"
+    ],
+    "mkdir_calls": [
+      "out.parent.mkdir(parents=True, exist_ok=True)"
+    ],
+    "write_calls": [
+      "out.write_text(json.dumps({\"benchmark\": \"B1_tf_profile\", \"results\": results}, indent=2)"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "usage_parser\\checks.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r = subprocess.run([AUD_PY, \"-c\", probe], capture_output=True, text=True,",
+      "r = subprocess.run([venv, \"-c\", code], capture_output=True, text=True,"
+    ],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import hashlib",
+      "from .parser import (",
+      "import sys, os",
+      "from io import BytesIO",
+      "import PIL",
+      "from PIL import Image, _imaging",
+      "import cupy or enumerate a device.",
+      "import sys",
+      "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+      "from quantumlab.core.grid import Grid3D",
+      "from quantumlab.potentials.barriers import Gaussian3DBarrier",
+      "from .parser import gpu_solver_requirement_met",
+      "from .parser import classify_usages, evidence_maturity_ok",
+      "from .parser import classify_usages",
+      "from .parser import classify_usages",
+      "import usage_parser.checks as checks"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "Image.new('RGB', (64, 64), (255, 0, 0)).save(buffer, format='PNG')"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "usage_parser\\parser.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import ast",
+      "import json",
+      "import os",
+      "import sys",
+      "from typing import Any, Dict, List, Set, Tuple, Optional"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "usage_parser\\qualification.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [
+      "r_full = subprocess.run(full_cmd, capture_output=True, text=True, timeout=600, cwd=base)",
+      "r_par = subprocess.run(par_cmd, capture_output=True, text=True, timeout=120, cwd=base)",
+      "r = subprocess.run([python_exe, \"-c\", probe], capture_output=True, text=True, timeout=60, cwd=base)",
+      "r_acc = subprocess.run(acc_cmd, capture_output=True, text=True, timeout=300, cwd=base)"
+    ],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import os",
+      "import subprocess",
+      "import sys",
+      "import hashlib",
+      "from datetime import datetime, timezone",
+      "from typing import Any, Dict, List, Set, Tuple, Optional",
+      "from .parser import (",
+      "from .reconciliation import (",
+      "import sys, subprocess, json",
+      "import numpy",
+      "import scipy",
+      "import cupy",
+      "import sys",
+      "import json"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps(info))",
+      "h = hashlib.sha256(json.dumps(result, sort_keys=True, separators=(\",\", \":\")).encode()).hexdigest()",
+      "print(json.dumps(result, indent=2, sort_keys=True))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "usage_parser\\reconciliation.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [
+      "from __future__ import annotations",
+      "import json",
+      "import os",
+      "import hashlib",
+      "from typing import Any, Dict, List, Set, Tuple, Optional",
+      "from .parser import (",
+      "import sys"
+    ],
+    "mkdir_calls": [],
+    "write_calls": [
+      "print(json.dumps(result, indent=2, sort_keys=True))",
+      "reg_json = json.dumps(registry, sort_keys=True, separators=(\",\", \":\"))"
+    ],
+    "heuristic_output_dirs": []
+  },
+  {
+    "path": "usage_parser\\__init__.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": [],
+    "mkdir_calls": [],
+    "write_calls": [],
+    "heuristic_output_dirs": []
+  }
+]

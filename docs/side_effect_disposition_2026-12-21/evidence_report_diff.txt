@@ -1,0 +1,26 @@
+== evidence report diff ==
+diff --git a/forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json b/forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json
+index b61f3c6..57225ff 100644
+--- a/forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json
++++ b/forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json
+@@ -1,6 +1,6 @@
+ {
+   "run_id": "HWTEL-20261212-215131-21c43a80",
+-  "date": "2026-12-16T03:52:41.694446+00:00",
++  "date": "2026-12-21T00:48:45.955192+00:00",
+   "total_phase_samples": 17,
+   "qualified_samples": 17,
+   "evidence_classification": {
+
+== hashes ==
+facf8f17788e776caad110390e524a6c64c5ffcddff38009ecb6090a7ab685a7 *docs/preimplementation_baseline_2026-12-21/../preimplementation_baseline_2026-12-21/tracked_inventory_before.sha256
+docs/preimplementation_baseline_2026-12-21/tracked_inventory_before.sha256:43b58f6d63a4589be321591ad5ca4695f25fe094ae111c891ba9f6873f93c119 *forward/hw_telemetry/records/HWTEL-20261212-185234-bc2280ed/evidence_qualification_report.json
+docs/preimplementation_baseline_2026-12-21/tracked_inventory_before.sha256:2c1f3434a37a730dd39ef59550b8d0c6e12c128e616992dc45c3235fff272151 *forward/hw_telemetry/records/HWTEL-20261212-213730-d1a06a6b/evidence_qualification_report.json
+docs/preimplementation_baseline_2026-12-21/tracked_inventory_before.sha256:ca8db96d13d2c2d6754643e22538c10cefc88735de08ad654fd01deb9513c9cf *forward/hw_telemetry/records/HWTEL-20261212-214041-089e0fd7/evidence_qualification_report.json
+docs/preimplementation_baseline_2026-12-21/tracked_inventory_before.sha256:010024828994e7a7e7f25aa9263666ef9cbe33fa42fed83353298e265a05097f *forward/hw_telemetry/records/HWTEL-20261212-214324-46ceaf72/evidence_qualification_report.json
+docs/preimplementation_baseline_2026-12-21/tracked_inventory_before.sha256:37adcd3d816fb3bb88dabeadc90a5063033b24f42999852f771a1610fae3f80f *forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json
+docs/postimplementation_baseline_2026-12-21/tracked_inventory_after.sha256:43b58f6d63a4589be321591ad5ca4695f25fe094ae111c891ba9f6873f93c119 *forward/hw_telemetry/records/HWTEL-20261212-185234-bc2280ed/evidence_qualification_report.json
+docs/postimplementation_baseline_2026-12-21/tracked_inventory_after.sha256:2c1f3434a37a730dd39ef59550b8d0c6e12c128e616992dc45c3235fff272151 *forward/hw_telemetry/records/HWTEL-20261212-213730-d1a06a6b/evidence_qualification_report.json
+docs/postimplementation_baseline_2026-12-21/tracked_inventory_after.sha256:ca8db96d13d2c2d6754643e22538c10cefc88735de08ad654fd01deb9513c9cf *forward/hw_telemetry/records/HWTEL-20261212-214041-089e0fd7/evidence_qualification_report.json
+docs/postimplementation_baseline_2026-12-21/tracked_inventory_after.sha256:010024828994e7a7e7f25aa9263666ef9cbe33fa42fed83353298e265a05097f *forward/hw_telemetry/records/HWTEL-20261212-214324-46ceaf72/evidence_qualification_report.json
+docs/postimplementation_baseline_2026-12-21/tracked_inventory_after.sha256:dd9e4e9a849d5ecb2086160e88ffb9f144a4dcb80fc503974769284733fed945 *forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json

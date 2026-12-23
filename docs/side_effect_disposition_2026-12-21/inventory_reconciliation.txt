@@ -1,0 +1,41 @@
+== tracked inventory reconciliation ==
+before_files 1190
+after_files 1190
+only_before 0
+only_after 0
+CHANGED forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json 37adcd3d816fb3bb88dabeadc90a5063033b24f42999852f771a1610fae3f80f dd9e4e9a849d5ecb2086160e88ffb9f144a4dcb80fc503974769284733fed945
+CHANGED tests/workspace_tests.py 91dd8ee1056358d2df2312554392918ff1ec95f933fb0f6307aa947db8f3c6ae 625dbd23db61b3b2ab80549f5ffc086c68987aa8b0811f36d81f1eecbafd04bf
+
+== PERFATT dirs ==
+forward/perf_attribution/records/PERFATT-20261221-003531-a58f1944
+forward/perf_attribution/records/PERFATT-20261221-003716-4db43942
+forward/perf_attribution/records/PERFATT-20261221-003808-ad05cf31
+forward/perf_attribution/records/PERFATT-20261221-003845-65159816
+forward/perf_attribution/records/PERFATT-20261221-003915-c536ce47
+forward/perf_attribution/records/PERFATT-20261221-004013-a296f448
+forward/perf_attribution/records/PERFATT-20261221-004429-9c7f24a9
+forward/perf_attribution/records/PERFATT-20261221-004555-404b77ce
+forward/perf_attribution/records/PERFATT-20261221-004846-b60a300a
+count 9
+
+== pre status PERFATT lines ==
+(none)
+
+== post status PERFATT lines ==
+?? forward/perf_attribution/records/PERFATT-20261221-003531-a58f1944/
+?? forward/perf_attribution/records/PERFATT-20261221-003716-4db43942/
+?? forward/perf_attribution/records/PERFATT-20261221-003808-ad05cf31/
+?? forward/perf_attribution/records/PERFATT-20261221-003845-65159816/
+?? forward/perf_attribution/records/PERFATT-20261221-003915-c536ce47/
+?? forward/perf_attribution/records/PERFATT-20261221-004013-a296f448/
+?? forward/perf_attribution/records/PERFATT-20261221-004429-9c7f24a9/
+?? forward/perf_attribution/records/PERFATT-20261221-004555-404b77ce/
+?? forward/perf_attribution/records/PERFATT-20261221-004846-b60a300a/
+
+== HEAD/staged ==
+ef28ed40bdef5252a8de5f21bb909d26eed664a8
+0
+
+== evidence report hashes ==
+docs/preimplementation_baseline_2026-12-21/tracked_inventory_before.sha256:37adcd3d816fb3bb88dabeadc90a5063033b24f42999852f771a1610fae3f80f *forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json
+docs/postimplementation_baseline_2026-12-21/tracked_inventory_after.sha256:dd9e4e9a849d5ecb2086160e88ffb9f144a4dcb80fc503974769284733fed945 *forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json

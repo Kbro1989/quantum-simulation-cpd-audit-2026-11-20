@@ -1,0 +1,11 @@
+============================================================
+HARDWARE BASELINE WORKSPACE TEST RUNNER
+============================================================
+
+Running quantumlab tests...
+  core_imports: partial [dependency_unavailable] (2.0ms)
+  solver_probes: partial [dependency_unavailable] (203.0ms)
+
+Report saved to verification/quantumlab_partial.json
+Summary saved to verification\quantumlab_partial.summary.json
+exit: 3

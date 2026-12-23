@@ -1,0 +1,2 @@
+inventory_files_checked 15 errors 0
+manifests_checked 9 errors 0

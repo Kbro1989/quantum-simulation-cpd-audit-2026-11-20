@@ -1,0 +1,109 @@
+{
+  "timestamp_utc": "2026-12-21T00:48:55.720354+00:00",
+  "framework_version": "1.3.0",
+  "reporting_contract_version": "2.0.0",
+  "provenance": {
+    "baseline_run_id": "HWTEL-20261212-185234-bc2280ed",
+    "baseline_sha256": "sha256:pending",
+    "baseline_timestamp": "2026-12-12T18:52:34.782041+00:00",
+    "producer_version": "1.1.0",
+    "schema_version": "1.1.0",
+    "framework_version": "1.2.0",
+    "comparison_rules": {
+      "exact_match": "value equality",
+      "alias_match": "same data different key",
+      "conditional": "path-dependent",
+      "path_conflict": "different paths emit different subsets"
+    }
+  },
+  "total_tests": 2,
+  "by_outcome": {
+    "pass": 0,
+    "fail": 0,
+    "partial": 2,
+    "blocked": 0,
+    "unavailable": 0,
+    "not_run": 0,
+    "not_executable": 0,
+    "test_assertion_failure": 0,
+    "dependency_unavailable": 0,
+    "missing_evidence": 0,
+    "explicitly_blocked": 0,
+    "error": 0
+  },
+  "by_classification": {
+    "dependency_unavailable": 2
+  },
+  "unclassified_count": 0,
+  "exit_policy": {
+    "allow_non_pass": false
+  },
+  "results": [
+    {
+      "workspace": "quantumlab",
+      "test_name": "core_imports",
+      "outcome": "partial",
+      "classification": "dependency_unavailable",
+      "phase": "test",
+      "details": {
+        "outcome": "partial",
+        "error": "ImportError: No module named 'quantumlab'",
+        "classification": "dependency_unavailable",
+        "missing_evidence": [
+          "quantumlab package"
+        ]
+      },
+      "duration_ms": 2.022100001340732,
+      "timestamp_utc": "2026-12-21T00:48:55.516572+00:00"
+    },
+    {
+      "workspace": "quantumlab",
+      "test_name": "solver_probes",
+      "outcome": "partial",
+      "classification": "dependency_unavailable",
+      "phase": "test",
+      "details": {
+        "outcome": "partial",
+        "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'quantumlab'\n",
+        "classification": "dependency_unavailable"
+      },
+      "duration_ms": 203.02679999440443,
+      "timestamp_utc": "2026-12-21T00:48:55.719357+00:00"
+    }
+  ],
+  "summary": {
+    "total_tests": 2,
+    "counts": {
+      "pass": 0,
+      "fail": 0,
+      "partial": 2,
+      "blocked": 0,
+      "unavailable": 0,
+      "not_run": 0,
+      "not_executable": 0,
+      "test_assertion_failure": 0,
+      "dependency_unavailable": 0,
+      "missing_evidence": 0,
+      "explicitly_blocked": 0,
+      "error": 0
+    },
+    "pass_count": 0,
+    "fail_count": 0,
+    "partial_count": 2,
+    "blocked_count": 0,
+    "not_run_count": 0,
+    "error_count": 0,
+    "unavailable_count": 0,
+    "not_executable_count": 0,
+    "missing_evidence_outcome_count": 0,
+    "dependency_unavailable_outcome_count": 0,
+    "test_assertion_failure_count": 0,
+    "explicitly_blocked_count": 0,
+    "missing_evidence_count": 0,
+    "dependency_unavailable_classification_count": 2,
+    "test_assertion_failure_classification_count": 0,
+    "unclassified_count": 0,
+    "classification_total": 2,
+    "pass_rate": 0.0
+  }
+}

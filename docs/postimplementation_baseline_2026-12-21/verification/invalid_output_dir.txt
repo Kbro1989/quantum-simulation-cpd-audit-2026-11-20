@@ -1,0 +1,10 @@
+full report save failed: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\krist\\AppData\\Local\\Temp\\no_such_dir_rc\\report.json'
+fallback report save failed: FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\krist\\AppData\\Local\\Temp\\no_such_dir_rc\\report.json'
+============================================================
+HARDWARE BASELINE WORKSPACE TEST RUNNER
+============================================================
+
+Running quantumlab tests...
+  core_imports: partial [dependency_unavailable] (2.2ms)
+  solver_probes: partial [dependency_unavailable] (232.2ms)
+exit: 4

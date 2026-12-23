@@ -1,0 +1,39 @@
+{
+  "total_tests": 25,
+  "counts": {
+    "pass": 16,
+    "fail": 0,
+    "partial": 9,
+    "blocked": 0,
+    "unavailable": 0,
+    "not_run": 0,
+    "not_executable": 0,
+    "test_assertion_failure": 0,
+    "dependency_unavailable": 0,
+    "missing_evidence": 0,
+    "explicitly_blocked": 0,
+    "error": 0
+  },
+  "pass_count": 16,
+  "fail_count": 0,
+  "partial_count": 9,
+  "blocked_count": 0,
+  "not_run_count": 0,
+  "error_count": 0,
+  "unavailable_count": 0,
+  "not_executable_count": 0,
+  "missing_evidence_outcome_count": 0,
+  "dependency_unavailable_outcome_count": 0,
+  "test_assertion_failure_count": 0,
+  "explicitly_blocked_count": 0,
+  "missing_evidence_count": 6,
+  "dependency_unavailable_classification_count": 2,
+  "test_assertion_failure_classification_count": 0,
+  "unclassified_count": 16,
+  "classification_total": 9,
+  "pass_rate": 64.0,
+  "total": 25,
+  "exit_policy": {
+    "allow_non_pass": false
+  }
+}

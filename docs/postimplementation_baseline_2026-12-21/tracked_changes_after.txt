@@ -1,0 +1,3 @@
+forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json
+scripts/reacquire_hardware_baseline.py
+tests/workspace_tests.py

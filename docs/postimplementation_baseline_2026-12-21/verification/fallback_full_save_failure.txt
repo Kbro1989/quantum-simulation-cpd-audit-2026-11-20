@@ -1,0 +1,17 @@
+full report save failed: PermissionError: [Errno 13] Permission denied: 'C:\\Users\\krist\\AppData\\Local\\Temp\\tmpw9a37z9f\\out.summary.json'
+Fallback report saved to C:\Users\krist\AppData\Local\Temp\tmpw9a37z9f\out.json
+============================================================
+HARDWARE BASELINE WORKSPACE TEST RUNNER
+============================================================
+
+Running quantumlab tests...
+  core_imports: partial [dependency_unavailable] (3.0ms)
+  solver_probes: partial [dependency_unavailable] (265.7ms)
+
+Report saved to C:\Users\krist\AppData\Local\Temp\tmpw9a37z9f\out.json
+fallback exit: 2
+runner_error: True
+summary_partial: True
+omitted: ['summary']
+total: 2 by_outcome_sum: 2
+exit: 0

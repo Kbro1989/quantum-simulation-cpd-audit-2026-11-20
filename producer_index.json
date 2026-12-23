@@ -1,0 +1,1631 @@
+[
+  {
+    "path": "scripts\\06_3d_gaussian_barrier.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\cross_dimension_comparison.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\domain27_ieee754_reference.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\energy_audit.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\fft_norm_audit.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\field_contract_consumer.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\g04_gpu_execution_verification.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\hw_producer.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\hw_producer_reader.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\phase37_instrument_solver.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\phase37_multi_step.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\phase38_attribution_1d.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\phase38_attribution_2d.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\phase38_attribution_3d.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\phase39_vortex_line_reproduction.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\reacquire_hardware_baseline.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\run_lineage_instrumentation.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\temporal_simulation_evidence_pipeline.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\verify_audit_repo.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\verify_environment_contract.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "scripts\\verify_reacq_pair.py",
+    "type": "core_producer",
+    "category": "scripts",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\d273\\common.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\d273\\compare.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\d273\\exec_a_production_cpu.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\d273\\exec_b_reference_independent.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\d273\\exec_c_production_gpu.py",
+    "type": "forward_producer",
+    "category": "d273",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\hw_telemetry\\acquire_telemetry.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\hw_telemetry\\acquire_telemetry_v2.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\hw_telemetry\\evidence_qualification.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\hw_telemetry\\provenance_all.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\hw_telemetry\\executions\\inspect_run.py",
+    "type": "forward_producer",
+    "category": "hardware_telemetry",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\attribute_performance.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_final.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_timed.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_trimmed.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_cuda_host_inversion.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_longrun_residency_stability.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_memory_lifecycle.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_performance_attribution.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\perf_attribution\\diagnostics\\diagnose_transfer_overhead.py",
+    "type": "forward_producer",
+    "category": "perf_attribution",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\vortex_gate\\diagnose_covariance.py",
+    "type": "forward_producer",
+    "category": "forward",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "forward\\vortex_gate\\preflight_input_contract.py",
+    "type": "forward_producer",
+    "category": "forward",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\debug_vortex.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_01_strang_ordering.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_02_hermiticity.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_03_normalization.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_04_fourier.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_05_potentials.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_06_time_dependent.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_07_convergence.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_08_energy_momentum.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_09_vortex.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_10_absorber.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_11_cpu_gpu.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_12_resolution.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_13_performance.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_E_consumer_correctness.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probes\\probe_L5_runtime.py",
+    "type": "probe",
+    "category": "probes",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\build_relationship_graph.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\compare_all_files_md.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\make_evidence_index.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\query_graph.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_fix.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_fix2.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_gen.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_l5_launcher.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_probe.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_prodtest.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_query.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_refs.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\_scan.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\hw_evidence_harness.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\hw_measurement_contract.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\run_tests.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "evidence\\hw_measurement_contract\\test_hw_measurement_contract.py",
+    "type": "evidence_generator",
+    "category": "evidence",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\nvml_diagnostic.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain19_cuda_residency\\g0_domain19_probe.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain20_fft_performance\\domain20_fft_performance.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain21_precision_zero_floor\\domain21_precision_zero_floor.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain22_memory_scaling\\domain22_memory_scaling.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain23_power_thermal\\domain23_power_thermal.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain24_architecture_comparison\\domain24_architecture_comparison.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain27_zero_floor\\generate_validation_artifacts.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain27_zero_floor\\physics_integration.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "nvidia_validation\\domain27_zero_floor\\zero_floor_classification.py",
+    "type": "nvidia_validation",
+    "category": "nvidia_validation",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\g9l_measurement.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\gpu_split_operator.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\perf_comparison.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\reconciliation_env_probe.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\validation_suite.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\priority2\\p2_profiling_harness.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\priority2\\clock_state\\run_experiment_c.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\priority2\\cpu_gpu_crossover\\run_experiment_b.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\priority2\\warmup_characterization\\run_experiment_a.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\priority3\\p3_collect_postinstall.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "benchmarks\\priority3\\p3_probe.py",
+    "type": "benchmark",
+    "category": "benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\convergence_def002.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_20261215_gpu_env_diagnostic.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_acceptance_all_gates.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_def002_cpu_conv2.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_def002_cpu_convergence.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_def002_gpu_test.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_deps_check.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_gate2_probe.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_gate2_probe2.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_gate8_run.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_pillow_diag.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_pillow_probe.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cache\\scripts\\tmp_pillow_probe2.py",
+    "type": "cache_script",
+    "category": "cache",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "provenance_audit\\build_unified_manifest.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "provenance_audit\\phase1_final.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "provenance_audit\\phase1_observe.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "provenance_audit\\phase1_observe_fixed.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "provenance_audit\\phase1_registry.py",
+    "type": "audit_script",
+    "category": "provenance_audit",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "check_path.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_build_citation_index_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_chain_index_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_domain27_index_repair_verify_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_independent_recomputation.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_legacy_td_probe_2026-11-21.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_legacy_td_verdict_2026-11-21.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_phase35_environment_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_pks_capture_pilot_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_pks_equation_audit_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_pks_research_index_builder_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_pks_temporal_diff_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_quantum_3d_assets.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_quantum_3d_asset_suite.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_retrieve_primary_references_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_stage1_test_consumer_contract.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_stage1_test_cpd_p0_1.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_stage1_test_cpd_v1.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_stage1_test_cpd_v1_gpu.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_v1_acceptance_predicate_audit.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_v1_b_phase_defect_verification.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_v1_closure_gate.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_v1_evaluator_contract.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_v1_field_adversarial_tests.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_core_finder_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_d3_acceptance_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_d3_acceptance_v4_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_v2_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_v3_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_d3_remediation_v4_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_detector_v2_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_detector_v3_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_diagnostics_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_domain_experiment_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_gate1_d3_convergence_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_gate_derivation_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_origin_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "cpd_vortex_regularized_2026-11-22.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "inspect_dipole.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "p3_cu12_runtime_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "p3_probe_cuda.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probe_cuda.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "probe_def002.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "run_verify_dipole.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "testbench_interlock.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "test_gpu.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "test_runner_fix.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "test_solver.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "test_solver2.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "tmp_circulation_map.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "tmp_probe.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "validation_ext_generator.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "verify_def002.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "verify_time_contract.py",
+    "type": "root_producer",
+    "category": "root",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "tests\\hardware_baseline.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "tests\\test_verify_reacq_pair.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "tests\\test_verify_reacq_pair_adversarial.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "tests\\workspace_tests.py",
+    "type": "test_producer",
+    "category": "tests",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "B1_tf_profile\\benchmark_01_tf_profile.py",
+    "type": "specialized_producer",
+    "category": "B1_tf_profile",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "literature_gpe_benchmarks\\benchmark_01_tf_profile.py",
+    "type": "specialized_producer",
+    "category": "literature_gpe_benchmarks",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "usage_parser\\checks.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "usage_parser\\parser.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "usage_parser\\qualification.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "usage_parser\\reconciliation.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  },
+  {
+    "path": "usage_parser\\__init__.py",
+    "type": "specialized_producer",
+    "category": "usage_parser",
+    "output_dirs": [],
+    "tool_calls": [],
+    "subprocess_calls": [],
+    "imports": []
+  }
+]

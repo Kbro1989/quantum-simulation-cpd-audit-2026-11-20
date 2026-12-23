@@ -1,0 +1,18 @@
+  boom:run: ERROR (RuntimeError: workspace boom)
+Fallback report saved to C:\Users\krist\AppData\Local\Temp\tmp1xv6uzpu\fallback.json
+============================================================
+HARDWARE BASELINE WORKSPACE TEST RUNNER
+============================================================
+
+Running boom tests...
+
+Running pass tests...
+  pass: pass (0.0ms)
+
+Report saved to C:\Users\krist\AppData\Local\Temp\tmpek9nwf4o\partial.json
+Summary saved to C:\Users\krist\AppData\Local\Temp\tmpek9nwf4o\partial.summary.json
+
+Report saved to C:\Users\krist\AppData\Local\Temp\tmpek9nwf4o\allow.json
+Summary saved to C:\Users\krist\AppData\Local\Temp\tmpek9nwf4o\allow.summary.json
+reporting-contract self-test: PASS
+exit: 0

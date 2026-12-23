@@ -1,0 +1,1127 @@
+{
+  "repository": "quantum-simulation-cpd-audit-2026-11-20",
+  "head": "ef28ed40bdef5252a8de5f21bb909d26eed664a8",
+  "scan_timestamp": "2026-12-22T00:00:00Z",
+  "producer_catalog": {
+    "forward/hw_telemetry/acquire_telemetry.py": {
+      "producer_type": "telemetry_acquisition",
+      "output_directories": [
+        {
+          "line": 29,
+          "code": "RECORDS = os.path.join(OUTDIR, \"records\")"
+        },
+        {
+          "line": 30,
+          "code": "os.makedirs(RECORDS, exist_ok=True)"
+        },
+        {
+          "line": 42,
+          "code": "RUN_DIR = os.path.join(RECORDS, RUN_ID)"
+        },
+        {
+          "line": 43,
+          "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+        },
+        {
+          "line": 151,
+          "code": "with open(os.path.join(RUN_DIR, \"source_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 234,
+          "code": "phase_dir = os.path.join(RUN_DIR, phase_name)"
+        },
+        {
+          "line": 306,
+          "code": "print(f\"Output dir: {RUN_DIR}\")"
+        },
+        {
+          "line": 334,
+          "code": "\"run_dir\": RUN_DIR,"
+        },
+        {
+          "line": 345,
+          "code": "with open(os.path.join(RUN_DIR, \"telemetry_record.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 351,
+          "code": "print(f\"Record saved to: {RUN_DIR}\")"
+        }
+      ],
+      "mkdir_patterns": [
+        {
+          "line": 30,
+          "code": "os.makedirs(RECORDS, exist_ok=True)"
+        },
+        {
+          "line": 43,
+          "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+        },
+        {
+          "line": 235,
+          "code": "os.makedirs(phase_dir, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [
+        {
+          "line": 54,
+          "code": "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=5)"
+        }
+      ],
+      "write_operations": [],
+      "output_files": [
+        {
+          "line": 151,
+          "code": "with open(os.path.join(RUN_DIR, \"source_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 272,
+          "code": "with open(os.path.join(phase_dir, \"samples.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 345,
+          "code": "with open(os.path.join(RUN_DIR, \"telemetry_record.json\"), \"w\", encoding=\"utf-8\") as f:"
+        }
+      ]
+    },
+    "forward/hw_telemetry/acquire_telemetry_v2.py": {
+      "producer_type": "telemetry_acquisition",
+      "output_directories": [
+        {
+          "line": 26,
+          "code": "RECORDS = os.path.join(OUTDIR, \"records\")"
+        },
+        {
+          "line": 27,
+          "code": "os.makedirs(RECORDS, exist_ok=True)"
+        },
+        {
+          "line": 39,
+          "code": "RUN_DIR = os.path.join(RECORDS, RUN_ID)"
+        },
+        {
+          "line": 40,
+          "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+        },
+        {
+          "line": 119,
+          "code": "with open(os.path.join(RUN_DIR, \"source_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 206,
+          "code": "phase_dir = os.path.join(RUN_DIR, phase_name)"
+        },
+        {
+          "line": 256,
+          "code": "correlation_dir = os.path.join(RUN_DIR, \"solver_correlation\")"
+        },
+        {
+          "line": 321,
+          "code": "with open(os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 330,
+          "code": "print(f\"Output dir: {RUN_DIR}\")"
+        },
+        {
+          "line": 363,
+          "code": "\"run_dir\": RUN_DIR,"
+        }
+      ],
+      "mkdir_patterns": [
+        {
+          "line": 27,
+          "code": "os.makedirs(RECORDS, exist_ok=True)"
+        },
+        {
+          "line": 40,
+          "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+        },
+        {
+          "line": 207,
+          "code": "os.makedirs(phase_dir, exist_ok=True)"
+        },
+        {
+          "line": 257,
+          "code": "os.makedirs(correlation_dir, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [
+        {
+          "line": 51,
+          "code": "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=timeout)"
+        }
+      ],
+      "write_operations": [],
+      "output_files": [
+        {
+          "line": 119,
+          "code": "with open(os.path.join(RUN_DIR, \"source_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 238,
+          "code": "with open(os.path.join(phase_dir, \"samples.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 321,
+          "code": "with open(os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 376,
+          "code": "with open(os.path.join(RUN_DIR, \"telemetry_record.json\"), \"w\", encoding=\"utf-8\") as f:"
+        }
+      ]
+    },
+    "forward/hw_telemetry/evidence_qualification.py": {
+      "producer_type": "evidence_qualification_producer",
+      "output_directories": [
+        {
+          "line": 23,
+          "code": "RUN_DIR = os.path.join(d, latest)"
+        },
+        {
+          "line": 26,
+          "code": "p = os.path.join(RUN_DIR, phase, \"samples.json\")"
+        },
+        {
+          "line": 30,
+          "code": "p = os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\")"
+        },
+        {
+          "line": 148,
+          "code": "\"run_id\": os.path.basename(RUN_DIR),"
+        },
+        {
+          "line": 170,
+          "code": "out = os.path.join(RUN_DIR, \"evidence_qualification_report.json\")"
+        }
+      ],
+      "mkdir_patterns": [],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": []
+    },
+    "forward/hw_telemetry/provenance_all.py": {
+      "producer_type": "provenance_producer",
+      "output_directories": [
+        {
+          "line": 131,
+          "code": "def acquire_source_identity(run_dir, run_id):"
+        },
+        {
+          "line": 323,
+          "code": "def acquire_telemetry(run_dir, run_id):"
+        },
+        {
+          "line": 642,
+          "code": "def run_performance_attribution(run_dir, run_id, reference_run_id=None):"
+        },
+        {
+          "line": 685,
+          "code": "hw_run_dir = ensure_dir(os.path.join(HW_TELEMETRY_DIR, \"records\", hw_run_id))"
+        },
+        {
+          "line": 686,
+          "code": "perf_run_dir = ensure_dir(os.path.join(PERF_ATTR_DIR, \"records\", perf_run_id))"
+        },
+        {
+          "line": 716,
+          "code": "perf_report = run_performance_attribution(perf_run_dir, perf_run_id, hw_run_id)"
+        },
+        {
+          "line": 737,
+          "code": "for d in [hw_run_dir, perf_run_dir]:"
+        }
+      ],
+      "mkdir_patterns": [
+        {
+          "line": 42,
+          "code": "os.makedirs(os.path.join(d, \"records\"), exist_ok=True)"
+        },
+        {
+          "line": 84,
+          "code": "os.makedirs(path, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [
+        {
+          "line": 75,
+          "code": "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=timeout)"
+        }
+      ],
+      "write_operations": [],
+      "output_files": []
+    },
+    "forward/perf_attribution/attribute_performance.py": {
+      "producer_type": "perf_attribution_producer",
+      "output_directories": [
+        {
+          "line": 36,
+          "code": "RECORDS = os.path.join(OUTDIR, \"records\")"
+        },
+        {
+          "line": 37,
+          "code": "os.makedirs(RECORDS, exist_ok=True)"
+        },
+        {
+          "line": 52,
+          "code": "RUN_DIR = os.path.join(RECORDS, RUN_ID)"
+        },
+        {
+          "line": 53,
+          "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+        },
+        {
+          "line": 92,
+          "code": "with open(os.path.join(RUN_DIR, \"environment_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 186,
+          "code": "script_path = os.path.join(RUN_DIR, \"nsys_profile_script.py\")"
+        },
+        {
+          "line": 191,
+          "code": "report_path = os.path.join(RUN_DIR, \"nsys_report.qdrep\")"
+        },
+        {
+          "line": 248,
+          "code": "print(f\"Output dir: {RUN_DIR}\")"
+        },
+        {
+          "line": 312,
+          "code": "with open(os.path.join(RUN_DIR, \"performance_attribution_report.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 319,
+          "code": "print(f\"Report: {RUN_DIR}/performance_attribution_report.json\")"
+        }
+      ],
+      "mkdir_patterns": [
+        {
+          "line": 37,
+          "code": "os.makedirs(RECORDS, exist_ok=True)"
+        },
+        {
+          "line": 53,
+          "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [
+        {
+          "line": 61,
+          "code": "r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)"
+        }
+      ],
+      "write_operations": [],
+      "output_files": [
+        {
+          "line": 92,
+          "code": "with open(os.path.join(RUN_DIR, \"environment_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 312,
+          "code": "with open(os.path.join(RUN_DIR, \"performance_attribution_report.json\"), \"w\", encoding=\"utf-8\") as f:"
+        }
+      ]
+    },
+    "forward/d273/common.py": {
+      "producer_type": "d273_common",
+      "output_directories": [
+        {
+          "line": 18,
+          "code": "RECORDS_DIR = os.path.join(AUDIT_ROOT, \"forward\", \"d273\", \"records\")"
+        },
+        {
+          "line": 83,
+          "code": "os.makedirs(RECORDS_DIR, exist_ok=True)"
+        },
+        {
+          "line": 89,
+          "code": "path = os.path.join(RECORDS_DIR, record[\"execution_id\"] + \".json\")"
+        }
+      ],
+      "mkdir_patterns": [
+        {
+          "line": 83,
+          "code": "os.makedirs(RECORDS_DIR, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [
+        {
+          "line": 71,
+          "code": "out = subprocess.run("
+        }
+      ],
+      "write_operations": [],
+      "output_files": []
+    },
+    "forward/d273/exec_a_production_cpu.py": {
+      "producer_type": "execution_producer",
+      "output_directories": [],
+      "mkdir_patterns": [],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": []
+    },
+    "forward/d273/exec_b_reference_independent.py": {
+      "producer_type": "execution_producer",
+      "output_directories": [],
+      "mkdir_patterns": [],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": []
+    },
+    "forward/d273/exec_c_production_gpu.py": {
+      "producer_type": "execution_producer",
+      "output_directories": [],
+      "mkdir_patterns": [],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": []
+    },
+    "forward/d273/compare.py": {
+      "producer_type": "comparison_producer",
+      "output_directories": [
+        {
+          "line": 18,
+          "code": "RECORDS = common.RECORDS_DIR"
+        },
+        {
+          "line": 50,
+          "code": "rec_a = load(os.path.join(RECORDS, \"EXEC-D273-0001.json\"))"
+        },
+        {
+          "line": 51,
+          "code": "rec_b = load(os.path.join(RECORDS, \"EXEC-D273-0002.json\"))"
+        },
+        {
+          "line": 52,
+          "code": "rec_c = load(os.path.join(RECORDS, \"EXEC-D273-0003.json\"))"
+        },
+        {
+          "line": 209,
+          "code": "out_path = os.path.join(RECORDS, \"comparison_record.json\")"
+        }
+      ],
+      "mkdir_patterns": [],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": [
+        {
+          "line": 5,
+          "code": "then writes records/comparison_record.json and annotates each record with its"
+        }
+      ]
+    },
+    "scripts/reacquire_hardware_baseline.py": {
+      "producer_type": "reacquisition_producer",
+      "output_directories": [
+        {
+          "line": 78,
+          "code": "def report_incomplete(run_id, artifact_path, reason):"
+        },
+        {
+          "line": 80,
+          "code": "artifact = Path(artifact_path)"
+        },
+        {
+          "line": 86,
+          "code": "\"artifact_path\": str(artifact.resolve()),"
+        },
+        {
+          "line": 92,
+          "code": "def load_baseline(baseline_path):"
+        },
+        {
+          "line": 94,
+          "code": "with open(baseline_path, \"r\", encoding=\"utf-8\") as f:"
+        },
+        {
+          "line": 208,
+          "code": "baseline_path = Path(args.baseline)"
+        },
+        {
+          "line": 209,
+          "code": "output_dir = Path(args.output)"
+        },
+        {
+          "line": 211,
+          "code": "if not baseline_path.exists():"
+        },
+        {
+          "line": 212,
+          "code": "print(f\"ERROR: Baseline not found: {baseline_path}\", file=sys.stderr)"
+        },
+        {
+          "line": 215,
+          "code": "output_dir.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "mkdir_patterns": [
+        {
+          "line": 215,
+          "code": "output_dir.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 468,
+          "code": "output_file.parent.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [
+        {
+          "line": 33,
+          "code": "result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)"
+        },
+        {
+          "line": 297,
+          "code": "result = subprocess.run(["
+        }
+      ],
+      "write_operations": [],
+      "output_files": []
+    },
+    "scripts/hw_producer.py": {
+      "producer_type": "hardware_producer",
+      "output_directories": [],
+      "mkdir_patterns": [],
+      "subprocess_commands": [
+        {
+          "line": 77,
+          "code": "r = subprocess.run(["
+        },
+        {
+          "line": 169,
+          "code": "result = subprocess.run(["
+        },
+        {
+          "line": 340,
+          "code": "r = subprocess.run([ns, \"--query-gpu=name,uuid,pci.bus_id,driver_version,compute_cap,memory.total\","
+        },
+        {
+          "line": 367,
+          "code": "r = subprocess.run([nvcc_path, \"--version\"], capture_output=True, text=True, timeout=10)"
+        },
+        {
+          "line": 444,
+          "code": "out[\"sha\"] = subprocess.run([\"git\", \"rev-parse\", \"HEAD\"], capture_output=True, text=True, check=True).stdout.strip()"
+        },
+        {
+          "line": 448,
+          "code": "out[\"branch\"] = subprocess.run([\"git\", \"rev-parse\", \"--abbrev-ref\", \"HEAD\"], capture_output=True, text=True, check=True).stdout.strip()"
+        },
+        {
+          "line": 452,
+          "code": "out[\"dirty\"] = bool(subprocess.run([\"git\", \"status\", \"--porcelain\"], capture_output=True, text=True, check=True).stdout.strip())"
+        }
+      ],
+      "write_operations": [],
+      "output_files": []
+    },
+    "scripts/hw_producer_reader.py": {
+      "producer_type": "hardware_producer_reader",
+      "output_directories": [
+        {
+          "line": 39,
+          "code": "output_dir: Optional[Path] = None"
+        },
+        {
+          "line": 71,
+          "code": "if self.config.output_dir:"
+        },
+        {
+          "line": 72,
+          "code": "self.config.output_dir.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 181,
+          "code": "fpath = self.config.output_dir / fname"
+        },
+        {
+          "line": 207,
+          "code": "print(f\"Output dir: {config.output_dir or 'none'}\")"
+        },
+        {
+          "line": 226,
+          "code": "if config.output_dir:"
+        },
+        {
+          "line": 227,
+          "code": "config.output_dir.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 229,
+          "code": "(config.output_dir / f\"snap_{ts}.json\").write_text(out, encoding=\"utf-8\")"
+        },
+        {
+          "line": 253,
+          "code": "output_dir=args.output_dir,"
+        }
+      ],
+      "mkdir_patterns": [
+        {
+          "line": 72,
+          "code": "self.config.output_dir.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 227,
+          "code": "config.output_dir.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": [
+        {
+          "line": 229,
+          "code": "(config.output_dir / f\"snap_{ts}.json\").write_text(out, encoding=\"utf-8\")"
+        }
+      ]
+    },
+    "scripts/verify_reacq_pair.py": {
+      "producer_type": "reacquisition_producer",
+      "output_directories": [
+        {
+          "line": 260,
+          "code": "def sidecar_path_for(artifact_path):"
+        },
+        {
+          "line": 349,
+          "code": "def verify(artifact_path, path_policy=None):"
+        },
+        {
+          "line": 365,
+          "code": "artifact_info = read_document(artifact_path)"
+        },
+        {
+          "line": 366,
+          "code": "sidecar_info = read_document(sidecar_path_for(artifact_path))"
+        },
+        {
+          "line": 433,
+          "code": "match = FILENAME_RE.match(artifact_path.name)"
+        },
+        {
+          "line": 566,
+          "code": "declared = sidecar_obj.get(\"artifact_path\")"
+        },
+        {
+          "line": 572,
+          "code": "matches = Path(declared).resolve() == artifact_path.resolve()"
+        }
+      ],
+      "mkdir_patterns": [],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": []
+    },
+    "tests/workspace_tests.py": {
+      "producer_type": "test_runner",
+      "output_directories": [
+        {
+          "line": 771,
+          "code": "def save_report(self, output_path: str, allow_non_pass: bool = False):"
+        },
+        {
+          "line": 774,
+          "code": "Path(output_path).write_text(json.dumps(report, indent=2))"
+        },
+        {
+          "line": 778,
+          "code": "summary_path = Path(output_path).with_suffix(\".summary.json\")"
+        },
+        {
+          "line": 786,
+          "code": "def save_report_fallback(self, output_path: str, allow_non_pass: bool = False):"
+        },
+        {
+          "line": 818,
+          "code": "print(f\"Fallback report saved to {output_path}\", file=sys.stderr)"
+        }
+      ],
+      "mkdir_patterns": [],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": []
+    },
+    "tests/hardware_baseline.py": {
+      "producer_type": "hardware_baseline_test",
+      "output_directories": [],
+      "mkdir_patterns": [],
+      "subprocess_commands": [
+        {
+          "line": 328,
+          "code": "result = subprocess.run("
+        },
+        {
+          "line": 655,
+          "code": "result = subprocess.run(["
+        }
+      ],
+      "write_operations": [],
+      "output_files": []
+    },
+    "scripts/temporal_simulation_evidence_pipeline.py": {
+      "producer_type": "temporal_evidence_pipeline",
+      "output_directories": [],
+      "mkdir_patterns": [
+        {
+          "line": 34,
+          "code": "OUT_ROOT.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 236,
+          "code": "os.makedirs(out_dir, exist_ok=True)"
+        },
+        {
+          "line": 530,
+          "code": "os.makedirs(frame_dir, exist_ok=True)"
+        },
+        {
+          "line": 531,
+          "code": "os.makedirs(numerical_dir, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [
+        {
+          "line": 381,
+          "code": "r = subprocess.run(cmd, capture_output=True, text=True)"
+        }
+      ],
+      "write_operations": [],
+      "output_files": [
+        {
+          "line": 599,
+          "code": "with open(dim_out / \"manifest.json\", \"w\") as f:"
+        },
+        {
+          "line": 616,
+          "code": "with open(OUT_ROOT / \"combined_manifest.json\", \"w\") as f:"
+        }
+      ]
+    },
+    "scripts/run_lineage_instrumentation.py": {
+      "producer_type": "lineage_instrumentation",
+      "output_directories": [],
+      "mkdir_patterns": [
+        {
+          "line": 386,
+          "code": "out_dir.mkdir(parents=True, exist_ok=True)"
+        },
+        {
+          "line": 440,
+          "code": "artifacts_dir.mkdir(parents=True, exist_ok=True)"
+        }
+      ],
+      "subprocess_commands": [],
+      "write_operations": [],
+      "output_files": [
+        {
+          "line": 461,
+          "code": "with open(artifacts_dir / \"lineage_chain.json\", 'w') as f:"
+        },
+        {
+          "line": 465,
+          "code": "with open(artifacts_dir / \"execution.json\", 'w') as f:"
+        },
+        {
+          "line": 485,
+          "code": "with open(artifacts_dir / \"lineage_manifest.json\", 'w') as f:"
+        }
+      ]
+    }
+  },
+  "output_directory_registry": {
+    "forward/hw_telemetry/records/": {
+      "purpose": "HWTEL telemetry records (HWTEL-*)",
+      "producers": [
+        "forward/hw_telemetry/acquire_telemetry.py",
+        "forward/hw_telemetry/acquire_telemetry_v2.py",
+        "forward/hw_telemetry/evidence_qualification.py"
+      ],
+      "structure": "RUN_DIR = RECORDS/RUN_ID/{phase_dir/samples.json, telemetry_record.json, source_identity.json, solver_correlation/correlation.json}"
+    },
+    "forward/perf_attribution/records/": {
+      "purpose": "PERFATT performance attribution records (PERFATT-*)",
+      "producers": [
+        "forward/perf_attribution/attribute_performance.py"
+      ],
+      "structure": "RUN_DIR = RECORDS/RUN_ID/{environment_identity.json, performance_attribution_report.json}"
+    },
+    "forward/d273/records/": {
+      "purpose": "D273 three-way replication records (EXEC-D273-*)",
+      "producers": [
+        "forward/d273/common.py",
+        "forward/d273/exec_a_production_cpu.py",
+        "forward/d273/exec_b_reference_independent.py",
+        "forward/d273/exec_c_production_gpu.py",
+        "forward/d273/compare.py"
+      ],
+      "structure": "RECORDS_DIR/EXEC-D273-*.json, comparison_record.json"
+    },
+    "forward/hw_telemetry/reacquisitions/": {
+      "purpose": "REACQ reacquisition artifacts (also from forward)",
+      "producers": [
+        "forward/hw_telemetry/reacquire_hardware_baseline.py"
+      ],
+      "structure": "REACQ-*.json, REACQ-*.manifest.json"
+    },
+    "scripts/3d_asset_output/": {
+      "purpose": "Quantum 3D asset suite (PLY, OBJ, manifest)",
+      "producers": [
+        "scripts/cpd_quantum_3d_asset_suite.py"
+      ],
+      "structure": "OUT_ROOT/{A_vortex_line/, B_bec_ground_state/, C_gpu_parity/}/*.ply, *.obj, manifest.json"
+    },
+    "scripts/temporal_evidence/": {
+      "purpose": "Temporal simulation evidence pipeline outputs",
+      "producers": [
+        "scripts/temporal_simulation_evidence_pipeline.py"
+      ],
+      "structure": "OUT_ROOT/{density/, render/, frame/}/*.npz, manifest.json, combined_manifest.json"
+    },
+    "scripts/lineage_artifacts/": {
+      "purpose": "Lineage instrumentation artifacts",
+      "producers": [
+        "scripts/run_lineage_instrumentation.py"
+      ],
+      "structure": "artifacts_dir/{lineage_chain.json, execution.json, lineage_manifest.json}"
+    },
+    "tests/reports/": {
+      "purpose": "Test runner reports and summaries",
+      "producers": [
+        "tests/workspace_tests.py"
+      ],
+      "structure": "report.json, report.summary.json"
+    }
+  },
+  "subprocess_tool_registry": {
+    "nvcc": {
+      "purpose": "CUDA compiler version check",
+      "used_by": [
+        "scripts/hw_producer.py",
+        "provenance_audit scripts"
+      ]
+    },
+    "nvidia-smi": {
+      "purpose": "GPU query (name, uuid, pci.bus_id, driver_version, compute_cap, memory.total, temperature, power, utilization, clocks, fan, pstate)",
+      "used_by": [
+        "forward/hw_telemetry/acquire_telemetry.py",
+        "forward/hw_telemetry/acquire_telemetry_v2.py",
+        "forward/hw_telemetry/provenance_all.py",
+        "forward/perf_attribution/attribute_performance.py",
+        "scripts/hw_producer.py",
+        "scripts/hw_producer_reader.py"
+      ]
+    },
+    "python_subprocess": {
+      "purpose": "Subprocess execution for external commands",
+      "used_by": [
+        "forward/hw_telemetry/acquire_telemetry.py",
+        "forward/hw_telemetry/acquire_telemetry_v2.py",
+        "forward/hw_telemetry/provenance_all.py",
+        "forward/perf_attribution/attribute_performance.py",
+        "forward/d273/common.py",
+        "forward/perf_attribution/diagnostics/diagnose_cuda_host_inversion.py",
+        "forward/perf_attribution/diagnostics/diagnose_performance_attribution.py",
+        "scripts/hw_producer.py",
+        "scripts/reacquire_hardware_baseline.py",
+        "tests/hardware_baseline.py",
+        "scripts/temporal_simulation_evidence_pipeline.py",
+        "scripts/reacquire_hardware_baseline.py",
+        "forward/hw_telemetry/provenance_all.py",
+        "forward/perf_attribution/diagnostics/diagnose_cuda_host_inversion.py",
+        "forward/perf_attribution/diagnostics/diagnose_performance_attribution.py"
+      ]
+    }
+  },
+  "folder_index": {
+    "forward": {
+      "producers": [
+        "forward/hw_telemetry/acquire_telemetry.py",
+        "forward/hw_telemetry/acquire_telemetry_v2.py",
+        "forward/hw_telemetry/evidence_qualification.py",
+        "forward/hw_telemetry/provenance_all.py",
+        "forward/perf_attribution/attribute_performance.py",
+        "forward/d273/common.py",
+        "forward/d273/exec_a_production_cpu.py",
+        "forward/d273/exec_b_reference_independent.py",
+        "forward/d273/exec_c_production_gpu.py",
+        "forward/d273/compare.py"
+      ],
+      "output_directories": [
+        "script_path = os.path.join(RUN_DIR, \"nsys_profile_script.py\")",
+        "with open(os.path.join(RUN_DIR, \"telemetry_record.json\"), \"w\", encoding=\"utf-8\") as f:",
+        "phase_dir = os.path.join(RUN_DIR, phase_name)",
+        "os.makedirs(RUN_DIR, exist_ok=True)",
+        "out_path = os.path.join(RECORDS, \"comparison_record.json\")",
+        "rec_b = load(os.path.join(RECORDS, \"EXEC-D273-0002.json\"))",
+        "RUN_DIR = os.path.join(d, latest)",
+        "with open(os.path.join(RUN_DIR, \"source_identity.json\"), \"w\", encoding=\"utf-8\") as f:",
+        "with open(os.path.join(RUN_DIR, \"environment_identity.json\"), \"w\", encoding=\"utf-8\") as f:",
+        "print(f\"Output dir: {RUN_DIR}\")",
+        "print(f\"Record saved to: {RUN_DIR}\")",
+        "os.makedirs(RECORDS_DIR, exist_ok=True)",
+        "RECORDS = os.path.join(OUTDIR, \"records\")",
+        "os.makedirs(RECORDS, exist_ok=True)",
+        "report_path = os.path.join(RUN_DIR, \"nsys_report.qdrep\")",
+        "print(f\"Report: {RUN_DIR}/performance_attribution_report.json\")",
+        "RUN_DIR = os.path.join(RECORDS, RUN_ID)",
+        "out = os.path.join(RUN_DIR, \"evidence_qualification_report.json\")",
+        "for d in [hw_run_dir, perf_run_dir]:",
+        "def run_performance_attribution(run_dir, run_id, reference_run_id=None):",
+        "hw_run_dir = ensure_dir(os.path.join(HW_TELEMETRY_DIR, \"records\", hw_run_id))",
+        "rec_a = load(os.path.join(RECORDS, \"EXEC-D273-0001.json\"))",
+        "\"run_id\": os.path.basename(RUN_DIR),",
+        "\"run_dir\": RUN_DIR,",
+        "perf_run_dir = ensure_dir(os.path.join(PERF_ATTR_DIR, \"records\", perf_run_id))",
+        "rec_c = load(os.path.join(RECORDS, \"EXEC-D273-0003.json\"))",
+        "correlation_dir = os.path.join(RUN_DIR, \"solver_correlation\")",
+        "RECORDS_DIR = os.path.join(AUDIT_ROOT, \"forward\", \"d273\", \"records\")",
+        "perf_report = run_performance_attribution(perf_run_dir, perf_run_id, hw_run_id)",
+        "with open(os.path.join(RUN_DIR, \"performance_attribution_report.json\"), \"w\", encoding=\"utf-8\") as f:",
+        "def acquire_telemetry(run_dir, run_id):",
+        "def acquire_source_identity(run_dir, run_id):",
+        "p = os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\")",
+        "with open(os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\"), \"w\", encoding=\"utf-8\") as",
+        "path = os.path.join(RECORDS_DIR, record[\"execution_id\"] + \".json\")",
+        "RECORDS = common.RECORDS_DIR",
+        "p = os.path.join(RUN_DIR, phase, \"samples.json\")"
+      ],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "scripts": {
+      "producers": [
+        "scripts/reacquire_hardware_baseline.py",
+        "scripts/hw_producer.py",
+        "scripts/hw_producer_reader.py",
+        "scripts/verify_reacq_pair.py",
+        "scripts/temporal_simulation_evidence_pipeline.py",
+        "scripts/run_lineage_instrumentation.py"
+      ],
+      "output_directories": [
+        "\"artifact_path\": str(artifact.resolve()),",
+        "def verify(artifact_path, path_policy=None):",
+        "with open(baseline_path, \"r\", encoding=\"utf-8\") as f:",
+        "print(f\"ERROR: Baseline not found: {baseline_path}\", file=sys.stderr)",
+        "def sidecar_path_for(artifact_path):",
+        "(config.output_dir / f\"snap_{ts}.json\").write_text(out, encoding=\"utf-8\")",
+        "sidecar_info = read_document(sidecar_path_for(artifact_path))",
+        "output_dir=args.output_dir,",
+        "artifact = Path(artifact_path)",
+        "config.output_dir.mkdir(parents=True, exist_ok=True)",
+        "self.config.output_dir.mkdir(parents=True, exist_ok=True)",
+        "matches = Path(declared).resolve() == artifact_path.resolve()",
+        "if not baseline_path.exists():",
+        "def load_baseline(baseline_path):",
+        "output_dir: Optional[Path] = None",
+        "if self.config.output_dir:",
+        "baseline_path = Path(args.baseline)",
+        "artifact_info = read_document(artifact_path)",
+        "def report_incomplete(run_id, artifact_path, reason):",
+        "output_dir = Path(args.output)",
+        "fpath = self.config.output_dir / fname",
+        "output_dir.mkdir(parents=True, exist_ok=True)",
+        "print(f\"Output dir: {config.output_dir or 'none'}\")",
+        "if config.output_dir:",
+        "match = FILENAME_RE.match(artifact_path.name)",
+        "declared = sidecar_obj.get(\"artifact_path\")"
+      ],
+      "subprocess_tools": [
+        "nvcc",
+        "python_subprocess"
+      ]
+    },
+    "tests": {
+      "producers": [
+        "tests/workspace_tests.py",
+        "tests/hardware_baseline.py"
+      ],
+      "output_directories": [
+        "def save_report_fallback(self, output_path: str, allow_non_pass: bool = False):",
+        "print(f\"Fallback report saved to {output_path}\", file=sys.stderr)",
+        "Path(output_path).write_text(json.dumps(report, indent=2))",
+        "summary_path = Path(output_path).with_suffix(\".summary.json\")",
+        "def save_report(self, output_path: str, allow_non_pass: bool = False):"
+      ],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    }
+  },
+  "file_index": {
+    "forward/hw_telemetry/acquire_telemetry.py": {
+      "producer_type": "telemetry_acquisition",
+      "output_directory_count": 10,
+      "mkdir_count": 3,
+      "subprocess_count": 1,
+      "write_count": 0,
+      "output_file_count": 3
+    },
+    "forward/hw_telemetry/acquire_telemetry_v2.py": {
+      "producer_type": "telemetry_acquisition",
+      "output_directory_count": 10,
+      "mkdir_count": 4,
+      "subprocess_count": 1,
+      "write_count": 0,
+      "output_file_count": 4
+    },
+    "forward/hw_telemetry/evidence_qualification.py": {
+      "producer_type": "evidence_qualification_producer",
+      "output_directory_count": 5,
+      "mkdir_count": 0,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "forward/hw_telemetry/provenance_all.py": {
+      "producer_type": "provenance_producer",
+      "output_directory_count": 7,
+      "mkdir_count": 2,
+      "subprocess_count": 1,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "forward/perf_attribution/attribute_performance.py": {
+      "producer_type": "perf_attribution_producer",
+      "output_directory_count": 10,
+      "mkdir_count": 2,
+      "subprocess_count": 1,
+      "write_count": 0,
+      "output_file_count": 2
+    },
+    "forward/d273/common.py": {
+      "producer_type": "d273_common",
+      "output_directory_count": 3,
+      "mkdir_count": 1,
+      "subprocess_count": 1,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "forward/d273/exec_a_production_cpu.py": {
+      "producer_type": "execution_producer",
+      "output_directory_count": 0,
+      "mkdir_count": 0,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "forward/d273/exec_b_reference_independent.py": {
+      "producer_type": "execution_producer",
+      "output_directory_count": 0,
+      "mkdir_count": 0,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "forward/d273/exec_c_production_gpu.py": {
+      "producer_type": "execution_producer",
+      "output_directory_count": 0,
+      "mkdir_count": 0,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "forward/d273/compare.py": {
+      "producer_type": "comparison_producer",
+      "output_directory_count": 5,
+      "mkdir_count": 0,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 1
+    },
+    "scripts/reacquire_hardware_baseline.py": {
+      "producer_type": "reacquisition_producer",
+      "output_directory_count": 10,
+      "mkdir_count": 2,
+      "subprocess_count": 2,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "scripts/hw_producer.py": {
+      "producer_type": "hardware_producer",
+      "output_directory_count": 0,
+      "mkdir_count": 0,
+      "subprocess_count": 7,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "scripts/hw_producer_reader.py": {
+      "producer_type": "hardware_producer_reader",
+      "output_directory_count": 9,
+      "mkdir_count": 2,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 1
+    },
+    "scripts/verify_reacq_pair.py": {
+      "producer_type": "reacquisition_producer",
+      "output_directory_count": 7,
+      "mkdir_count": 0,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "tests/workspace_tests.py": {
+      "producer_type": "test_runner",
+      "output_directory_count": 5,
+      "mkdir_count": 0,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "tests/hardware_baseline.py": {
+      "producer_type": "hardware_baseline_test",
+      "output_directory_count": 0,
+      "mkdir_count": 0,
+      "subprocess_count": 2,
+      "write_count": 0,
+      "output_file_count": 0
+    },
+    "scripts/temporal_simulation_evidence_pipeline.py": {
+      "producer_type": "temporal_evidence_pipeline",
+      "output_directory_count": 0,
+      "mkdir_count": 4,
+      "subprocess_count": 1,
+      "write_count": 0,
+      "output_file_count": 2
+    },
+    "scripts/run_lineage_instrumentation.py": {
+      "producer_type": "lineage_instrumentation",
+      "output_directory_count": 0,
+      "mkdir_count": 2,
+      "subprocess_count": 0,
+      "write_count": 0,
+      "output_file_count": 3
+    }
+  },
+  "summary": {
+    "total_producers_cataloged": 18,
+    "total_output_directories": 43,
+    "subprocess_tools": [
+      "nvcc",
+      "nvidia-smi",
+      "python_subprocess"
+    ],
+    "folders": [
+      "forward",
+      "scripts",
+      "tests"
+    ],
+    "producer_types": [
+      "temporal_evidence_pipeline",
+      "test_runner",
+      "d273_common",
+      "lineage_instrumentation",
+      "telemetry_acquisition",
+      "hardware_producer_reader",
+      "evidence_qualification_producer",
+      "perf_attribution_producer",
+      "provenance_producer",
+      "hardware_producer",
+      "hardware_baseline_test",
+      "comparison_producer",
+      "execution_producer",
+      "reacquisition_producer"
+    ]
+  }
+}

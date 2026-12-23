@@ -1,0 +1,51 @@
+{
+  "run_id": "PERFATT-20261221-004555-404b77ce",
+  "reference_telemetry_run": "HWTEL-20261212-185234-bc2280ed",
+  "reference_d273_config": {
+    "grid": {
+      "N": 256,
+      "x_min": -8.0,
+      "x_max": 8.0
+    },
+    "potential": {
+      "type": "harmonic_oscillator",
+      "omega": 1.0,
+      "mass": 1.0
+    },
+    "initial_condition": {
+      "kind": "gaussian",
+      "x0": 0.0,
+      "k0": 0.5,
+      "sigma": 1.0
+    },
+    "timestep": 0.01,
+    "steps": 200,
+    "hbar": 1.0,
+    "mass": 1.0,
+    "boundary": "periodic (Strang splitting, no absorber)"
+  },
+  "python": {
+    "executable": "C:\\Users\\krist\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\\python.exe",
+    "version": "3.11.9"
+  },
+  "cupy": {
+    "version": "14.2.0",
+    "device_count": 1,
+    "device_0": {
+      "name": "NVIDIA RTX A1000 6GB Laptop GPU",
+      "compute_capability": "8.6",
+      "multi_processor_count": 20,
+      "clock_rate_khz": 1297000
+    }
+  },
+  "nvidia_smi_version": {
+    "exit_code": 0,
+    "stdout": "NVIDIA-SMI version  : 597.06\nNVML version        : 597.06\nDRIVER version      : 597.06\nCUDA Version        : 13.2\n",
+    "stderr": "",
+    "timestamp": "2026-12-21T00:45:58.383184+00:00",
+    "cmd": [
+      "C:\\Windows\\system32\\nvidia-smi.exe",
+      "--version"
+    ]
+  }
+}

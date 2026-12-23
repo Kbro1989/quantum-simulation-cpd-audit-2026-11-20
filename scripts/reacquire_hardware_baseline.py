@@ -16,6 +16,10 @@ import hashlib
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Contract version for producer identity and output sidecar. Bump deliberately
+# when either the identity block or the sidecar schema changes.
+PRODUCER_VERSION = "2026.12.20-identity"
+
 def utc_now():
     return datetime.now(timezone.utc).isoformat()
 
@@ -52,6 +56,38 @@ def get_git_hash(path):
         return out if rc == 0 else None
     except Exception:
         return None
+
+def producer_identity(run_id, started_utc, started_mono):
+    """Identity of this executable, computed before any hardware measurement."""
+    path = Path(__file__).resolve()
+    st = path.stat()
+    return {
+        "producer_path": str(path),
+        "producer_sha256": sha256_file(path),
+        "producer_size_bytes": st.st_size,
+        "producer_mtime": datetime.fromtimestamp(st.st_mtime, timezone.utc).isoformat(),
+        "producer_version": PRODUCER_VERSION,
+        "producer_commit": get_git_hash(str(path.parent.parent)),
+        "python_executable": sys.executable,
+        "python_version": sys.version.split()[0],
+        "run_id": run_id,
+        "started_at_utc": started_utc,
+        "started_at_monotonic_s": started_mono,
+    }
+
+def report_incomplete(run_id, artifact_path, reason):
+    """Structured stderr report when evidence publication did not complete."""
+    artifact = Path(artifact_path)
+    report = {
+        "status": "incomplete",
+        "stage": "sidecar_publication",
+        "reason": reason,
+        "run_id": run_id,
+        "artifact_path": str(artifact.resolve()),
+        "artifact_preserved": artifact.exists(),
+        "artifact_admissible": False,
+    }
+    print(json.dumps(report, indent=2), file=sys.stderr)
 
 def load_baseline(baseline_path):
     try:
@@ -178,9 +214,12 @@ def main():
     
     output_dir.mkdir(parents=True, exist_ok=True)
     
-    # Generate unique output filename
+    # Generate unique output filename (run_id is the identity; never overwrite)
     run_id = f"REACQ-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}-{os.urandom(4).hex()}"
     output_file = output_dir / f"{run_id}.json"
+    if output_file.exists():
+        print(f"ERROR: refusing to overwrite existing output: {output_file}", file=sys.stderr)
+        return 1
     
     # Load baseline
     baseline = load_baseline(baseline_path)
@@ -191,10 +230,14 @@ def main():
     # Start timing
     started_mono = mono_now()
     started_utc = utc_now()
+
+    # Producer identity, computed before the first hardware measurement
+    producer = producer_identity(run_id, started_utc, started_mono)
     
     # Build snapshot
     snapshot = {
         "run_id": run_id,
+        "producer": producer,
         "started_at_utc": started_utc,
         "started_at_monotonic_s": started_mono,
         "baseline_file": str(baseline_path.resolve()),
@@ -425,11 +468,41 @@ def main():
     output_file.parent.mkdir(parents=True, exist_ok=True)
     with open(output_file, "w") as f:
         json.dump(snapshot, f, indent=2, default=str)
-    
+
+    # Sidecar manifest with the completed artifact's identity. The artifact cannot
+    # contain its own final SHA-256, so the manifest is written alongside it.
+    sidecar_file = output_file.with_suffix(".manifest.json")
+    manifest = {
+        "schema": "quantumlab-reacquisition-manifest-1.0",
+        "artifact_path": str(output_file.resolve()),
+        "artifact_size_bytes": output_file.stat().st_size,
+        "artifact_sha256": sha256_file(output_file),
+        "run_id": run_id,
+        "producer": producer,
+        "created_utc": utc_now(),
+        "note": "External manifest: the artifact cannot contain its own final SHA-256.",
+    }
+    try:
+        with open(sidecar_file, "w") as f:
+            json.dump(manifest, f, indent=2)
+    except IsADirectoryError:
+        report_incomplete(run_id, output_file, "SIDECAR_PATH_NOT_WRITABLE")
+        return 1
+    except PermissionError:
+        report_incomplete(run_id, output_file, "SIDECAR_PERMISSION_DENIED")
+        return 1
+    except OSError:
+        report_incomplete(run_id, output_file, "SIDECAR_WRITE_FAILED")
+        return 1
+    except (TypeError, ValueError):
+        report_incomplete(run_id, output_file, "SIDECAR_SERIALIZATION_FAILED")
+        return 1
+
     print(json.dumps({
         "status": "written",
         "run_id": snapshot["run_id"],
         "output": str(output_file.resolve()),
+        "sidecar": str(sidecar_file.resolve()),
         "comparison_fields": len(snapshot.get("comparison", {}).get("fields", [])),
         "gpu_cupy_status": snapshot["measurements"].get("cuda", {}).get("state"),
     }, indent=2))

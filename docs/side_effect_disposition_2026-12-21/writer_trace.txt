@@ -1,0 +1,122 @@
+== PERFATT writer: forward/perf_attribution/attribute_performance.py ==
+-- lines 45-60 --
+    "steps": 200,
+    "hbar": 1.0,
+    "mass": 1.0,
+    "boundary": "periodic (Strang splitting, no absorber)",
+}
+
+RUN_ID = f"PERFATT-{datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:8]}"
+RUN_DIR = os.path.join(RECORDS, RUN_ID)
+os.makedirs(RUN_DIR, exist_ok=True)
+
+PYTHON_EXE = sys.executable
+
+
+def run_cmd(cmd, timeout=30):
+    t0 = datetime.now(timezone.utc).isoformat()
+    try:
+-- lines 290-320 --
+    cpu_time = time.perf_counter() - t0
+    cpu_energy = float(total_energy_expectation(psi, V, hbar=1.0, m=1.0))
+    print(f"  CPU total: {cpu_time:.3f} s, energy: {cpu_energy}")
+
+    # Compile report
+    report = {
+        "run_id": RUN_ID,
+        "date": datetime.now(timezone.utc).isoformat(),
+        "reference_telemetry_run": "HWTEL-20261212-185234-bc2280ed",
+        "pinned_config": PINNED_CONFIG,
+        "environment": get_environment_identity(),
+        "host_wallclock": host_result,
+        "cuda_events": cuda_result,
+        "nsys_profile": nsys_result,
+        "cpu_baseline": {"total_time_sec": cpu_time, "final_energy": cpu_energy},
+        "attribution": {
+            "gpu_host_vs_cuda_overhead_sec": host_result["avg_step_sec"] - cuda_result["avg_step_sec"],
+            "host_vs_cuda_ratio": host_result["avg_step_sec"] / cuda_result["avg_step_sec"] if cuda_result["avg_step_sec"] > 0 else None,
+            "gpu_vs_cpu_ratio": host_result["avg_step_sec"] / (cpu_time / 200) if cpu_time > 0 else None,
+        },
+    }
+
+    with open(os.path.join(RUN_DIR, "performance_attribution_report.json"), "w", encoding="utf-8") as f:
+        json.dump(report, f, indent=2, default=str); f.write("\n")
+
+    print(f"\nComplete. Run ID: {RUN_ID}")
+    print(f"Host avg step: {host_result['avg_step_sec']*1000:.3f} ms")
+    print(f"CUDA event avg: {cuda_result['avg_step_sec']*1000:.3f} ms")
+    print(f"CPU avg step: {cpu_time/200*1000:.3f} ms")
+    print(f"Report: {RUN_DIR}/performance_attribution_report.json")
+    return 0
+
+== PERFATT caller: tests/workspace_tests.py ==
+-- lines 373-401 --
+class PerformanceAttributionWorkspaceTest(WorkspaceTest):
+    """Tests for forward/perf_attribution/ workspace."""
+    
+    def __init__(self):
+        super().__init__("forward/perf_attribution")
+    
+    def run(self) -> List[WorkspaceTestResult]:
+        tests = [
+            ("attribute_performance_runs", self._test_attribute_performance),
+            ("diagnostics_exist", self._test_diagnostics_exist),
+        ]
+        
+        for name, test_func in tests:
+            self._run_with_timing(name, test_func)
+        return self.results
+    
+    def _test_attribute_performance(self) -> Dict[str, Any]:
+        """Test attribute_performance.py runs and produces valid output."""
+        from hardware_baseline import run_cmd
+        code, stdout, stderr, _, _ = run_cmd([
+            sys.executable, "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/forward/perf_attribution/attribute_performance.py"
+        ], timeout=60)
+        
+        if code != 0:
+            return {'outcome': TestOutcome.FAIL, 'error': stderr[:500],
+                    'classification': 'script_failure'}
+        
+        return {'outcome': TestOutcome.PASS}
+    
+
+== evidence report writer: forward/hw_telemetry/evidence_qualification.py ==
+-- lines 10-20 --
+- INDEPENDENTLY_VERIFIED: cross-source confirmed (e.g., NVML+WMI GPU name match, CuPy+NVML GPU identity)
+
+Also correlates solver execution intervals with telemetry windows.
+"""
+
+import json
+import os
+from datetime import datetime, timezone
+
+BASE = r"C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20"
+d = os.path.join(BASE, "forward", "hw_telemetry", "records")
+-- lines 165-175 --
+    "phase_sample_counts": {p: len(load_phase(p)) for p in phases},
+    "total_samples": len(all_samples),
+}
+
+# Save
+out = os.path.join(RUN_DIR, "evidence_qualification_report.json")
+with open(out, "w", encoding="utf-8") as f:
+    json.dump(report, f, indent=2, default=str); f.write("\n")
+
+print(f"Report saved to {out}")
+print(json.dumps(report, indent=2, default=str))
+
+== evidence report caller: tests/workspace_tests.py ==
+-- lines 343-353 --
+    def _test_evidence_qualification(self) -> Dict[str, Any]:
+        """Test evidence qualification script runs."""
+        from hardware_baseline import run_cmd
+        code, stdout, stderr, _, _ = run_cmd([
+            sys.executable, "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/forward/hw_telemetry/evidence_qualification.py"
+        ], timeout=30)
+        
+        if code != 0:
+            return {'outcome': TestOutcome.FAIL, 'error': stderr[:500], 
+                    'classification': 'script_failure'}
+        return {'outcome': TestOutcome.PASS}

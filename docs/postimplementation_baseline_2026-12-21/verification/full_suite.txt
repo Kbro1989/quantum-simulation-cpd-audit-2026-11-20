@@ -1,0 +1,44 @@
+============================================================
+HARDWARE BASELINE WORKSPACE TEST RUNNER
+============================================================
+
+Running forward/hw_telemetry tests...
+  nvidia_smi_probe: pass (188.4ms)
+  cupy_probe: pass (6313.5ms)
+  cpu_detailed_probe: pass (4232.5ms)
+  cuda_toolkit_probe: pass (30.1ms)
+  snapshot_baseline_comparison: partial [representation_or_environment_difference] (3053.4ms)
+  hardcoded_detection: pass (2879.0ms)
+  evidence_qualification: pass (240.0ms)
+  na_roundtrip_validation: pass (0.0ms)
+  negative_hardcoded_test: pass (0.0ms)
+
+Running forward/perf_attribution tests...
+  attribute_performance_runs: pass (8674.8ms)
+  diagnostics_exist: pass (1.0ms)
+
+Running forward/d273 tests...
+  three_way_replication: pass (0.9ms)
+  tolerance_derivation: pass (0.2ms)
+
+Running nvidia_validation tests...
+  domain19_cuda_residency_probe: pass (2.6ms)
+  domain20_fft_performance_probe: pass (1.7ms)
+  domain21_precision_zero_floor_probe: partial [missing_evidence] (0.7ms)
+  domain22_memory_scaling_probe: partial [missing_evidence] (1.1ms)
+  domain23_power_thermal_probe: partial [missing_evidence] (1.0ms)
+  domain24_architecture_comparison_probe: partial [missing_evidence] (0.8ms)
+  domain27_zero_floor_probe: partial [missing_evidence] (1.3ms)
+
+Running evidence/phase37-39 tests...
+  phase37_numerical_lineage: pass (0.7ms)
+  phase38_visualization_attribution: pass (0.8ms)
+  phase39_historical_geometry: partial [missing_evidence] (0.5ms)
+
+Running quantumlab tests...
+  core_imports: partial [dependency_unavailable] (3.4ms)
+  solver_probes: partial [dependency_unavailable] (202.8ms)
+
+Report saved to verification/full_suite.json
+Summary saved to verification\full_suite.summary.json
+exit: 3

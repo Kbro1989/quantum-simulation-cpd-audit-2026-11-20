@@ -1,0 +1,21 @@
+Test-harness side effects from in-workspace full-suite runs, not part of the reporting-contract patch.
+None are staged or committed.
+
+1. forward/hw_telemetry/records/HWTEL-20261212-215131-21c43a80/evidence_qualification_report.json
+   Tracked, modified. Before SHA-256: 37adcd3d816fb3bb88dabeadc90a5063033b24f42999852f771a1610fae3f80f
+   After  SHA-256: dd9e4e9a849d5ecb2086160e88ffb9f144a4dcb80fc503974769284733fed945
+   Diff: only the "date" field changed from 2026-12-16T03:52:41.694446+00:00 to
+   2026-12-21T00:48:45.955192+00:00. All evidence content remains otherwise identical.
+
+2. Untracked test-generated performance records created by attribute_performance_runs:
+   forward/perf_attribution/records/PERFATT-20261221-003531-a58f1944
+   forward/perf_attribution/records/PERFATT-20261221-003716-4db43942
+   forward/perf_attribution/records/PERFATT-20261221-003808-ad05cf31
+   forward/perf_attribution/records/PERFATT-20261221-003845-65159816
+   forward/perf_attribution/records/PERFATT-20261221-003915-c536ce47
+   forward/perf_attribution/records/PERFATT-20261221-004013-a296f448
+   forward/perf_attribution/records/PERFATT-20261221-004429-9c7f24a9
+   forward/perf_attribution/records/PERFATT-20261221-004555-404b77ce
+   forward/perf_attribution/records/PERFATT-20261221-004846-b60a300a
+
+Ignored cache directories (for example tests/__pycache__) are not source, dependency, or workstream changes.

@@ -16,7 +16,9 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import time
+import traceback
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from dataclasses import dataclass, field, asdict
@@ -68,6 +70,7 @@ class TestOutcome(Enum):
     DEPENDENCY_UNAVAILABLE = "dependency_unavailable"
     MISSING_EVIDENCE = "missing_evidence"
     EXPLICITLY_BLOCKED = "explicitly_blocked"
+    ERROR = "error"
 
 
 @dataclass
@@ -79,6 +82,7 @@ class WorkspaceTestResult:
     duration_ms: float
     timestamp_utc: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     classification: Optional[str] = None  # ArtifactStatus value if applicable
+    phase: str = "test"
     
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -86,6 +90,7 @@ class WorkspaceTestResult:
             'test_name': self.test_name,
             'outcome': self.outcome.value,
             'classification': self.classification,
+            'phase': self.phase,
             'details': self.details,
             'duration_ms': self.duration_ms,
             'timestamp_utc': self.timestamp_utc,
@@ -129,9 +134,10 @@ class WorkspaceTest:
         """Run all tests for this workspace."""
         raise NotImplementedError
     
-    def _record_result(self, test_name: str, outcome: TestOutcome, 
+    def _record_result(self, test_name: str, outcome: TestOutcome,
                        details: Dict[str, Any], duration_ms: float,
-                       classification: Optional[str] = None) -> WorkspaceTestResult:
+                       classification: Optional[str] = None,
+                       phase: str = "test") -> WorkspaceTestResult:
         # Recursively convert enums to values in details
         def convert_enums(obj):
             if isinstance(obj, Enum):
@@ -141,7 +147,7 @@ class WorkspaceTest:
             elif isinstance(obj, list):
                 return [convert_enums(v) for v in obj]
             return obj
-        
+
         details = convert_enums(details)
         result = WorkspaceTestResult(
             workspace=self.workspace_name,
@@ -150,23 +156,55 @@ class WorkspaceTest:
             details=details,
             duration_ms=duration_ms,
             classification=classification,
+            phase=phase,
         )
         self.results.append(result)
         return result
     
     def _run_with_timing(self, test_name: str, test_func) -> WorkspaceTestResult:
         """Run a test function with timing and classification."""
+        phase = "test"
         t0 = time.perf_counter()
         try:
             details = test_func()
-            outcome = details.get('outcome', TestOutcome.PASS)
-            classification = details.get('classification')
+            if not isinstance(details, dict):
+                details = {
+                    "result": details,
+                    "error": {
+                        "phase": phase,
+                        "exception_type": "InvalidTestResult",
+                        "exception_message": "test function did not return a dict",
+                        "traceback": "",
+                    },
+                }
+                outcome = TestOutcome.ERROR
+                classification = "error"
+            else:
+                outcome = details.get("outcome", TestOutcome.PASS)
+                if not isinstance(outcome, TestOutcome):
+                    details["error"] = {
+                        "phase": phase,
+                        "exception_type": "InvalidOutcome",
+                        "exception_message": f"outcome is not a TestOutcome: {outcome!r}",
+                        "traceback": "",
+                    }
+                    outcome = TestOutcome.ERROR
+                    classification = "error"
+                else:
+                    classification = details.get("classification")
         except Exception as exc:
-            details = {'error': f'{type(exc).__name__}: {exc}'}
+            details = {
+                "error": {
+                    "phase": phase,
+                    "exception_type": type(exc).__name__,
+                    "exception_message": str(exc),
+                    "traceback": traceback.format_exc(),
+                }
+            }
             outcome = TestOutcome.ERROR
-            classification = 'unknown'
+            classification = "error"
         duration_ms = (time.perf_counter() - t0) * 1000
-        return self._record_result(test_name, outcome, details, duration_ms, classification)
+        return self._record_result(test_name, outcome, details, duration_ms, classification, phase=phase)
 
 
 # ============================================================================
@@ -630,74 +668,331 @@ class TestRunner:
         print("=" * 60)
         print("HARDWARE BASELINE WORKSPACE TEST RUNNER")
         print("=" * 60)
-        
+
         all_results = []
         for test in self.workspace_tests:
             print(f"\nRunning {test.workspace_name} tests...")
-            results = test.run()
-            all_results.extend(results)
-            
-            # Print summary
+            t0 = time.perf_counter()
+            try:
+                results = test.run()
+                if not isinstance(results, list):
+                    raise TypeError(
+                        f"workspace {test.workspace_name}.run() returned "
+                        f"{type(results).__name__}, expected list"
+                    )
+                all_results.extend(results)
+            except Exception as exc:
+                duration_ms = (time.perf_counter() - t0) * 1000
+                all_results.append(WorkspaceTestResult(
+                    workspace=test.workspace_name,
+                    test_name=f"{test.workspace_name}:run",
+                    outcome=TestOutcome.ERROR,
+                    details={
+                        "error": {
+                            "phase": "workspace",
+                            "exception_type": type(exc).__name__,
+                            "exception_message": str(exc),
+                            "traceback": traceback.format_exc(),
+                        }
+                    },
+                    duration_ms=duration_ms,
+                    classification="error",
+                    phase="workspace",
+                ))
+                print(
+                    f"  {test.workspace_name}:run: ERROR "
+                    f"({type(exc).__name__}: {exc})",
+                    file=sys.stderr,
+                )
+                continue
+
             for r in results:
                 classification = f" [{r.classification}]" if r.classification else ""
                 print(f"  {r.test_name}: {r.outcome.value}{classification} ({r.duration_ms:.1f}ms)")
-        
+
         self.all_results = all_results
         return self.generate_report()
-    
-    def generate_report(self) -> Dict[str, Any]:
+
+    def generate_report(self, allow_non_pass: bool = False) -> Dict[str, Any]:
         """Generate comprehensive test report with provenance."""
         total = len(self.all_results)
-        by_outcome = {}
-        by_classification = {}
+        by_outcome = {outcome.value: 0 for outcome in TestOutcome}
+        by_classification: Dict[str, int] = {}
+        unclassified = 0
+
         for r in self.all_results:
-            by_outcome[r.outcome.value] = by_outcome.get(r.outcome.value, 0) + 1
+            if isinstance(r.outcome, TestOutcome):
+                by_outcome[r.outcome.value] += 1
+            else:
+                by_outcome[TestOutcome.ERROR.value] += 1
             if r.classification:
                 by_classification[r.classification] = by_classification.get(r.classification, 0) + 1
-        
+            else:
+                unclassified += 1
+
+        summary = {
+            "total_tests": total,
+            "counts": dict(by_outcome),
+            "pass_count": by_outcome[TestOutcome.PASS.value],
+            "fail_count": by_outcome[TestOutcome.FAIL.value],
+            "partial_count": by_outcome[TestOutcome.PARTIAL.value],
+            "blocked_count": by_outcome[TestOutcome.BLOCKED.value],
+            "not_run_count": by_outcome[TestOutcome.NOT_RUN.value],
+            "error_count": by_outcome[TestOutcome.ERROR.value],
+            "unavailable_count": by_outcome[TestOutcome.UNAVAILABLE.value],
+            "not_executable_count": by_outcome[TestOutcome.NOT_EXECUTABLE.value],
+            "missing_evidence_outcome_count": by_outcome[TestOutcome.MISSING_EVIDENCE.value],
+            "dependency_unavailable_outcome_count": by_outcome[TestOutcome.DEPENDENCY_UNAVAILABLE.value],
+            "test_assertion_failure_count": by_outcome[TestOutcome.TEST_ASSERTION_FAILURE.value],
+            "explicitly_blocked_count": by_outcome[TestOutcome.EXPLICITLY_BLOCKED.value],
+            "missing_evidence_count": by_classification.get("missing_evidence", 0),
+            "dependency_unavailable_classification_count": by_classification.get("dependency_unavailable", 0),
+            "test_assertion_failure_classification_count": by_classification.get("test_assertion_failure", 0),
+            "unclassified_count": unclassified,
+            "classification_total": total - unclassified,
+            "pass_rate": by_outcome[TestOutcome.PASS.value] / total * 100 if total else None,
+        }
+
         report = {
-            'timestamp_utc': datetime.now(timezone.utc).isoformat(),
-            'framework_version': '1.2.0',
-            'provenance': get_report_provenance(),
-            'total_tests': total,
-            'by_outcome': by_outcome,
-            'by_classification': by_classification,
-            'results': [r.to_dict() for r in self.all_results],
-            'summary': {
-                'pass_rate': by_outcome.get('pass', 0) / total * 100 if total > 0 else 0,
-                'fail_count': by_outcome.get('fail', 0),
-                'partial_count': by_outcome.get('partial', 0),
-                'blocked_count': by_outcome.get('blocked', 0) + by_outcome.get('not_run', 0),
-                'missing_evidence_count': by_classification.get('missing_evidence', 0),
-            }
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "framework_version": "1.3.0",
+            "reporting_contract_version": "2.0.0",
+            "provenance": get_report_provenance(),
+            "total_tests": total,
+            "by_outcome": by_outcome,
+            "by_classification": by_classification,
+            "unclassified_count": unclassified,
+            "exit_policy": {"allow_non_pass": allow_non_pass},
+            "results": [r.to_dict() for r in self.all_results],
+            "summary": summary,
         }
         return report
-    
-    def save_report(self, output_path: str):
+
+    def save_report(self, output_path: str, allow_non_pass: bool = False):
         """Save report to JSON file."""
-        report = self.generate_report()
+        report = self.generate_report(allow_non_pass=allow_non_pass)
         Path(output_path).write_text(json.dumps(report, indent=2))
         print(f"\nReport saved to {output_path}")
-        
+
         # Also save machine-readable summary
-        summary_path = Path(output_path).with_suffix('.summary.json')
-        summary = {
-            'timestamp_utc': datetime.now(timezone.utc).isoformat(),
-            'framework_version': '1.2.0',
-            'provenance': get_report_provenance(),
-            'total': len(self.all_results),
-            'pass': sum(1 for r in self.all_results if r.outcome == TestOutcome.PASS),
-            'fail': sum(1 for r in self.all_results if r.outcome == TestOutcome.FAIL),
-            'partial': sum(1 for r in self.all_results if r.outcome == TestOutcome.PARTIAL),
-            'blocked': sum(1 for r in self.all_results if r.outcome in (TestOutcome.BLOCKED, TestOutcome.NOT_RUN)),
-        }
+        summary_path = Path(output_path).with_suffix(".summary.json")
+        summary = dict(report["summary"])
+        summary["total"] = len(self.all_results)
+        summary["exit_policy"] = report["exit_policy"]
         summary_path.write_text(json.dumps(summary, indent=2))
         print(f"Summary saved to {summary_path}")
+
+
+    def save_report_fallback(self, output_path: str, allow_non_pass: bool = False):
+        """Write a valid partial report after a full-report failure."""
+        total = len(self.all_results)
+        by_outcome = {outcome.value: 0 for outcome in TestOutcome}
+        for r in self.all_results:
+            if isinstance(r.outcome, TestOutcome):
+                by_outcome[r.outcome.value] += 1
+            else:
+                by_outcome[TestOutcome.ERROR.value] += 1
+
+        report = {
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "framework_version": "1.3.0",
+            "reporting_contract_version": "2.0.0",
+            "runner_error": True,
+            "summary_partial": True,
+            "omitted_outcomes": ["summary"],
+            "exit_policy": {"allow_non_pass": allow_non_pass},
+            "total_tests": total,
+            "by_outcome": by_outcome,
+            "by_classification": {},
+            "unclassified_count": total,
+            "results": [r.to_dict() for r in self.all_results],
+            "summary": {
+                "total_tests": total,
+                "counts": by_outcome,
+                "partial": True,
+                "omitted_outcomes": ["summary"],
+                "pass_rate": None,
+            },
+        }
+        Path(output_path).write_text(json.dumps(report, indent=2))
+        print(f"Fallback report saved to {output_path}", file=sys.stderr)
+
+
+def compute_exit_code(results: List[WorkspaceTestResult], allow_non_pass: bool = False) -> int:
+    """Return the process exit code for a set of results."""
+    if not results:
+        return 4
+    for r in results:
+        if not isinstance(r.outcome, TestOutcome):
+            return 2
+    outcomes = {r.outcome for r in results}
+    if TestOutcome.ERROR in outcomes:
+        return 2
+    if TestOutcome.FAIL in outcomes:
+        return 1
+    if any(o != TestOutcome.PASS for o in outcomes):
+        return 0 if allow_non_pass else 3
+    return 0
 
 
 # ============================================================================
 # CLI
 # ============================================================================
+
+def _synthetic_result(outcome, classification=None, phase="test"):
+    return WorkspaceTestResult(
+        workspace="synthetic",
+        test_name="synthetic",
+        outcome=outcome,
+        details={},
+        duration_ms=0.0,
+        classification=classification,
+        phase=phase,
+    )
+
+
+def run_reporting_contract_self_test() -> bool:
+    """Run synthetic checks for the reporting contract."""
+    try:
+        # Every declared outcome is represented and counted.
+        r = TestRunner()
+        r.all_results = [_synthetic_result(o) for o in TestOutcome]
+        rep = r.generate_report()
+        assert rep["total_tests"] == len(TestOutcome)
+        assert sum(rep["by_outcome"].values()) == len(TestOutcome)
+        assert all(rep["by_outcome"][o.value] == 1 for o in TestOutcome)
+        assert rep["summary"]["counts"] == rep["by_outcome"]
+        assert rep["summary"]["error_count"] == 1
+        assert rep["summary"]["blocked_count"] == 1
+        assert rep["summary"]["not_run_count"] == 1
+        assert rep["exit_policy"]["allow_non_pass"] is False
+
+        # Unexpected test exceptions produce ERROR with provenance.
+        class ProbeWorkspace(WorkspaceTest):
+            def run(self):
+                return []
+
+        probe = ProbeWorkspace("probe")
+        res = probe._run_with_timing("boom", lambda: 1 / 0)
+        assert res.outcome == TestOutcome.ERROR
+        assert res.phase == "test"
+        assert res.details["error"]["exception_type"] == "ZeroDivisionError"
+        assert res.details["error"]["traceback"]
+
+        # Invalid outcomes and non-dict results become ERROR.
+        bad_outcome = probe._run_with_timing("bad", lambda: {"outcome": "pass"})
+        assert bad_outcome.outcome == TestOutcome.ERROR
+        assert bad_outcome.details["error"]["exception_type"] == "InvalidOutcome"
+        non_dict = probe._run_with_timing("nondict", lambda: 42)
+        assert non_dict.outcome == TestOutcome.ERROR
+        assert non_dict.details["error"]["exception_type"] == "InvalidTestResult"
+
+        # Workspace-level exceptions become ERROR and do not abort the run.
+        class BoomWorkspace(WorkspaceTest):
+            def run(self):
+                raise RuntimeError("workspace boom")
+
+        class PassWorkspace(WorkspaceTest):
+            def run(self):
+                return [self._record_result("pass", TestOutcome.PASS, {}, 0.0)]
+
+        runner2 = TestRunner()
+        runner2.workspace_tests = [BoomWorkspace("boom"), PassWorkspace("pass")]
+        rep2 = runner2.run_all()
+        assert any(x.outcome == TestOutcome.ERROR and x.phase == "workspace" for x in runner2.all_results)
+        assert any(x.outcome == TestOutcome.PASS and x.workspace == "pass" for x in runner2.all_results)
+        assert rep2["total_tests"] == 2
+        assert rep2["summary"]["error_count"] == 1
+
+        # BLOCKED and NOT_RUN remain separate.
+        runner3 = TestRunner()
+        runner3.all_results = [
+            _synthetic_result(TestOutcome.BLOCKED),
+            _synthetic_result(TestOutcome.NOT_RUN),
+        ]
+        rep3 = runner3.generate_report()
+        assert rep3["summary"]["blocked_count"] == 1
+        assert rep3["summary"]["not_run_count"] == 1
+        assert rep3["summary"]["counts"]["blocked"] == 1
+        assert rep3["summary"]["counts"]["not_run"] == 1
+
+        # Exit-code matrix.
+        cases = [
+            ([TestOutcome.PASS], 0),
+            ([TestOutcome.FAIL], 1),
+            ([TestOutcome.ERROR], 2),
+            ([TestOutcome.PARTIAL], 3),
+            ([TestOutcome.FAIL, TestOutcome.PARTIAL], 1),
+            ([TestOutcome.ERROR, TestOutcome.FAIL], 2),
+            ([TestOutcome.ERROR, TestOutcome.PARTIAL], 2),
+            ([], 4),
+        ]
+        for outcomes, expected in cases:
+            results = [_synthetic_result(o) for o in outcomes]
+            actual = compute_exit_code(results)
+            assert actual == expected, (outcomes, actual, expected)
+
+        # Opt-in exit policy changes only the exit code.
+        assert compute_exit_code([_synthetic_result(TestOutcome.PARTIAL)], allow_non_pass=True) == 0
+        assert compute_exit_code([_synthetic_result(TestOutcome.FAIL)], allow_non_pass=True) == 1
+        assert compute_exit_code([_synthetic_result(TestOutcome.ERROR)], allow_non_pass=True) == 2
+        assert compute_exit_code([], allow_non_pass=True) == 4
+        rep4 = TestRunner().generate_report(allow_non_pass=True)
+        assert rep4["exit_policy"]["allow_non_pass"] is True
+
+        # Report-generation failure path: unwritable parent raises and is not a false success.
+        runner5 = TestRunner()
+        runner5.all_results = [_synthetic_result(TestOutcome.PARTIAL)]
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                runner5.save_report(Path(tmp) / "missing" / "report.json")
+                raise AssertionError("expected save_report failure")
+            except OSError:
+                pass
+
+        runner6 = TestRunner()
+        runner6.all_results = [_synthetic_result(TestOutcome.PARTIAL)]
+        with tempfile.TemporaryDirectory() as tmp:
+            fallback_path = Path(tmp) / "fallback.json"
+            runner6.save_report_fallback(str(fallback_path))
+            fb = json.loads(fallback_path.read_text(encoding="utf-8"))
+            assert fb["runner_error"] is True
+            assert fb["summary_partial"] is True
+            assert "summary" in fb["omitted_outcomes"]
+            assert fb["total_tests"] == 1
+            assert sum(fb["by_outcome"].values()) == 1
+        assert compute_exit_code(runner2.all_results) == 2
+
+        # --allow-non-pass changes only exit policy, not semantic results.
+        runner7 = TestRunner()
+        runner7.all_results = [
+            _synthetic_result(TestOutcome.PARTIAL),
+            _synthetic_result(TestOutcome.BLOCKED),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            partial_path = Path(tmp) / "partial.json"
+            allow_path = Path(tmp) / "allow.json"
+            runner7.save_report(str(partial_path))
+            runner7.save_report(str(allow_path), allow_non_pass=True)
+            partial = json.loads(partial_path.read_text(encoding="utf-8"))
+            allow = json.loads(allow_path.read_text(encoding="utf-8"))
+
+        def semantic(result):
+            return {k: v for k, v in result.items() if k not in ("duration_ms", "timestamp_utc")}
+
+        assert [semantic(r) for r in partial["results"]] == [semantic(r) for r in allow["results"]]
+        assert partial["by_outcome"] == allow["by_outcome"]
+        assert partial["by_classification"] == allow["by_classification"]
+        assert partial["summary"]["counts"] == allow["summary"]["counts"]
+        assert partial["exit_policy"]["allow_non_pass"] is False
+        assert allow["exit_policy"]["allow_non_pass"] is True
+
+        print("reporting-contract self-test: PASS")
+        return True
+    except Exception as exc:
+        print(f"reporting-contract self-test: FAIL: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return False
+
 
 def main():
     import argparse
@@ -705,27 +1000,45 @@ def main():
     parser.add_argument("--workspace", help="Run tests for specific workspace only")
     parser.add_argument("--output", help="Save report to JSON file")
     parser.add_argument("--pretty", action="store_true", help="Pretty-print JSON")
+    parser.add_argument("--self-test", action="store_true", help="Run reporting-contract synthetic tests and exit")
+    parser.add_argument("--allow-non-pass", action="store_true", help="Exit 0 for non-PASS outcomes that are not FAIL/ERROR; recorded results are unchanged")
     args = parser.parse_args()
-    
+
+    if args.self_test:
+        return 0 if run_reporting_contract_self_test() else 1
+
     runner = TestRunner()
-    
+
     if args.workspace:
-        # Filter to specific workspace
         runner.workspace_tests = [t for t in runner.workspace_tests if args.workspace in t.workspace_name]
         if not runner.workspace_tests:
-            print(f"Workspace '{args.workspace}' not found")
-            return 1
-    
-    report = runner.run_all()
-    
-    if args.output:
-        runner.save_report(args.output)
-    else:
-        print(json.dumps(report, indent=2 if args.pretty else None))
-    
-    # Exit code based on failures (not partial/blocked which are missing evidence)
-    fail_count = sum(1 for r in runner.all_results if r.outcome == TestOutcome.FAIL)
-    return 1 if fail_count > 0 else 0
+            print(f"Workspace '{args.workspace}' not found", file=sys.stderr)
+            return 4
+
+    try:
+        report = runner.run_all()
+        fallback_used = False
+        if args.output:
+            try:
+                runner.save_report(args.output, args.allow_non_pass)
+            except Exception as save_exc:
+                print(f"full report save failed: {type(save_exc).__name__}: {save_exc}", file=sys.stderr)
+                try:
+                    runner.save_report_fallback(args.output, args.allow_non_pass)
+                    fallback_used = True
+                except Exception as fallback_exc:
+                    print(f"fallback report save failed: {type(fallback_exc).__name__}: {fallback_exc}", file=sys.stderr)
+                    return 4
+        else:
+            print(json.dumps(report, indent=2 if args.pretty else None))
+    except Exception as exc:
+        print(f"runner failure: {type(exc).__name__}: {exc}", file=sys.stderr)
+        traceback.print_exc(file=sys.stderr)
+        return 4
+
+    if fallback_used:
+        return 2
+    return compute_exit_code(runner.all_results, args.allow_non_pass)
 
 
 if __name__ == "__main__":

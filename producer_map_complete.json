@@ -1,0 +1,5134 @@
+{
+  "repository": "quantum-simulation-cpd-audit-2026-11-20",
+  "head": "ef28ed40bdef5252a8de5f21bb909d26eed664a8",
+  "scan_date": "2026-12-22",
+  "producers_by_category": {
+    "temporal_evidence_pipeline": [
+      {
+        "file": "scripts/temporal_simulation_evidence_pipeline.py",
+        "size_bytes": 25560,
+        "producer_type": "temporal_evidence_pipeline",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [
+          {
+            "line": 381,
+            "code": "r = subprocess.run(cmd, capture_output=True, text=True)"
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 248,
+            "code": "np.savez_compressed("
+          },
+          {
+            "line": 288,
+            "code": "np.savez_compressed("
+          },
+          {
+            "line": 329,
+            "code": "np.savez_compressed("
+          },
+          {
+            "line": 575,
+            "code": "f.write(\"checkpoint_index,dimension,time,norm_integral,norm_raw_sum,max_density,mean_density,std_density\\n\")"
+          },
+          {
+            "line": 577,
+            "code": "f.write(f\"{m['checkpoint_index']},{m['dimension']},{m['time']:.6f},\""
+          },
+          {
+            "line": 600,
+            "code": "json.dump(manifest, f, indent=2)"
+          },
+          {
+            "line": 617,
+            "code": "json.dump(combined, f, indent=2)"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 34,
+            "code": "OUT_ROOT.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 236,
+            "code": "os.makedirs(out_dir, exist_ok=True)"
+          },
+          {
+            "line": 244,
+            "code": "os.makedirs(out_dir, exist_ok=True)"
+          },
+          {
+            "line": 276,
+            "code": "os.makedirs(out_dir, exist_ok=True)"
+          },
+          {
+            "line": 284,
+            "code": "os.makedirs(out_dir, exist_ok=True)"
+          },
+          {
+            "line": 317,
+            "code": "os.makedirs(out_dir, exist_ok=True)"
+          },
+          {
+            "line": 325,
+            "code": "os.makedirs(out_dir, exist_ok=True)"
+          },
+          {
+            "line": 530,
+            "code": "os.makedirs(frame_dir, exist_ok=True)"
+          },
+          {
+            "line": 531,
+            "code": "os.makedirs(numerical_dir, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import os",
+          "import sys",
+          "import json",
+          "import hashlib",
+          "import subprocess",
+          "import numpy as np",
+          "from datetime import datetime, timezone",
+          "from pathlib import Path",
+          "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+          "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+          "from quantumlab.solvers.split_step_1d import SplitStep1DSolver",
+          "from quantumlab.solvers.split_step_2d import SplitStep2DSolver",
+          "from quantumlab.solvers.split_step_3d import SplitStep3DSolver",
+          "from quantumlab.potentials import HarmonicOscillator, GaussianBarrier",
+          "import matplotlib",
+          "import matplotlib.pyplot as plt",
+          "import matplotlib",
+          "import matplotlib.pyplot as plt",
+          "import matplotlib",
+          "import matplotlib.pyplot as plt"
+        ]
+      }
+    ],
+    "validation_analysis": [
+      {
+        "file": "scripts/domain27_ieee754_reference.py",
+        "size_bytes": 11724,
+        "producer_type": "validation_analysis",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 295,
+            "code": "baseline_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'benchmarks', 'domain27', 'baseline_preservation.json'))"
+          },
+          {
+            "line": 296,
+            "code": "os.makedirs(os.path.dirname(baseline_path), exist_ok=True)"
+          },
+          {
+            "line": 297,
+            "code": "with open(baseline_path, 'w') as f:"
+          },
+          {
+            "line": 300,
+            "code": "print(f'\\nBaseline saved: {baseline_path}')"
+          }
+        ],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 298,
+            "code": "json.dump(baseline, f, indent=2, default=lambda o: o.item() if isinstance(o, (np.integer, np.floating)) else str(o))"
+          },
+          {
+            "line": 306,
+            "code": "json.dump({"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 296,
+            "code": "os.makedirs(os.path.dirname(baseline_path), exist_ok=True)"
+          },
+          {
+            "line": 304,
+            "code": "os.makedirs(os.path.dirname(check_path), exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import sys",
+          "import os",
+          "import json",
+          "import hashlib",
+          "import struct",
+          "import numpy as np",
+          "from quantumlab.solvers.backends import numpy_backend, cupy_available"
+        ]
+      },
+      {
+        "file": "scripts/fft_norm_audit.py",
+        "size_bytes": 3624,
+        "producer_type": "validation_analysis",
+        "output_pattern": "in_memory_only",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import numpy as np"
+        ]
+      }
+    ],
+    "other": [
+      {
+        "file": "forward\\d273\\common.py",
+        "size_bytes": 2586,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 18,
+            "code": "RECORDS_DIR = os.path.join(AUDIT_ROOT, \"forward\", \"d273\", \"records\")"
+          },
+          {
+            "line": 82,
+            "code": "def ensure_records_dir() -> str:"
+          },
+          {
+            "line": 83,
+            "code": "os.makedirs(RECORDS_DIR, exist_ok=True)"
+          },
+          {
+            "line": 84,
+            "code": "return RECORDS_DIR"
+          },
+          {
+            "line": 88,
+            "code": "os.makedirs(RECORDS_DIR, exist_ok=True)"
+          },
+          {
+            "line": 89,
+            "code": "path = os.path.join(RECORDS_DIR, record[\"execution_id\"] + \".json\")"
+          }
+        ],
+        "subprocess_tool_calls": [
+          {
+            "line": 71,
+            "code": "out = subprocess.run("
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 33,
+            "code": "payload = json.dumps(INPUTS, sort_keys=True, separators=(\",\", \":\"))"
+          },
+          {
+            "line": 91,
+            "code": "json.dump(record, fh, indent=2, allow_nan=False)"
+          },
+          {
+            "line": 92,
+            "code": "fh.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 83,
+            "code": "os.makedirs(RECORDS_DIR, exist_ok=True)"
+          },
+          {
+            "line": 88,
+            "code": "os.makedirs(RECORDS_DIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import hashlib",
+          "import json",
+          "import os",
+          "import platform",
+          "import sys",
+          "import numpy as np",
+          "import scipy",
+          "import subprocess"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_memory_lifecycle.py",
+        "size_bytes": 6777,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 157,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 158,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 37,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "from datetime import datetime, timezone",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_trimmed.py",
+        "size_bytes": 7270,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 172,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 173,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 34,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "import time",
+          "from datetime import datetime, timezone",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      },
+      {
+        "file": "forward\\hw_telemetry\\acquire_telemetry.py",
+        "size_bytes": 12127,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 42,
+            "code": "RUN_DIR = os.path.join(RECORDS, RUN_ID)"
+          },
+          {
+            "line": 43,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          },
+          {
+            "line": 151,
+            "code": "with open(os.path.join(RUN_DIR, \"source_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 234,
+            "code": "phase_dir = os.path.join(RUN_DIR, phase_name)"
+          },
+          {
+            "line": 306,
+            "code": "print(f\"Output dir: {RUN_DIR}\")"
+          },
+          {
+            "line": 334,
+            "code": "\"run_dir\": RUN_DIR,"
+          },
+          {
+            "line": 345,
+            "code": "with open(os.path.join(RUN_DIR, \"telemetry_record.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 351,
+            "code": "print(f\"Record saved to: {RUN_DIR}\")"
+          }
+        ],
+        "subprocess_tool_calls": [
+          {
+            "line": 54,
+            "code": "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=5)"
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 152,
+            "code": "json.dump(identity, f, indent=2, default=str)"
+          },
+          {
+            "line": 153,
+            "code": "f.write(\"\\n\")"
+          },
+          {
+            "line": 206,
+            "code": "\"stdout\": json.dumps({"
+          },
+          {
+            "line": 273,
+            "code": "json.dump(samples, f, indent=2, default=str)"
+          },
+          {
+            "line": 274,
+            "code": "f.write(\"\\n\")"
+          },
+          {
+            "line": 346,
+            "code": "json.dump(record, f, indent=2, default=str)"
+          },
+          {
+            "line": 347,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 30,
+            "code": "os.makedirs(RECORDS, exist_ok=True)"
+          },
+          {
+            "line": 43,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          },
+          {
+            "line": 235,
+            "code": "os.makedirs(phase_dir, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import subprocess",
+          "import sys",
+          "import time",
+          "import uuid",
+          "from datetime import datetime, timezone",
+          "from pathlib import Path",
+          "import cupy as cp",
+          "import cupy as cp",
+          "import threading",
+          "import numpy as np",
+          "import cupy as cp"
+        ]
+      },
+      {
+        "file": "forward\\d273\\exec_b_reference_independent.py",
+        "size_bytes": 4219,
+        "producer_type": "other",
+        "output_pattern": "in_memory_only",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import hashlib",
+          "import os",
+          "import sys",
+          "import numpy as np",
+          "import common  # noqa: E402"
+        ]
+      },
+      {
+        "file": "forward\\hw_telemetry\\provenance_all.py",
+        "size_bytes": 31556,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 131,
+            "code": "def acquire_source_identity(run_dir, run_id):"
+          },
+          {
+            "line": 323,
+            "code": "def acquire_telemetry(run_dir, run_id):"
+          },
+          {
+            "line": 642,
+            "code": "def run_performance_attribution(run_dir, run_id, reference_run_id=None):"
+          },
+          {
+            "line": 685,
+            "code": "hw_run_dir = ensure_dir(os.path.join(HW_TELEMETRY_DIR, \"records\", hw_run_id))"
+          },
+          {
+            "line": 686,
+            "code": "perf_run_dir = ensure_dir(os.path.join(PERF_ATTR_DIR, \"records\", perf_run_id))"
+          },
+          {
+            "line": 716,
+            "code": "perf_report = run_performance_attribution(perf_run_dir, perf_run_id, hw_run_id)"
+          },
+          {
+            "line": 737,
+            "code": "for d in [hw_run_dir, perf_run_dir]:"
+          }
+        ],
+        "subprocess_tool_calls": [
+          {
+            "line": 75,
+            "code": "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=timeout)"
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 94,
+            "code": "json.dump(obj, f, indent=2, default=str)"
+          },
+          {
+            "line": 95,
+            "code": "f.write(\"\\n\")"
+          },
+          {
+            "line": 230,
+            "code": "\"sample\": {\"exit_code\": 0, \"stdout\": json.dumps({"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 42,
+            "code": "os.makedirs(os.path.join(d, \"records\"), exist_ok=True)"
+          },
+          {
+            "line": 84,
+            "code": "os.makedirs(path, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import hashlib",
+          "import json",
+          "import os",
+          "import shutil",
+          "import subprocess",
+          "import sys",
+          "import threading",
+          "import time",
+          "import uuid",
+          "from concurrent.futures import ThreadPoolExecutor, as_completed",
+          "from datetime import datetime, timezone",
+          "import cupy as cp",
+          "import cupy as cp",
+          "import numpy as np",
+          "import cupy as cp",
+          "import numpy as np",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+        ]
+      },
+      {
+        "file": "forward\\hw_telemetry\\acquire_telemetry_v2.py",
+        "size_bytes": 15045,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 39,
+            "code": "RUN_DIR = os.path.join(RECORDS, RUN_ID)"
+          },
+          {
+            "line": 40,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          },
+          {
+            "line": 119,
+            "code": "with open(os.path.join(RUN_DIR, \"source_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 206,
+            "code": "phase_dir = os.path.join(RUN_DIR, phase_name)"
+          },
+          {
+            "line": 236,
+            "code": "phase_dir = os.path.join(RUN_DIR, phase_name)"
+          },
+          {
+            "line": 256,
+            "code": "correlation_dir = os.path.join(RUN_DIR, \"solver_correlation\")"
+          },
+          {
+            "line": 321,
+            "code": "with open(os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 330,
+            "code": "print(f\"Output dir: {RUN_DIR}\")"
+          },
+          {
+            "line": 363,
+            "code": "\"run_dir\": RUN_DIR,"
+          },
+          {
+            "line": 376,
+            "code": "with open(os.path.join(RUN_DIR, \"telemetry_record.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 381,
+            "code": "print(f\"Solver correlation: {RUN_DIR}/solver_correlation/\")"
+          },
+          {
+            "line": 382,
+            "code": "print(f\"Record saved to: {RUN_DIR}\")"
+          }
+        ],
+        "subprocess_tool_calls": [
+          {
+            "line": 51,
+            "code": "r = subprocess.run(cmd, capture_output=True, text=True, shell=shell, timeout=timeout)"
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 120,
+            "code": "json.dump(identity, f, indent=2, default=str); f.write(\"\\n\")"
+          },
+          {
+            "line": 154,
+            "code": "\"sample\": {\"exit_code\": 0, \"stdout\": json.dumps({"
+          },
+          {
+            "line": 239,
+            "code": "json.dump(samples, f, indent=2, default=str); f.write(\"\\n\")"
+          },
+          {
+            "line": 322,
+            "code": "json.dump(correlation, f, indent=2, default=str); f.write(\"\\n\")"
+          },
+          {
+            "line": 377,
+            "code": "json.dump(record, f, indent=2, default=str); f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 27,
+            "code": "os.makedirs(RECORDS, exist_ok=True)"
+          },
+          {
+            "line": 40,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          },
+          {
+            "line": 207,
+            "code": "os.makedirs(phase_dir, exist_ok=True)"
+          },
+          {
+            "line": 237,
+            "code": "os.makedirs(phase_dir, exist_ok=True)"
+          },
+          {
+            "line": 257,
+            "code": "os.makedirs(correlation_dir, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import subprocess",
+          "import sys",
+          "import threading",
+          "import time",
+          "import uuid",
+          "from concurrent.futures import ThreadPoolExecutor, as_completed",
+          "from datetime import datetime, timezone",
+          "from pathlib import Path",
+          "import cupy as cp",
+          "import cupy as cp",
+          "import numpy as np",
+          "import cupy as cp",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver"
+        ]
+      },
+      {
+        "file": "forward\\d273\\exec_c_production_gpu.py",
+        "size_bytes": 4219,
+        "producer_type": "other",
+        "output_pattern": "in_memory_only",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import hashlib",
+          "import os",
+          "import sys",
+          "import numpy as np",
+          "import common  # noqa: E402",
+          "from quantumlab.core.grid import Grid1D  # noqa: E402",
+          "from quantumlab.core.wavefunction import WaveFunction1D  # noqa: E402",
+          "from quantumlab.observables.expectation import (  # noqa: E402",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator  # noqa: E402",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver  # noqa: E402",
+          "import cupy as cp"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_cuda_host_inversion.py",
+        "size_bytes": 9815,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [
+          {
+            "line": 167,
+            "code": "r = subprocess.run("
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 232,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 233,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 37,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import subprocess",
+          "import sys",
+          "import time",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_final.py",
+        "size_bytes": 8903,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 209,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 210,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 35,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "import time",
+          "from datetime import datetime, timezone",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_longrun_residency_stability.py",
+        "size_bytes": 7662,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 170,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 171,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 40,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "from datetime import datetime, timezone",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      },
+      {
+        "file": "tests/hardware_baseline.py",
+        "size_bytes": 67386,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [
+          {
+            "line": 328,
+            "code": "result = subprocess.run("
+          },
+          {
+            "line": 655,
+            "code": "result = subprocess.run(["
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 54,
+            "code": "def to_json(self) -> Dict[str, Any]:"
+          },
+          {
+            "line": 96,
+            "code": "json_val = tc.to_json()"
+          },
+          {
+            "line": 194,
+            "code": "'value': self.value.to_json() if isinstance(self.value, NA) else self.value,"
+          },
+          {
+            "line": 1004,
+            "code": "snap[name] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in result.readings}"
+          },
+          {
+            "line": 1009,
+            "code": "snap[\"gpu\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in cupy_result.readings}"
+          },
+          {
+            "line": 1010,
+            "code": "snap[\"gpu_detailed\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in nvidia_smi_result.readings}"
+          },
+          {
+            "line": 1014,
+            "code": "snap[\"latency_network\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value)"
+          },
+          {
+            "line": 1016,
+            "code": "snap[\"latency_gpu_transfer\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value)"
+          },
+          {
+            "line": 1021,
+            "code": "snap[\"git\"] = {r.field_path: (r.value.to_json() if isinstance(r.value, NA) else r.value) for r in git_result.readings}"
+          },
+          {
+            "line": 1156,
+            "code": "json_val = tc.to_json()"
+          },
+          {
+            "line": 1224,
+            "code": "out = json.dumps(snap, indent=2 if args.pretty else None, ensure_ascii=False, default=str)"
+          },
+          {
+            "line": 1226,
+            "code": "Path(args.output).write_text(out, encoding=\"utf-8\")"
+          },
+          {
+            "line": 1234,
+            "code": "out = json.dumps(results, indent=2 if args.pretty else None)"
+          },
+          {
+            "line": 1236,
+            "code": "Path(args.output).write_text(out, encoding=\"utf-8\")"
+          },
+          {
+            "line": 1244,
+            "code": "out = json.dumps(suspicious, indent=2 if args.pretty else None)"
+          },
+          {
+            "line": 1246,
+            "code": "Path(args.output).write_text(out, encoding=\"utf-8\")"
+          },
+          {
+            "line": 1253,
+            "code": "out = json.dumps(results, indent=2 if args.pretty else None)"
+          },
+          {
+            "line": 1255,
+            "code": "Path(args.output).write_text(out, encoding=\"utf-8\")"
+          },
+          {
+            "line": 1262,
+            "code": "out = json.dumps(results, indent=2 if args.pretty else None)"
+          },
+          {
+            "line": 1264,
+            "code": "Path(args.output).write_text(out, encoding=\"utf-8\")"
+          }
+        ],
+        "mkdir_operations": [],
+        "key_imports": [
+          "from __future__ import annotations",
+          "import json",
+          "import subprocess",
+          "import sys",
+          "import platform",
+          "import os",
+          "import time",
+          "import socket",
+          "import hashlib",
+          "from pathlib import Path",
+          "from datetime import datetime, timezone",
+          "from typing import Any, Dict, List, Optional, Tuple, Union",
+          "from dataclasses import dataclass, field, asdict",
+          "from enum import Enum",
+          "from typing import Callable",
+          "import cupy",
+          "import psutil",
+          "import os",
+          "import importlib.metadata as im",
+          "import cupy"
+        ]
+      },
+      {
+        "file": "forward\\d273\\compare.py",
+        "size_bytes": 9357,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 18,
+            "code": "RECORDS = common.RECORDS_DIR"
+          }
+        ],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 29,
+            "code": "json.dump(obj, fh, indent=2, allow_nan=False)"
+          },
+          {
+            "line": 30,
+            "code": "fh.write(\"\\n\")"
+          },
+          {
+            "line": 212,
+            "code": "print(json.dumps(out[\"acceptance\"], indent=2))"
+          }
+        ],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "import common  # noqa: E402"
+        ]
+      },
+      {
+        "file": "forward\\d273\\exec_a_production_cpu.py",
+        "size_bytes": 3760,
+        "producer_type": "other",
+        "output_pattern": "in_memory_only",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import hashlib",
+          "import json",
+          "import os",
+          "import sys",
+          "import numpy as np",
+          "import common  # noqa: E402",
+          "from quantumlab.core.grid import Grid1D  # noqa: E402",
+          "from quantumlab.core.wavefunction import WaveFunction1D  # noqa: E402",
+          "from quantumlab.observables.expectation import (  # noqa: E402",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator  # noqa: E402",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver  # noqa: E402"
+        ]
+      },
+      {
+        "file": "forward\\vortex_gate\\preflight_input_contract.py",
+        "size_bytes": 7610,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 71,
+            "code": "if node.func.attr in (\"write_text\", \"write_bytes\"):"
+          },
+          {
+            "line": 162,
+            "code": "json.dump(report, fh, indent=2)"
+          },
+          {
+            "line": 163,
+            "code": "fh.write(\"\\n\")"
+          },
+          {
+            "line": 164,
+            "code": "print(json.dumps({c[\"id\"]: c[\"status\"] for c in checks}, indent=2))"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 160,
+            "code": "os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import ast",
+          "import hashlib",
+          "import json",
+          "import os",
+          "import sys"
+        ]
+      },
+      {
+        "file": "forward\\vortex_gate\\diagnose_covariance.py",
+        "size_bytes": 12230,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 306,
+            "code": "json.dump(sanitize(out), fh, indent=2)"
+          },
+          {
+            "line": 307,
+            "code": "fh.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 27,
+            "code": "os.makedirs(OUT_DIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import math",
+          "import os",
+          "import sys",
+          "import hashlib",
+          "import numpy as np",
+          "import importlib.util"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence.py",
+        "size_bytes": 8365,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 202,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 203,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 43,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "import time",
+          "from datetime import datetime, timezone",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_performance_attribution.py",
+        "size_bytes": 11785,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [
+          {
+            "line": 69,
+            "code": "out = subprocess.run("
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 300,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 301,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 46,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "import subprocess",
+          "import time",
+          "from datetime import datetime, timezone",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      },
+      {
+        "file": "forward\\hw_telemetry\\executions\\inspect_run.py",
+        "size_bytes": 9296,
+        "producer_type": "other",
+        "output_pattern": "in_memory_only",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import hashlib, json, os, sys, glob"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_timed.py",
+        "size_bytes": 8035,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 199,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 200,
+            "code": "f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 35,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "import time",
+          "from datetime import datetime, timezone",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      },
+      {
+        "file": "forward\\perf_attribution\\diagnostics\\diagnose_transfer_overhead.py",
+        "size_bytes": 6449,
+        "producer_type": "other",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 164,
+            "code": "json.dump(out, f, indent=2, default=str)"
+          },
+          {
+            "line": 165,
+            "code": "f.write(\"\\n\")"
+          },
+          {
+            "line": 173,
+            "code": "print(json.dumps(out[\"agreement\"], indent=2, default=str))"
+          },
+          {
+            "line": 175,
+            "code": "print(json.dumps(out[\"transfer_analysis\"], indent=2, default=str))"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 38,
+            "code": "os.makedirs(OUTDIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import sys",
+          "import time",
+          "from datetime import datetime, timezone",
+          "import numpy as np",
+          "import cupy as cp",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation"
+        ]
+      }
+    ],
+    "test_runner": [
+      {
+        "file": "tests/workspace_tests.py",
+        "size_bytes": 45996,
+        "producer_type": "test_runner",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 443,
+            "code": "records_dir = Path(\"C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/forward/d273/records\")"
+          },
+          {
+            "line": 446,
+            "code": "missing = [f for f in expected if not (records_dir / f).exists()]"
+          },
+          {
+            "line": 771,
+            "code": "def save_report(self, output_path: str, allow_non_pass: bool = False):"
+          },
+          {
+            "line": 774,
+            "code": "Path(output_path).write_text(json.dumps(report, indent=2))"
+          },
+          {
+            "line": 775,
+            "code": "print(f\"\\nReport saved to {output_path}\")"
+          },
+          {
+            "line": 778,
+            "code": "summary_path = Path(output_path).with_suffix(\".summary.json\")"
+          },
+          {
+            "line": 786,
+            "code": "def save_report_fallback(self, output_path: str, allow_non_pass: bool = False):"
+          },
+          {
+            "line": 817,
+            "code": "Path(output_path).write_text(json.dumps(report, indent=2))"
+          },
+          {
+            "line": 818,
+            "code": "print(f\"Fallback report saved to {output_path}\", file=sys.stderr)"
+          }
+        ],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 774,
+            "code": "Path(output_path).write_text(json.dumps(report, indent=2))"
+          },
+          {
+            "line": 782,
+            "code": "summary_path.write_text(json.dumps(summary, indent=2))"
+          },
+          {
+            "line": 817,
+            "code": "Path(output_path).write_text(json.dumps(report, indent=2))"
+          },
+          {
+            "line": 1033,
+            "code": "print(json.dumps(report, indent=2 if args.pretty else None))"
+          }
+        ],
+        "mkdir_operations": [],
+        "key_imports": [
+          "from __future__ import annotations",
+          "import json",
+          "import sys",
+          "import tempfile",
+          "import time",
+          "import traceback",
+          "from pathlib import Path",
+          "from typing import Any, Dict, List, Optional",
+          "from dataclasses import dataclass, field, asdict",
+          "from datetime import datetime, timezone",
+          "from enum import Enum",
+          "from hardware_baseline import (",
+          "from hardware_baseline import run_cmd",
+          "from hardware_baseline import run_cmd",
+          "from quantumlab.core.grid import Grid1D, Grid2D, Grid3D",
+          "from quantumlab.core.wavefunction import WaveFunction1D, WaveFunction2D, WaveFunction3D",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.potentials import HarmonicTrap, GaussianBarrier",
+          "from hardware_baseline import run_cmd",
+          "import argparse"
+        ]
+      }
+    ],
+    "evidence_qualification_producer": [
+      {
+        "file": "forward\\hw_telemetry\\evidence_qualification.py",
+        "size_bytes": 7126,
+        "producer_type": "evidence_qualification_producer",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 23,
+            "code": "RUN_DIR = os.path.join(d, latest)"
+          },
+          {
+            "line": 26,
+            "code": "p = os.path.join(RUN_DIR, phase, \"samples.json\")"
+          },
+          {
+            "line": 30,
+            "code": "p = os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\")"
+          },
+          {
+            "line": 148,
+            "code": "\"run_id\": os.path.basename(RUN_DIR),"
+          },
+          {
+            "line": 170,
+            "code": "out = os.path.join(RUN_DIR, \"evidence_qualification_report.json\")"
+          }
+        ],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 172,
+            "code": "json.dump(report, f, indent=2, default=str); f.write(\"\\n\")"
+          },
+          {
+            "line": 175,
+            "code": "print(json.dumps(report, indent=2, default=str))"
+          }
+        ],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import json",
+          "import os",
+          "from datetime import datetime, timezone"
+        ]
+      },
+      {
+        "file": "forward/hw_telemetry/evidence_qualification.py",
+        "size_bytes": 7126,
+        "producer_type": "evidence_qualification_producer",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 23,
+            "code": "RUN_DIR = os.path.join(d, latest)"
+          },
+          {
+            "line": 26,
+            "code": "p = os.path.join(RUN_DIR, phase, \"samples.json\")"
+          },
+          {
+            "line": 30,
+            "code": "p = os.path.join(RUN_DIR, \"solver_correlation\", \"correlation.json\")"
+          },
+          {
+            "line": 148,
+            "code": "\"run_id\": os.path.basename(RUN_DIR),"
+          },
+          {
+            "line": 170,
+            "code": "out = os.path.join(RUN_DIR, \"evidence_qualification_report.json\")"
+          }
+        ],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 172,
+            "code": "json.dump(report, f, indent=2, default=str); f.write(\"\\n\")"
+          },
+          {
+            "line": 175,
+            "code": "print(json.dumps(report, indent=2, default=str))"
+          }
+        ],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import json",
+          "import os",
+          "from datetime import datetime, timezone"
+        ]
+      }
+    ],
+    "hardware_producer_reader": [
+      {
+        "file": "scripts/hw_producer_reader.py",
+        "size_bytes": 10100,
+        "producer_type": "hardware_producer_reader",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 39,
+            "code": "output_dir: Optional[Path] = None"
+          },
+          {
+            "line": 71,
+            "code": "if self.config.output_dir:"
+          },
+          {
+            "line": 72,
+            "code": "self.config.output_dir.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 169,
+            "code": "if self.config.output_dir:"
+          },
+          {
+            "line": 181,
+            "code": "fpath = self.config.output_dir / fname"
+          },
+          {
+            "line": 207,
+            "code": "print(f\"Output dir: {config.output_dir or 'none'}\")"
+          },
+          {
+            "line": 226,
+            "code": "if config.output_dir:"
+          },
+          {
+            "line": 227,
+            "code": "config.output_dir.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 229,
+            "code": "(config.output_dir / f\"snap_{ts}.json\").write_text(out, encoding=\"utf-8\")"
+          },
+          {
+            "line": 230,
+            "code": "print(f\"Written to {config.output_dir / f'snap_{ts}.json'}\")"
+          },
+          {
+            "line": 253,
+            "code": "output_dir=args.output_dir,"
+          }
+        ],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 182,
+            "code": "fpath.write_text(json.dumps(snap, default=_json_enc, ensure_ascii=False), encoding=\"utf-8\")"
+          },
+          {
+            "line": 225,
+            "code": "out = json.dumps(snap, indent=2 if pretty else None, ensure_ascii=False, default=_json_enc)"
+          },
+          {
+            "line": 229,
+            "code": "(config.output_dir / f\"snap_{ts}.json\").write_text(out, encoding=\"utf-8\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 72,
+            "code": "self.config.output_dir.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 227,
+            "code": "config.output_dir.mkdir(parents=True, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "from __future__ import annotations",
+          "import json",
+          "import os",
+          "import signal",
+          "import sys",
+          "import threading",
+          "import time",
+          "from dataclasses import dataclass",
+          "from datetime import datetime, timezone",
+          "from pathlib import Path",
+          "from typing import Any, Callable, Optional",
+          "from hw_producer import snapshot, probe_cpu_detailed, probe_gpu, probe_gpu_detailed, \\",
+          "import jsonschema",
+          "import argparse"
+        ]
+      }
+    ],
+    "lineage_instrumentation": [
+      {
+        "file": "scripts/run_lineage_instrumentation.py",
+        "size_bytes": 20037,
+        "producer_type": "lineage_instrumentation",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 391,
+            "code": "np.savez_compressed("
+          },
+          {
+            "line": 407,
+            "code": "np.savez_compressed("
+          },
+          {
+            "line": 446,
+            "code": "json.dump(data, f, indent=2, default=str)"
+          },
+          {
+            "line": 462,
+            "code": "json.dump(chain, f, indent=2, default=str)"
+          },
+          {
+            "line": 466,
+            "code": "json.dump(self.execution, f, indent=2, default=str)"
+          },
+          {
+            "line": 486,
+            "code": "json.dump(manifest, f, indent=2, default=str)"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 386,
+            "code": "out_dir.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 440,
+            "code": "artifacts_dir.mkdir(parents=True, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import os",
+          "import sys",
+          "import json",
+          "import hashlib",
+          "import subprocess",
+          "import inspect",
+          "from datetime import datetime, timezone",
+          "from pathlib import Path",
+          "import numpy as np",
+          "import numpy",
+          "from numpy.dtype import _dtype",
+          "import cupy",
+          "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+          "import cupy",
+          "from quantumlab.core.grid import Grid3D",
+          "from quantumlab.core.wavefunction import WaveFunction3D",
+          "from quantumlab.potentials import GaussianBarrier",
+          "from quantumlab.solvers.split_step_3d_gpu import SplitStep3DGPU",
+          "from quantumlab.core.wavefunction import WaveFunction3D",
+          "from quantumlab.potentials import GaussianBarrier"
+        ]
+      }
+    ],
+    "perf_attribution_producer": [
+      {
+        "file": "forward\\perf_attribution\\attribute_performance.py",
+        "size_bytes": 12410,
+        "producer_type": "perf_attribution_producer",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 52,
+            "code": "RUN_DIR = os.path.join(RECORDS, RUN_ID)"
+          },
+          {
+            "line": 53,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          },
+          {
+            "line": 92,
+            "code": "with open(os.path.join(RUN_DIR, \"environment_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 186,
+            "code": "script_path = os.path.join(RUN_DIR, \"nsys_profile_script.py\")"
+          },
+          {
+            "line": 191,
+            "code": "report_path = os.path.join(RUN_DIR, \"nsys_report.qdrep\")"
+          },
+          {
+            "line": 248,
+            "code": "print(f\"Output dir: {RUN_DIR}\")"
+          },
+          {
+            "line": 312,
+            "code": "with open(os.path.join(RUN_DIR, \"performance_attribution_report.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 319,
+            "code": "print(f\"Report: {RUN_DIR}/performance_attribution_report.json\")"
+          }
+        ],
+        "subprocess_tool_calls": [
+          {
+            "line": 61,
+            "code": "r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)"
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 93,
+            "code": "json.dump(ident, f, indent=2, default=str); f.write(\"\\n\")"
+          },
+          {
+            "line": 169,
+            "code": "g = {json.dumps(PINNED_CONFIG[\"grid\"])}"
+          },
+          {
+            "line": 172,
+            "code": "ic = {json.dumps(PINNED_CONFIG[\"initial_condition\"])}"
+          },
+          {
+            "line": 188,
+            "code": "f.write(profile_script)"
+          },
+          {
+            "line": 313,
+            "code": "json.dump(report, f, indent=2, default=str); f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 37,
+            "code": "os.makedirs(RECORDS, exist_ok=True)"
+          },
+          {
+            "line": 53,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import subprocess",
+          "import sys",
+          "import time",
+          "import uuid",
+          "from datetime import datetime, timezone",
+          "import cupy as cp",
+          "import cupy as cp",
+          "import numpy as np",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation",
+          "import cupy as cp",
+          "import numpy as np",
+          "import sys",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D"
+        ]
+      },
+      {
+        "file": "forward/perf_attribution/attribute_performance.py",
+        "size_bytes": 12410,
+        "producer_type": "perf_attribution_producer",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 52,
+            "code": "RUN_DIR = os.path.join(RECORDS, RUN_ID)"
+          },
+          {
+            "line": 53,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          },
+          {
+            "line": 92,
+            "code": "with open(os.path.join(RUN_DIR, \"environment_identity.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 186,
+            "code": "script_path = os.path.join(RUN_DIR, \"nsys_profile_script.py\")"
+          },
+          {
+            "line": 191,
+            "code": "report_path = os.path.join(RUN_DIR, \"nsys_report.qdrep\")"
+          },
+          {
+            "line": 248,
+            "code": "print(f\"Output dir: {RUN_DIR}\")"
+          },
+          {
+            "line": 312,
+            "code": "with open(os.path.join(RUN_DIR, \"performance_attribution_report.json\"), \"w\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 319,
+            "code": "print(f\"Report: {RUN_DIR}/performance_attribution_report.json\")"
+          }
+        ],
+        "subprocess_tool_calls": [
+          {
+            "line": 61,
+            "code": "r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)"
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 93,
+            "code": "json.dump(ident, f, indent=2, default=str); f.write(\"\\n\")"
+          },
+          {
+            "line": 169,
+            "code": "g = {json.dumps(PINNED_CONFIG[\"grid\"])}"
+          },
+          {
+            "line": 172,
+            "code": "ic = {json.dumps(PINNED_CONFIG[\"initial_condition\"])}"
+          },
+          {
+            "line": 188,
+            "code": "f.write(profile_script)"
+          },
+          {
+            "line": 313,
+            "code": "json.dump(report, f, indent=2, default=str); f.write(\"\\n\")"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 37,
+            "code": "os.makedirs(RECORDS, exist_ok=True)"
+          },
+          {
+            "line": 53,
+            "code": "os.makedirs(RUN_DIR, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import os",
+          "import subprocess",
+          "import sys",
+          "import time",
+          "import uuid",
+          "from datetime import datetime, timezone",
+          "import cupy as cp",
+          "import cupy as cp",
+          "import numpy as np",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D",
+          "from quantumlab.potentials.oscillator import HarmonicOscillator",
+          "from quantumlab.solvers.split_operator import SplitOperatorSolver",
+          "from quantumlab.observables.expectation import total_energy_expectation",
+          "import cupy as cp",
+          "import numpy as np",
+          "import sys",
+          "from quantumlab.core.grid import Grid1D",
+          "from quantumlab.core.wavefunction import WaveFunction1D"
+        ]
+      }
+    ],
+    "cross_dimension_analysis": [
+      {
+        "file": "scripts/cross_dimension_comparison.py",
+        "size_bytes": 1481,
+        "producer_type": "cross_dimension_analysis",
+        "output_pattern": "in_memory_only",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [],
+        "write_operations": [],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import json",
+          "import numpy as np",
+          "from pathlib import Path"
+        ]
+      }
+    ],
+    "reacquisition_producer": [
+      {
+        "file": "scripts/verify_reacq_pair.py",
+        "size_bytes": 25307,
+        "producer_type": "reacquisition_producer",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 48,
+            "code": "\"artifact_path\","
+          },
+          {
+            "line": 260,
+            "code": "def sidecar_path_for(artifact_path):"
+          },
+          {
+            "line": 261,
+            "code": "return artifact_path.with_suffix(\".manifest.json\")"
+          },
+          {
+            "line": 349,
+            "code": "def verify(artifact_path, path_policy=None):"
+          },
+          {
+            "line": 365,
+            "code": "artifact_info = read_document(artifact_path)"
+          },
+          {
+            "line": 366,
+            "code": "sidecar_info = read_document(sidecar_path_for(artifact_path))"
+          },
+          {
+            "line": 372,
+            "code": "artifact_info[\"detail\"] or str(artifact_path))"
+          },
+          {
+            "line": 391,
+            "code": "sidecar_info[\"detail\"] or str(sidecar_path_for(artifact_path)))"
+          },
+          {
+            "line": 433,
+            "code": "match = FILENAME_RE.match(artifact_path.name)"
+          },
+          {
+            "line": 437,
+            "code": "\"NON_REACQ_FILENAME\", artifact_path.name)"
+          },
+          {
+            "line": 563,
+            "code": "add(\"sidecar artifact_path identifies the artifact\", \"not_evaluable\","
+          },
+          {
+            "line": 566,
+            "code": "declared = sidecar_obj.get(\"artifact_path\")"
+          },
+          {
+            "line": 568,
+            "code": "add(\"sidecar artifact_path identifies the artifact\", \"failed\","
+          },
+          {
+            "line": 569,
+            "code": "\"SIDECAR_ARTIFACT_PATH_INVALID\", repr(declared))"
+          },
+          {
+            "line": 572,
+            "code": "matches = Path(declared).resolve() == artifact_path.resolve()"
+          },
+          {
+            "line": 578,
+            "code": "add(\"sidecar artifact_path identifies the artifact\", \"failed\","
+          },
+          {
+            "line": 579,
+            "code": "\"SIDECAR_ARTIFACT_PATH_UNRESOLVABLE\", path_error)"
+          },
+          {
+            "line": 581,
+            "code": "add(\"sidecar artifact_path identifies the artifact\", \"passed\")"
+          },
+          {
+            "line": 583,
+            "code": "add(\"sidecar artifact_path identifies the artifact\", \"failed\","
+          },
+          {
+            "line": 584,
+            "code": "\"SIDECAR_ARTIFACT_PATH_MISMATCH\", repr(declared))"
+          }
+        ],
+        "subprocess_tool_calls": [],
+        "write_operations": [
+          {
+            "line": 612,
+            "code": "print(json.dumps({"
+          },
+          {
+            "line": 654,
+            "code": "print(json.dumps(_policy_report(prepared), indent=2))"
+          },
+          {
+            "line": 657,
+            "code": "print(json.dumps({"
+          },
+          {
+            "line": 666,
+            "code": "print(json.dumps({"
+          }
+        ],
+        "mkdir_operations": [],
+        "key_imports": [
+          "import argparse",
+          "import ctypes",
+          "import hashlib",
+          "import json",
+          "import os",
+          "import re",
+          "import stat",
+          "import sys",
+          "from pathlib import Path"
+        ]
+      },
+      {
+        "file": "scripts/reacquire_hardware_baseline.py",
+        "size_bytes": 21644,
+        "producer_type": "reacquisition_producer",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [
+          {
+            "line": 78,
+            "code": "def report_incomplete(run_id, artifact_path, reason):"
+          },
+          {
+            "line": 80,
+            "code": "artifact = Path(artifact_path)"
+          },
+          {
+            "line": 86,
+            "code": "\"artifact_path\": str(artifact.resolve()),"
+          },
+          {
+            "line": 92,
+            "code": "def load_baseline(baseline_path):"
+          },
+          {
+            "line": 94,
+            "code": "with open(baseline_path, \"r\", encoding=\"utf-8\") as f:"
+          },
+          {
+            "line": 208,
+            "code": "baseline_path = Path(args.baseline)"
+          },
+          {
+            "line": 209,
+            "code": "output_dir = Path(args.output)"
+          },
+          {
+            "line": 211,
+            "code": "if not baseline_path.exists():"
+          },
+          {
+            "line": 212,
+            "code": "print(f\"ERROR: Baseline not found: {baseline_path}\", file=sys.stderr)"
+          },
+          {
+            "line": 215,
+            "code": "output_dir.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 219,
+            "code": "output_file = output_dir / f\"{run_id}.json\""
+          },
+          {
+            "line": 220,
+            "code": "if output_file.exists():"
+          },
+          {
+            "line": 221,
+            "code": "print(f\"ERROR: refusing to overwrite existing output: {output_file}\", file=sys.stderr)"
+          },
+          {
+            "line": 225,
+            "code": "baseline = load_baseline(baseline_path)"
+          },
+          {
+            "line": 243,
+            "code": "\"baseline_file\": str(baseline_path.resolve()),"
+          },
+          {
+            "line": 244,
+            "code": "\"baseline_sha256\": sha256_file(baseline_path),"
+          },
+          {
+            "line": 450,
+            "code": "\"baseline_path\": str(Path(args.baseline).resolve()),"
+          },
+          {
+            "line": 459,
+            "code": "\"baseline_path\": str(Path(args.baseline).resolve()),"
+          },
+          {
+            "line": 468,
+            "code": "output_file.parent.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 469,
+            "code": "with open(output_file, \"w\") as f:"
+          },
+          {
+            "line": 474,
+            "code": "sidecar_file = output_file.with_suffix(\".manifest.json\")"
+          },
+          {
+            "line": 477,
+            "code": "\"artifact_path\": str(output_file.resolve()),"
+          },
+          {
+            "line": 478,
+            "code": "\"artifact_size_bytes\": output_file.stat().st_size,"
+          },
+          {
+            "line": 479,
+            "code": "\"artifact_sha256\": sha256_file(output_file),"
+          },
+          {
+            "line": 489,
+            "code": "report_incomplete(run_id, output_file, \"SIDECAR_PATH_NOT_WRITABLE\")"
+          },
+          {
+            "line": 492,
+            "code": "report_incomplete(run_id, output_file, \"SIDECAR_PERMISSION_DENIED\")"
+          },
+          {
+            "line": 495,
+            "code": "report_incomplete(run_id, output_file, \"SIDECAR_WRITE_FAILED\")"
+          },
+          {
+            "line": 498,
+            "code": "report_incomplete(run_id, output_file, \"SIDECAR_SERIALIZATION_FAILED\")"
+          },
+          {
+            "line": 504,
+            "code": "\"output\": str(output_file.resolve()),"
+          }
+        ],
+        "subprocess_tool_calls": [
+          {
+            "line": 33,
+            "code": "result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout)"
+          },
+          {
+            "line": 297,
+            "code": "result = subprocess.run(["
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 90,
+            "code": "print(json.dumps(report, indent=2), file=sys.stderr)"
+          },
+          {
+            "line": 470,
+            "code": "json.dump(snapshot, f, indent=2, default=str)"
+          },
+          {
+            "line": 487,
+            "code": "json.dump(manifest, f, indent=2)"
+          },
+          {
+            "line": 501,
+            "code": "print(json.dumps({"
+          }
+        ],
+        "mkdir_operations": [
+          {
+            "line": 215,
+            "code": "output_dir.mkdir(parents=True, exist_ok=True)"
+          },
+          {
+            "line": 468,
+            "code": "output_file.parent.mkdir(parents=True, exist_ok=True)"
+          }
+        ],
+        "key_imports": [
+          "import json",
+          "import sys",
+          "import os",
+          "import subprocess",
+          "import platform",
+          "import time",
+          "import hashlib",
+          "from datetime import datetime, timezone",
+          "from pathlib import Path",
+          "import argparse",
+          "import psutil",
+          "import psutil",
+          "import pynvml",
+          "import cupy as cp",
+          "import shutil",
+          "import argparse"
+        ]
+      }
+    ],
+    "hardware_producer": [
+      {
+        "file": "scripts/hw_producer.py",
+        "size_bytes": 20588,
+        "producer_type": "hardware_producer",
+        "output_pattern": "file_writer",
+        "output_directories_referenced": [],
+        "subprocess_tool_calls": [
+          {
+            "line": 77,
+            "code": "r = subprocess.run(["
+          },
+          {
+            "line": 111,
+            "code": "r = subprocess.run(["
+          },
+          {
+            "line": 169,
+            "code": "result = subprocess.run(["
+          },
+          {
+            "line": 340,
+            "code": "r = subprocess.run([ns, \"--query-gpu=name,uuid,pci.bus_id,driver_version,compute_cap,memory.total\","
+          },
+          {
+            "line": 367,
+            "code": "r = subprocess.run([nvcc_path, \"--version\"], capture_output=True, text=True, timeout=10)"
+          },
+          {
+            "line": 444,
+            "code": "out[\"sha\"] = subprocess.run([\"git\", \"rev-parse\", \"HEAD\"], capture_output=True, text=True, check=True).stdout.strip()"
+          },
+          {
+            "line": 448,
+            "code": "out[\"branch\"] = subprocess.run([\"git\", \"rev-parse\", \"--abbrev-ref\", \"HEAD\"], capture_output=True, text=True, check=True).stdout.strip()"
+          },
+          {
+            "line": 452,
+            "code": "out[\"dirty\"] = bool(subprocess.run([\"git\", \"status\", \"--porcelain\"], capture_output=True, text=True, check=True).stdout.strip())"
+          }
+        ],
+        "write_operations": [
+          {
+            "line": 503,
+            "code": "out = json.dumps(result, indent=2 if args.pretty else None, ensure_ascii=False, default=_json_enc)"
+          },
+          {
+            "line": 505,
+            "code": "Path(args.output).write_text(out, encoding=\"utf-8\")"
+          }
+        ],
+        "mkdir_operations": [],
+        "key_imports": [
+          "from __future__ import annotations",
+          "import json",
+          "import platform",
+          "import subprocess",
+          "import sys",
+          "import time",
+          "from dataclasses import dataclass, asdict, field",
+          "from datetime import datetime, timezone",
+          "from pathlib import Path",
+          "from typing import Any, Optional",
+          "import git",
+          "import psutil",
+          "import socket",
+          "import cupy as cp",
+          "import numpy as np",
+          "import cupy",
+          "import os",
+          "import importlib.metadata as im",
+          "import cupy",
+          "import psutil"
+        ]
+      }
+    ]
+  },
+  "output_directories": {
+    "baseline_preservation.json": {
+      "referenced_by": [
+        "scripts/domain27_ieee754_reference.py"
+      ],
+      "pattern": "explicit"
+    },
+    "\\nBaseline saved: {baseline_path}": {
+      "referenced_by": [
+        "scripts/domain27_ieee754_reference.py"
+      ],
+      "pattern": "explicit"
+    },
+    "records": {
+      "referenced_by": [
+        "forward\\d273\\common.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py",
+        "forward\\hw_telemetry\\provenance_all.py"
+      ],
+      "pattern": "explicit"
+    },
+    "Output dir: {RUN_DIR}": {
+      "referenced_by": [
+        "forward\\hw_telemetry\\acquire_telemetry.py",
+        "forward\\hw_telemetry\\acquire_telemetry_v2.py",
+        "forward\\perf_attribution\\attribute_performance.py",
+        "forward/perf_attribution/attribute_performance.py"
+      ],
+      "pattern": "explicit"
+    },
+    "run_dir": {
+      "referenced_by": [
+        "forward\\hw_telemetry\\acquire_telemetry.py",
+        "forward\\hw_telemetry\\acquire_telemetry_v2.py"
+      ],
+      "pattern": "explicit"
+    },
+    "Record saved to: {RUN_DIR}": {
+      "referenced_by": [
+        "forward\\hw_telemetry\\acquire_telemetry.py",
+        "forward\\hw_telemetry\\acquire_telemetry_v2.py"
+      ],
+      "pattern": "explicit"
+    },
+    "solver_correlation": {
+      "referenced_by": [
+        "forward\\hw_telemetry\\acquire_telemetry_v2.py",
+        "forward\\hw_telemetry\\acquire_telemetry_v2.py",
+        "forward\\hw_telemetry\\evidence_qualification.py",
+        "forward/hw_telemetry/evidence_qualification.py"
+      ],
+      "pattern": "explicit"
+    },
+    "Solver correlation: {RUN_DIR}/solver_correlation/": {
+      "referenced_by": [
+        "forward\\hw_telemetry\\acquire_telemetry_v2.py"
+      ],
+      "pattern": "explicit"
+    },
+    "C:/Users/krist/Desktop/quantum-simulation-cpd-audit-2026-11-20/forward/d273/records": {
+      "referenced_by": [
+        "tests/workspace_tests.py"
+      ],
+      "pattern": "explicit"
+    },
+    "\\nReport saved to {output_path}": {
+      "referenced_by": [
+        "tests/workspace_tests.py"
+      ],
+      "pattern": "explicit"
+    },
+    "Fallback report saved to {output_path}": {
+      "referenced_by": [
+        "tests/workspace_tests.py"
+      ],
+      "pattern": "explicit"
+    },
+    "evidence_qualification_report.json": {
+      "referenced_by": [
+        "forward\\hw_telemetry\\evidence_qualification.py",
+        "forward/hw_telemetry/evidence_qualification.py"
+      ],
+      "pattern": "explicit"
+    },
+    "Output dir: {config.output_dir or ": {
+      "referenced_by": [
+        "scripts/hw_producer_reader.py"
+      ],
+      "pattern": "explicit"
+    },
+    "Written to {config.output_dir / f": {
+      "referenced_by": [
+        "scripts/hw_producer_reader.py"
+      ],
+      "pattern": "explicit"
+    },
+    "Report: {RUN_DIR}/performance_attribution_report.json": {
+      "referenced_by": [
+        "forward\\perf_attribution\\attribute_performance.py",
+        "forward/perf_attribution/attribute_performance.py"
+      ],
+      "pattern": "explicit"
+    },
+    "artifact_path": {
+      "referenced_by": [
+        "scripts/verify_reacq_pair.py",
+        "scripts/verify_reacq_pair.py",
+        "scripts/reacquire_hardware_baseline.py",
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    ".manifest.json": {
+      "referenced_by": [
+        "scripts/verify_reacq_pair.py",
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "sidecar artifact_path identifies the artifact": {
+      "referenced_by": [
+        "scripts/verify_reacq_pair.py",
+        "scripts/verify_reacq_pair.py",
+        "scripts/verify_reacq_pair.py",
+        "scripts/verify_reacq_pair.py",
+        "scripts/verify_reacq_pair.py"
+      ],
+      "pattern": "explicit"
+    },
+    "ERROR: Baseline not found: {baseline_path}": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "ERROR: refusing to overwrite existing output: {output_file}": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "baseline_file": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "baseline_sha256": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "baseline_path": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py",
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "artifact_size_bytes": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "artifact_sha256": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    },
+    "output": {
+      "referenced_by": [
+        "scripts/reacquire_hardware_baseline.py"
+      ],
+      "pattern": "explicit"
+    }
+  },
+  "tool_calls_by_producer": {},
+  "subprocess_tools": [
+    "nvcc"
+  ],
+  "summary": {
+    "total_producers_analyzed": 35,
+    "categories": {
+      "temporal_evidence_pipeline": 1,
+      "validation_analysis": 2,
+      "other": 21,
+      "test_runner": 1,
+      "evidence_qualification_producer": 2,
+      "hardware_producer_reader": 1,
+      "lineage_instrumentation": 1,
+      "perf_attribution_producer": 2,
+      "cross_dimension_analysis": 1,
+      "reacquisition_producer": 2,
+      "hardware_producer": 1
+    },
+    "subprocess_tools_found": [
+      "nvcc"
+    ],
+    "total_subprocess_calls": 21,
+    "total_write_operations": 113,
+    "total_mkdir_operations": 44,
+    "total_output_dir_refs": 133
+  },
+  "folder_by_folder": {
+    "root": {
+      "files": [
+        {
+          "file": "check_path.py",
+          "producer_type": "other",
+          "size_bytes": 319
+        },
+        {
+          "file": "cpd_build_citation_index_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 11130
+        },
+        {
+          "file": "cpd_chain_index_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 9844
+        },
+        {
+          "file": "cpd_domain27_index_repair_verify_2026-11-22.py",
+          "producer_type": "validation_analysis",
+          "size_bytes": 1795
+        },
+        {
+          "file": "cpd_independent_recomputation.py",
+          "producer_type": "other",
+          "size_bytes": 11906
+        },
+        {
+          "file": "cpd_legacy_td_probe_2026-11-21.py",
+          "producer_type": "other",
+          "size_bytes": 4154
+        },
+        {
+          "file": "cpd_legacy_td_verdict_2026-11-21.py",
+          "producer_type": "other",
+          "size_bytes": 5277
+        },
+        {
+          "file": "cpd_phase35_environment_probe.py",
+          "producer_type": "other",
+          "size_bytes": 19343
+        },
+        {
+          "file": "cpd_pks_capture_pilot_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 6835
+        },
+        {
+          "file": "cpd_pks_equation_audit_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 12810
+        },
+        {
+          "file": "cpd_pks_research_index_builder_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 16725
+        },
+        {
+          "file": "cpd_pks_temporal_diff_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 12552
+        },
+        {
+          "file": "cpd_quantum_3d_assets.py",
+          "producer_type": "3d_asset_generator",
+          "size_bytes": 7969
+        },
+        {
+          "file": "cpd_quantum_3d_asset_suite.py",
+          "producer_type": "3d_asset_generator",
+          "size_bytes": 10765
+        },
+        {
+          "file": "cpd_retrieve_primary_references_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 4323
+        },
+        {
+          "file": "cpd_stage1_test_consumer_contract.py",
+          "producer_type": "other",
+          "size_bytes": 3448
+        },
+        {
+          "file": "cpd_stage1_test_cpd_p0_1.py",
+          "producer_type": "other",
+          "size_bytes": 5031
+        },
+        {
+          "file": "cpd_stage1_test_cpd_v1.py",
+          "producer_type": "other",
+          "size_bytes": 3764
+        },
+        {
+          "file": "cpd_stage1_test_cpd_v1_gpu.py",
+          "producer_type": "other",
+          "size_bytes": 3518
+        },
+        {
+          "file": "cpd_v1_acceptance_predicate_audit.py",
+          "producer_type": "other",
+          "size_bytes": 5894
+        },
+        {
+          "file": "cpd_v1_b_phase_defect_verification.py",
+          "producer_type": "other",
+          "size_bytes": 9399
+        },
+        {
+          "file": "cpd_v1_closure_gate.py",
+          "producer_type": "other",
+          "size_bytes": 12757
+        },
+        {
+          "file": "cpd_v1_evaluator_contract.py",
+          "producer_type": "other",
+          "size_bytes": 18531
+        },
+        {
+          "file": "cpd_v1_field_adversarial_tests.py",
+          "producer_type": "other",
+          "size_bytes": 8257
+        },
+        {
+          "file": "cpd_vortex_core_finder_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 5276
+        },
+        {
+          "file": "cpd_vortex_d3_acceptance_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 8448
+        },
+        {
+          "file": "cpd_vortex_d3_acceptance_v4_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 6810
+        },
+        {
+          "file": "cpd_vortex_d3_remediation_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 13104
+        },
+        {
+          "file": "cpd_vortex_d3_remediation_v2_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 17146
+        },
+        {
+          "file": "cpd_vortex_d3_remediation_v3_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 13225
+        },
+        {
+          "file": "cpd_vortex_d3_remediation_v4_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 13686
+        },
+        {
+          "file": "cpd_vortex_detector_v2_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 6550
+        },
+        {
+          "file": "cpd_vortex_detector_v3_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 7232
+        },
+        {
+          "file": "cpd_vortex_diagnostics_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 9611
+        },
+        {
+          "file": "cpd_vortex_domain_experiment_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 5291
+        },
+        {
+          "file": "cpd_vortex_gate1_d3_convergence_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 7865
+        },
+        {
+          "file": "cpd_vortex_gate_derivation_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 11152
+        },
+        {
+          "file": "cpd_vortex_origin_probe.py",
+          "producer_type": "other",
+          "size_bytes": 2157
+        },
+        {
+          "file": "cpd_vortex_regularized_2026-11-22.py",
+          "producer_type": "other",
+          "size_bytes": 7158
+        },
+        {
+          "file": "inspect_dipole.py",
+          "producer_type": "other",
+          "size_bytes": 1674
+        },
+        {
+          "file": "p3_cu12_runtime_probe.py",
+          "producer_type": "other",
+          "size_bytes": 1015
+        },
+        {
+          "file": "p3_probe_cuda.py",
+          "producer_type": "other",
+          "size_bytes": 3238
+        },
+        {
+          "file": "probe_cuda.py",
+          "producer_type": "other",
+          "size_bytes": 249
+        },
+        {
+          "file": "probe_def002.py",
+          "producer_type": "other",
+          "size_bytes": 1382
+        },
+        {
+          "file": "run_verify_dipole.py",
+          "producer_type": "other",
+          "size_bytes": 413
+        },
+        {
+          "file": "testbench_interlock.py",
+          "producer_type": "other",
+          "size_bytes": 6036
+        },
+        {
+          "file": "test_gpu.py",
+          "producer_type": "other",
+          "size_bytes": 466
+        },
+        {
+          "file": "test_runner_fix.py",
+          "producer_type": "other",
+          "size_bytes": 991
+        },
+        {
+          "file": "test_solver.py",
+          "producer_type": "other",
+          "size_bytes": 1246
+        },
+        {
+          "file": "test_solver2.py",
+          "producer_type": "other",
+          "size_bytes": 658
+        },
+        {
+          "file": "tmp_circulation_map.py",
+          "producer_type": "other",
+          "size_bytes": 1511
+        },
+        {
+          "file": "tmp_probe.py",
+          "producer_type": "other",
+          "size_bytes": 719
+        },
+        {
+          "file": "validation_ext_generator.py",
+          "producer_type": "other",
+          "size_bytes": 27589
+        },
+        {
+          "file": "verify_def002.py",
+          "producer_type": "other",
+          "size_bytes": 2642
+        },
+        {
+          "file": "verify_time_contract.py",
+          "producer_type": "other",
+          "size_bytes": 1441
+        }
+      ],
+      "producer_types": [
+        "other",
+        "validation_analysis",
+        "3d_asset_generator"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ],
+      "total_files": 55
+    },
+    "B1_tf_profile": {
+      "files": [
+        {
+          "file": "B1_tf_profile\\benchmark_01_tf_profile.py",
+          "producer_type": "other",
+          "size_bytes": 5062
+        }
+      ],
+      "producer_types": [
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [],
+      "total_files": 1
+    },
+    "benchmarks": {
+      "files": [
+        {
+          "file": "benchmarks\\g9l_measurement.py",
+          "producer_type": "other",
+          "size_bytes": 11333
+        },
+        {
+          "file": "benchmarks\\gpu_split_operator.py",
+          "producer_type": "other",
+          "size_bytes": 2380
+        },
+        {
+          "file": "benchmarks\\perf_comparison.py",
+          "producer_type": "other",
+          "size_bytes": 12989
+        },
+        {
+          "file": "benchmarks\\reconciliation_env_probe.py",
+          "producer_type": "other",
+          "size_bytes": 2463
+        },
+        {
+          "file": "benchmarks\\validation_suite.py",
+          "producer_type": "other",
+          "size_bytes": 18923
+        },
+        {
+          "file": "benchmarks\\priority2\\p2_profiling_harness.py",
+          "producer_type": "other",
+          "size_bytes": 13588
+        },
+        {
+          "file": "benchmarks\\priority2\\clock_state\\run_experiment_c.py",
+          "producer_type": "other",
+          "size_bytes": 19177
+        },
+        {
+          "file": "benchmarks\\priority2\\cpu_gpu_crossover\\run_experiment_b.py",
+          "producer_type": "other",
+          "size_bytes": 11118
+        },
+        {
+          "file": "benchmarks\\priority2\\warmup_characterization\\run_experiment_a.py",
+          "producer_type": "other",
+          "size_bytes": 5861
+        },
+        {
+          "file": "benchmarks\\priority3\\p3_collect_postinstall.py",
+          "producer_type": "other",
+          "size_bytes": 2067
+        },
+        {
+          "file": "benchmarks\\priority3\\p3_probe.py",
+          "producer_type": "other",
+          "size_bytes": 9416
+        }
+      ],
+      "producer_types": [
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ],
+      "total_files": 11
+    },
+    "cache": {
+      "files": [
+        {
+          "file": "cache\\convergence_def002.py",
+          "producer_type": "other",
+          "size_bytes": 3226
+        },
+        {
+          "file": "cache\\scripts\\tmp_20261215_gpu_env_diagnostic.py",
+          "producer_type": "other",
+          "size_bytes": 21624
+        },
+        {
+          "file": "cache\\scripts\\tmp_acceptance_all_gates.py",
+          "producer_type": "other",
+          "size_bytes": 2753
+        },
+        {
+          "file": "cache\\scripts\\tmp_def002_cpu_conv2.py",
+          "producer_type": "other",
+          "size_bytes": 4545
+        },
+        {
+          "file": "cache\\scripts\\tmp_def002_cpu_convergence.py",
+          "producer_type": "other",
+          "size_bytes": 3364
+        },
+        {
+          "file": "cache\\scripts\\tmp_def002_gpu_test.py",
+          "producer_type": "other",
+          "size_bytes": 4860
+        },
+        {
+          "file": "cache\\scripts\\tmp_deps_check.py",
+          "producer_type": "other",
+          "size_bytes": 564
+        },
+        {
+          "file": "cache\\scripts\\tmp_gate2_probe.py",
+          "producer_type": "other",
+          "size_bytes": 1063
+        },
+        {
+          "file": "cache\\scripts\\tmp_gate2_probe2.py",
+          "producer_type": "other",
+          "size_bytes": 1220
+        },
+        {
+          "file": "cache\\scripts\\tmp_gate8_run.py",
+          "producer_type": "other",
+          "size_bytes": 535
+        },
+        {
+          "file": "cache\\scripts\\tmp_pillow_diag.py",
+          "producer_type": "other",
+          "size_bytes": 1745
+        },
+        {
+          "file": "cache\\scripts\\tmp_pillow_probe.py",
+          "producer_type": "other",
+          "size_bytes": 791
+        },
+        {
+          "file": "cache\\scripts\\tmp_pillow_probe2.py",
+          "producer_type": "other",
+          "size_bytes": 828
+        }
+      ],
+      "producer_types": [
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ],
+      "total_files": 13
+    },
+    "evidence": {
+      "files": [
+        {
+          "file": "evidence\\build_relationship_graph.py",
+          "producer_type": "other",
+          "size_bytes": 8162
+        },
+        {
+          "file": "evidence\\compare_all_files_md.py",
+          "producer_type": "comparison_producer",
+          "size_bytes": 1528
+        },
+        {
+          "file": "evidence\\make_evidence_index.py",
+          "producer_type": "other",
+          "size_bytes": 2088
+        },
+        {
+          "file": "evidence\\query_graph.py",
+          "producer_type": "other",
+          "size_bytes": 2003
+        },
+        {
+          "file": "evidence\\_fix.py",
+          "producer_type": "other",
+          "size_bytes": 3315
+        },
+        {
+          "file": "evidence\\_fix2.py",
+          "producer_type": "other",
+          "size_bytes": 4313
+        },
+        {
+          "file": "evidence\\_gen.py",
+          "producer_type": "other",
+          "size_bytes": 93979
+        },
+        {
+          "file": "evidence\\_l5_launcher.py",
+          "producer_type": "other",
+          "size_bytes": 272
+        },
+        {
+          "file": "evidence\\_probe.py",
+          "producer_type": "other",
+          "size_bytes": 2610
+        },
+        {
+          "file": "evidence\\_prodtest.py",
+          "producer_type": "other",
+          "size_bytes": 514
+        },
+        {
+          "file": "evidence\\_query.py",
+          "producer_type": "other",
+          "size_bytes": 813
+        },
+        {
+          "file": "evidence\\_refs.py",
+          "producer_type": "other",
+          "size_bytes": 2613
+        },
+        {
+          "file": "evidence\\_scan.py",
+          "producer_type": "other",
+          "size_bytes": 6424
+        },
+        {
+          "file": "evidence\\hw_measurement_contract\\hw_evidence_harness.py",
+          "producer_type": "other",
+          "size_bytes": 7985
+        },
+        {
+          "file": "evidence\\hw_measurement_contract\\hw_measurement_contract.py",
+          "producer_type": "other",
+          "size_bytes": 9648
+        },
+        {
+          "file": "evidence\\hw_measurement_contract\\run_tests.py",
+          "producer_type": "other",
+          "size_bytes": 4827
+        },
+        {
+          "file": "evidence\\hw_measurement_contract\\test_hw_measurement_contract.py",
+          "producer_type": "other",
+          "size_bytes": 19047
+        }
+      ],
+      "producer_types": [
+        "comparison_producer",
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ],
+      "total_files": 17
+    },
+    "forward": {
+      "files": [
+        {
+          "file": "forward\\d273\\common.py",
+          "producer_type": "other",
+          "size_bytes": 2586
+        },
+        {
+          "file": "forward\\d273\\compare.py",
+          "producer_type": "comparison_producer",
+          "size_bytes": 9357
+        },
+        {
+          "file": "forward\\d273\\exec_a_production_cpu.py",
+          "producer_type": "execution_producer",
+          "size_bytes": 3760
+        },
+        {
+          "file": "forward\\d273\\exec_b_reference_independent.py",
+          "producer_type": "execution_producer",
+          "size_bytes": 4219
+        },
+        {
+          "file": "forward\\d273\\exec_c_production_gpu.py",
+          "producer_type": "execution_producer",
+          "size_bytes": 4219
+        },
+        {
+          "file": "forward\\hw_telemetry\\acquire_telemetry.py",
+          "producer_type": "telemetry_acquisition",
+          "size_bytes": 12127
+        },
+        {
+          "file": "forward\\hw_telemetry\\acquire_telemetry_v2.py",
+          "producer_type": "telemetry_acquisition",
+          "size_bytes": 15045
+        },
+        {
+          "file": "forward\\hw_telemetry\\evidence_qualification.py",
+          "producer_type": "evidence_qualification_producer",
+          "size_bytes": 7126
+        },
+        {
+          "file": "forward\\hw_telemetry\\provenance_all.py",
+          "producer_type": "other",
+          "size_bytes": 31556
+        },
+        {
+          "file": "forward\\hw_telemetry\\executions\\inspect_run.py",
+          "producer_type": "other",
+          "size_bytes": 9296
+        },
+        {
+          "file": "forward\\perf_attribution\\attribute_performance.py",
+          "producer_type": "perf_attribution_producer",
+          "size_bytes": 12410
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 8365
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_final.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 8903
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_timed.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 8035
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_trimmed.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 7270
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_cuda_host_inversion.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 9815
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_longrun_residency_stability.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 7662
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_memory_lifecycle.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 6777
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_performance_attribution.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 11785
+        },
+        {
+          "file": "forward\\perf_attribution\\diagnostics\\diagnose_transfer_overhead.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 6449
+        },
+        {
+          "file": "forward\\vortex_gate\\diagnose_covariance.py",
+          "producer_type": "diagnostic",
+          "size_bytes": 12230
+        },
+        {
+          "file": "forward\\vortex_gate\\preflight_input_contract.py",
+          "producer_type": "preflight_check",
+          "size_bytes": 7610
+        }
+      ],
+      "producer_types": [
+        "telemetry_acquisition",
+        "evidence_qualification_producer",
+        "preflight_check",
+        "execution_producer",
+        "comparison_producer",
+        "diagnostic",
+        "perf_attribution_producer",
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ],
+      "total_files": 22
+    },
+    "literature_gpe_benchmarks": {
+      "files": [
+        {
+          "file": "literature_gpe_benchmarks\\benchmark_01_tf_profile.py",
+          "producer_type": "other",
+          "size_bytes": 4841
+        }
+      ],
+      "producer_types": [
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [],
+      "total_files": 1
+    },
+    "nvidia_validation": {
+      "files": [
+        {
+          "file": "nvidia_validation\\nvml_diagnostic.py",
+          "producer_type": "other",
+          "size_bytes": 1827
+        },
+        {
+          "file": "nvidia_validation\\domain19_cuda_residency\\g0_domain19_probe.py",
+          "producer_type": "other",
+          "size_bytes": 23613
+        },
+        {
+          "file": "nvidia_validation\\domain20_fft_performance\\domain20_fft_performance.py",
+          "producer_type": "other",
+          "size_bytes": 10642
+        },
+        {
+          "file": "nvidia_validation\\domain21_precision_zero_floor\\domain21_precision_zero_floor.py",
+          "producer_type": "other",
+          "size_bytes": 12457
+        },
+        {
+          "file": "nvidia_validation\\domain22_memory_scaling\\domain22_memory_scaling.py",
+          "producer_type": "other",
+          "size_bytes": 12052
+        },
+        {
+          "file": "nvidia_validation\\domain23_power_thermal\\domain23_power_thermal.py",
+          "producer_type": "other",
+          "size_bytes": 14686
+        },
+        {
+          "file": "nvidia_validation\\domain24_architecture_comparison\\domain24_architecture_comparison.py",
+          "producer_type": "other",
+          "size_bytes": 15020
+        },
+        {
+          "file": "nvidia_validation\\domain27_zero_floor\\generate_validation_artifacts.py",
+          "producer_type": "validation_analysis",
+          "size_bytes": 15107
+        },
+        {
+          "file": "nvidia_validation\\domain27_zero_floor\\physics_integration.py",
+          "producer_type": "validation_analysis",
+          "size_bytes": 17726
+        },
+        {
+          "file": "nvidia_validation\\domain27_zero_floor\\zero_floor_classification.py",
+          "producer_type": "validation_analysis",
+          "size_bytes": 15208
+        }
+      ],
+      "producer_types": [
+        "other",
+        "validation_analysis"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [],
+      "total_files": 10
+    },
+    "probes": {
+      "files": [
+        {
+          "file": "probes\\debug_vortex.py",
+          "producer_type": "other",
+          "size_bytes": 1578
+        },
+        {
+          "file": "probes\\probe_01_strang_ordering.py",
+          "producer_type": "other",
+          "size_bytes": 4083
+        },
+        {
+          "file": "probes\\probe_02_hermiticity.py",
+          "producer_type": "other",
+          "size_bytes": 2955
+        },
+        {
+          "file": "probes\\probe_03_normalization.py",
+          "producer_type": "other",
+          "size_bytes": 2467
+        },
+        {
+          "file": "probes\\probe_04_fourier.py",
+          "producer_type": "other",
+          "size_bytes": 2267
+        },
+        {
+          "file": "probes\\probe_05_potentials.py",
+          "producer_type": "other",
+          "size_bytes": 7289
+        },
+        {
+          "file": "probes\\probe_06_time_dependent.py",
+          "producer_type": "other",
+          "size_bytes": 3327
+        },
+        {
+          "file": "probes\\probe_07_convergence.py",
+          "producer_type": "other",
+          "size_bytes": 2390
+        },
+        {
+          "file": "probes\\probe_08_energy_momentum.py",
+          "producer_type": "other",
+          "size_bytes": 2474
+        },
+        {
+          "file": "probes\\probe_09_vortex.py",
+          "producer_type": "other",
+          "size_bytes": 3395
+        },
+        {
+          "file": "probes\\probe_10_absorber.py",
+          "producer_type": "other",
+          "size_bytes": 3378
+        },
+        {
+          "file": "probes\\probe_11_cpu_gpu.py",
+          "producer_type": "other",
+          "size_bytes": 2563
+        },
+        {
+          "file": "probes\\probe_12_resolution.py",
+          "producer_type": "other",
+          "size_bytes": 2841
+        },
+        {
+          "file": "probes\\probe_13_performance.py",
+          "producer_type": "other",
+          "size_bytes": 12653
+        },
+        {
+          "file": "probes\\probe_E_consumer_correctness.py",
+          "producer_type": "other",
+          "size_bytes": 4557
+        },
+        {
+          "file": "probes\\probe_L5_runtime.py",
+          "producer_type": "other",
+          "size_bytes": 1669
+        }
+      ],
+      "producer_types": [
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ],
+      "total_files": 16
+    },
+    "provenance_audit": {
+      "files": [
+        {
+          "file": "provenance_audit\\build_unified_manifest.py",
+          "producer_type": "other",
+          "size_bytes": 9441
+        },
+        {
+          "file": "provenance_audit\\phase1_final.py",
+          "producer_type": "other",
+          "size_bytes": 22769
+        },
+        {
+          "file": "provenance_audit\\phase1_observe.py",
+          "producer_type": "other",
+          "size_bytes": 10426
+        },
+        {
+          "file": "provenance_audit\\phase1_observe_fixed.py",
+          "producer_type": "other",
+          "size_bytes": 7625
+        },
+        {
+          "file": "provenance_audit\\phase1_registry.py",
+          "producer_type": "other",
+          "size_bytes": 20118
+        }
+      ],
+      "producer_types": [
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc"
+      ],
+      "total_files": 5
+    },
+    "scripts": {
+      "files": [
+        {
+          "file": "scripts\\06_3d_gaussian_barrier.py",
+          "producer_type": "other",
+          "size_bytes": 4020
+        },
+        {
+          "file": "scripts\\cross_dimension_comparison.py",
+          "producer_type": "cross_dimension_analysis",
+          "size_bytes": 1481
+        },
+        {
+          "file": "scripts\\domain27_ieee754_reference.py",
+          "producer_type": "validation_analysis",
+          "size_bytes": 11724
+        },
+        {
+          "file": "scripts\\energy_audit.py",
+          "producer_type": "energy_audit",
+          "size_bytes": 3514
+        },
+        {
+          "file": "scripts\\fft_norm_audit.py",
+          "producer_type": "validation_analysis",
+          "size_bytes": 3624
+        },
+        {
+          "file": "scripts\\field_contract_consumer.py",
+          "producer_type": "other",
+          "size_bytes": 9600
+        },
+        {
+          "file": "scripts\\g04_gpu_execution_verification.py",
+          "producer_type": "other",
+          "size_bytes": 6368
+        },
+        {
+          "file": "scripts\\hw_producer.py",
+          "producer_type": "hardware_producer",
+          "size_bytes": 20588
+        },
+        {
+          "file": "scripts\\hw_producer_reader.py",
+          "producer_type": "hardware_producer_reader",
+          "size_bytes": 10100
+        },
+        {
+          "file": "scripts\\phase37_instrument_solver.py",
+          "producer_type": "other",
+          "size_bytes": 8478
+        },
+        {
+          "file": "scripts\\phase37_multi_step.py",
+          "producer_type": "other",
+          "size_bytes": 5068
+        },
+        {
+          "file": "scripts\\phase38_attribution_1d.py",
+          "producer_type": "other",
+          "size_bytes": 10892
+        },
+        {
+          "file": "scripts\\phase38_attribution_2d.py",
+          "producer_type": "other",
+          "size_bytes": 9874
+        },
+        {
+          "file": "scripts\\phase38_attribution_3d.py",
+          "producer_type": "other",
+          "size_bytes": 10365
+        },
+        {
+          "file": "scripts\\phase39_vortex_line_reproduction.py",
+          "producer_type": "other",
+          "size_bytes": 14756
+        },
+        {
+          "file": "scripts\\reacquire_hardware_baseline.py",
+          "producer_type": "reacquisition_producer",
+          "size_bytes": 21644
+        },
+        {
+          "file": "scripts\\run_lineage_instrumentation.py",
+          "producer_type": "lineage_instrumentation",
+          "size_bytes": 20037
+        },
+        {
+          "file": "scripts\\temporal_simulation_evidence_pipeline.py",
+          "producer_type": "temporal_evidence_pipeline",
+          "size_bytes": 25560
+        },
+        {
+          "file": "scripts\\verify_audit_repo.py",
+          "producer_type": "other",
+          "size_bytes": 1602
+        },
+        {
+          "file": "scripts\\verify_environment_contract.py",
+          "producer_type": "other",
+          "size_bytes": 4070
+        },
+        {
+          "file": "scripts\\verify_reacq_pair.py",
+          "producer_type": "reacquisition_producer",
+          "size_bytes": 25307
+        }
+      ],
+      "producer_types": [
+        "validation_analysis",
+        "temporal_evidence_pipeline",
+        "cross_dimension_analysis",
+        "hardware_producer_reader",
+        "hardware_producer",
+        "energy_audit",
+        "lineage_instrumentation",
+        "reacquisition_producer",
+        "other"
+      ],
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ],
+      "total_files": 21
+    },
+    "tests": {
+      "files": [
+        {
+          "file": "tests\\hardware_baseline.py",
+          "producer_type": "hardware_baseline_test",
+          "size_bytes": 67386
+        },
+        {
+          "file": "tests\\test_verify_reacq_pair.py",
+          "producer_type": "reacquisition_producer",
+          "size_bytes": 19980
+        },
+        {
+          "file": "tests\\test_verify_reacq_pair_adversarial.py",
+          "producer_type": "reacquisition_producer",
+          "size_bytes": 18788
+        },
+        {
+          "file": "tests\\workspace_tests.py",
+          "producer_type": "test_runner",
+          "size_bytes": 45996
+        }
+      ],
+      "producer_types": [
+        "hardware_baseline_test",
+        "test_runner",
+        "reacquisition_producer"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ],
+      "total_files": 4
+    },
+    "usage_parser": {
+      "files": [
+        {
+          "file": "usage_parser\\checks.py",
+          "producer_type": "other",
+          "size_bytes": 12079
+        },
+        {
+          "file": "usage_parser\\parser.py",
+          "producer_type": "other",
+          "size_bytes": 21919
+        },
+        {
+          "file": "usage_parser\\qualification.py",
+          "producer_type": "other",
+          "size_bytes": 23862
+        },
+        {
+          "file": "usage_parser\\reconciliation.py",
+          "producer_type": "other",
+          "size_bytes": 17231
+        },
+        {
+          "file": "usage_parser\\__init__.py",
+          "producer_type": "other",
+          "size_bytes": 47
+        }
+      ],
+      "producer_types": [
+        "other"
+      ],
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ],
+      "total_files": 5
+    }
+  },
+  "producer_outputs": {
+    "check_path.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_build_citation_index_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_chain_index_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_domain27_index_repair_verify_2026-11-22.py": {
+      "producer_type": "validation_analysis",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_independent_recomputation.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_legacy_td_probe_2026-11-21.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_legacy_td_verdict_2026-11-21.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_phase35_environment_probe.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_pks_capture_pilot_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_pks_equation_audit_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_pks_research_index_builder_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_pks_temporal_diff_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_quantum_3d_assets.py": {
+      "producer_type": "3d_asset_generator",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_quantum_3d_asset_suite.py": {
+      "producer_type": "3d_asset_generator",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_retrieve_primary_references_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_stage1_test_consumer_contract.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_stage1_test_cpd_p0_1.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_stage1_test_cpd_v1.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_stage1_test_cpd_v1_gpu.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_v1_acceptance_predicate_audit.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_v1_b_phase_defect_verification.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_v1_closure_gate.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_v1_evaluator_contract.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_v1_field_adversarial_tests.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_core_finder_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_d3_acceptance_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_d3_acceptance_v4_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_d3_remediation_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_d3_remediation_v2_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_d3_remediation_v3_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_d3_remediation_v4_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_detector_v2_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_detector_v3_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_diagnostics_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_domain_experiment_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_gate1_d3_convergence_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_gate_derivation_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_origin_probe.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "cpd_vortex_regularized_2026-11-22.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "inspect_dipole.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "p3_cu12_runtime_probe.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "p3_probe_cuda.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "probe_cuda.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "probe_def002.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "run_verify_dipole.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "testbench_interlock.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "test_gpu.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "test_runner_fix.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "test_solver.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "test_solver2.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "tmp_circulation_map.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "tmp_probe.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "validation_ext_generator.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "verify_def002.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "verify_time_contract.py": {
+      "producer_type": "other",
+      "folder": "root",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess"
+      ]
+    },
+    "B1_tf_profile\\benchmark_01_tf_profile.py": {
+      "producer_type": "other",
+      "folder": "B1_tf_profile",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "benchmarks\\g9l_measurement.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\gpu_split_operator.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\perf_comparison.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\reconciliation_env_probe.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\validation_suite.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\priority2\\p2_profiling_harness.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\priority2\\clock_state\\run_experiment_c.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\priority2\\cpu_gpu_crossover\\run_experiment_b.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\priority2\\warmup_characterization\\run_experiment_a.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\priority3\\p3_collect_postinstall.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "benchmarks\\priority3\\p3_probe.py": {
+      "producer_type": "other",
+      "folder": "benchmarks",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "cache\\convergence_def002.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_20261215_gpu_env_diagnostic.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_acceptance_all_gates.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_def002_cpu_conv2.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_def002_cpu_convergence.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_def002_gpu_test.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_deps_check.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_gate2_probe.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_gate2_probe2.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_gate8_run.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_pillow_diag.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_pillow_probe.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "cache\\scripts\\tmp_pillow_probe2.py": {
+      "producer_type": "other",
+      "folder": "cache",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "evidence\\build_relationship_graph.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\compare_all_files_md.py": {
+      "producer_type": "comparison_producer",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\make_evidence_index.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\query_graph.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_fix.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_fix2.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_gen.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_l5_launcher.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_probe.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_prodtest.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_query.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_refs.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\_scan.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\hw_measurement_contract\\hw_evidence_harness.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\hw_measurement_contract\\hw_measurement_contract.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\hw_measurement_contract\\run_tests.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "evidence\\hw_measurement_contract\\test_hw_measurement_contract.py": {
+      "producer_type": "other",
+      "folder": "evidence",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\d273\\common.py": {
+      "producer_type": "other",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\d273\\compare.py": {
+      "producer_type": "comparison_producer",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\d273\\exec_a_production_cpu.py": {
+      "producer_type": "execution_producer",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\d273\\exec_b_reference_independent.py": {
+      "producer_type": "execution_producer",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\d273\\exec_c_production_gpu.py": {
+      "producer_type": "execution_producer",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\hw_telemetry\\acquire_telemetry.py": {
+      "producer_type": "telemetry_acquisition",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\hw_telemetry\\acquire_telemetry_v2.py": {
+      "producer_type": "telemetry_acquisition",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\hw_telemetry\\evidence_qualification.py": {
+      "producer_type": "evidence_qualification_producer",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\hw_telemetry\\provenance_all.py": {
+      "producer_type": "other",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\hw_telemetry\\executions\\inspect_run.py": {
+      "producer_type": "other",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\attribute_performance.py": {
+      "producer_type": "perf_attribution_producer",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_final.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_timed.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_checkpoint_cadence_trimmed.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_cuda_host_inversion.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_longrun_residency_stability.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_memory_lifecycle.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_performance_attribution.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\perf_attribution\\diagnostics\\diagnose_transfer_overhead.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\vortex_gate\\diagnose_covariance.py": {
+      "producer_type": "diagnostic",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "forward\\vortex_gate\\preflight_input_contract.py": {
+      "producer_type": "preflight_check",
+      "folder": "forward",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvidia-smi"
+      ]
+    },
+    "literature_gpe_benchmarks\\benchmark_01_tf_profile.py": {
+      "producer_type": "other",
+      "folder": "literature_gpe_benchmarks",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\nvml_diagnostic.py": {
+      "producer_type": "other",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain19_cuda_residency\\g0_domain19_probe.py": {
+      "producer_type": "other",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain20_fft_performance\\domain20_fft_performance.py": {
+      "producer_type": "other",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain21_precision_zero_floor\\domain21_precision_zero_floor.py": {
+      "producer_type": "other",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain22_memory_scaling\\domain22_memory_scaling.py": {
+      "producer_type": "other",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain23_power_thermal\\domain23_power_thermal.py": {
+      "producer_type": "other",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain24_architecture_comparison\\domain24_architecture_comparison.py": {
+      "producer_type": "other",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain27_zero_floor\\generate_validation_artifacts.py": {
+      "producer_type": "validation_analysis",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain27_zero_floor\\physics_integration.py": {
+      "producer_type": "validation_analysis",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "nvidia_validation\\domain27_zero_floor\\zero_floor_classification.py": {
+      "producer_type": "validation_analysis",
+      "folder": "nvidia_validation",
+      "output_directories": [],
+      "subprocess_tools": []
+    },
+    "probes\\debug_vortex.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_01_strang_ordering.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_02_hermiticity.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_03_normalization.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_04_fourier.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_05_potentials.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_06_time_dependent.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_07_convergence.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_08_energy_momentum.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_09_vortex.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_10_absorber.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_11_cpu_gpu.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_12_resolution.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_13_performance.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_E_consumer_correctness.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "probes\\probe_L5_runtime.py": {
+      "producer_type": "other",
+      "folder": "probes",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "provenance_audit\\build_unified_manifest.py": {
+      "producer_type": "other",
+      "folder": "provenance_audit",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "provenance_audit\\phase1_final.py": {
+      "producer_type": "other",
+      "folder": "provenance_audit",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "provenance_audit\\phase1_observe.py": {
+      "producer_type": "other",
+      "folder": "provenance_audit",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "provenance_audit\\phase1_observe_fixed.py": {
+      "producer_type": "other",
+      "folder": "provenance_audit",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "provenance_audit\\phase1_registry.py": {
+      "producer_type": "other",
+      "folder": "provenance_audit",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "scripts\\06_3d_gaussian_barrier.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\cross_dimension_comparison.py": {
+      "producer_type": "cross_dimension_analysis",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\domain27_ieee754_reference.py": {
+      "producer_type": "validation_analysis",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\energy_audit.py": {
+      "producer_type": "energy_audit",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\fft_norm_audit.py": {
+      "producer_type": "validation_analysis",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\field_contract_consumer.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\g04_gpu_execution_verification.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\hw_producer.py": {
+      "producer_type": "hardware_producer",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\hw_producer_reader.py": {
+      "producer_type": "hardware_producer_reader",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\phase37_instrument_solver.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\phase37_multi_step.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\phase38_attribution_1d.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\phase38_attribution_2d.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\phase38_attribution_3d.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\phase39_vortex_line_reproduction.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\reacquire_hardware_baseline.py": {
+      "producer_type": "reacquisition_producer",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\run_lineage_instrumentation.py": {
+      "producer_type": "lineage_instrumentation",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\temporal_simulation_evidence_pipeline.py": {
+      "producer_type": "temporal_evidence_pipeline",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\verify_audit_repo.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\verify_environment_contract.py": {
+      "producer_type": "other",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "scripts\\verify_reacq_pair.py": {
+      "producer_type": "reacquisition_producer",
+      "folder": "scripts",
+      "output_directories": [
+        "output"
+      ],
+      "subprocess_tools": [
+        "python_subprocess",
+        "nvcc",
+        "nvidia-smi"
+      ]
+    },
+    "tests\\hardware_baseline.py": {
+      "producer_type": "hardware_baseline_test",
+      "folder": "tests",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "tests\\test_verify_reacq_pair.py": {
+      "producer_type": "reacquisition_producer",
+      "folder": "tests",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "tests\\test_verify_reacq_pair_adversarial.py": {
+      "producer_type": "reacquisition_producer",
+      "folder": "tests",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "tests\\workspace_tests.py": {
+      "producer_type": "test_runner",
+      "folder": "tests",
+      "output_directories": [],
+      "subprocess_tools": [
+        "nvidia-smi",
+        "python_subprocess",
+        "nvcc"
+      ]
+    },
+    "usage_parser\\checks.py": {
+      "producer_type": "other",
+      "folder": "usage_parser",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "usage_parser\\parser.py": {
+      "producer_type": "other",
+      "folder": "usage_parser",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "usage_parser\\qualification.py": {
+      "producer_type": "other",
+      "folder": "usage_parser",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "usage_parser\\reconciliation.py": {
+      "producer_type": "other",
+      "folder": "usage_parser",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    },
+    "usage_parser\\__init__.py": {
+      "producer_type": "other",
+      "folder": "usage_parser",
+      "output_directories": [],
+      "subprocess_tools": [
+        "python_subprocess"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2 @@
+Workspace 'does-not-exist' not found
+exit: 4

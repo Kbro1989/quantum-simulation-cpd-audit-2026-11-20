@@ -1,0 +1,22 @@
+FULL SUITE
+total: 25
+by_outcome: {'pass': 16, 'partial': 9}
+summary counts: {'pass': 16, 'partial': 9}
+classification_total: 9 unclassified: 16
+exit_policy: {'allow_non_pass': False}
+
+QUANTUMLAB PARTIAL vs ALLOW-NON-PASS
+partial total/outcomes: 2 {'partial': 2}
+allow   total/outcomes: 2 {'partial': 2}
+outcomes identical: True
+classifications identical: True
+summary counts identical: True
+semantic results identical: True
+partial exit_policy: {'allow_non_pass': False}
+allow exit_policy: {'allow_non_pass': True}
+
+FALLBACK
+runner_error: True
+summary_partial: True
+omitted_outcomes: ['summary']
+total: 2 by_outcome_sum: 2

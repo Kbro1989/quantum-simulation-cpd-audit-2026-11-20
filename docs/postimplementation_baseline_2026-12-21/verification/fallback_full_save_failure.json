@@ -1,0 +1,85 @@
+{
+  "timestamp_utc": "2026-12-21T00:49:34.766844+00:00",
+  "framework_version": "1.3.0",
+  "reporting_contract_version": "2.0.0",
+  "runner_error": true,
+  "summary_partial": true,
+  "omitted_outcomes": [
+    "summary"
+  ],
+  "exit_policy": {
+    "allow_non_pass": false
+  },
+  "total_tests": 2,
+  "by_outcome": {
+    "pass": 0,
+    "fail": 0,
+    "partial": 2,
+    "blocked": 0,
+    "unavailable": 0,
+    "not_run": 0,
+    "not_executable": 0,
+    "test_assertion_failure": 0,
+    "dependency_unavailable": 0,
+    "missing_evidence": 0,
+    "explicitly_blocked": 0,
+    "error": 0
+  },
+  "by_classification": {},
+  "unclassified_count": 2,
+  "results": [
+    {
+      "workspace": "quantumlab",
+      "test_name": "core_imports",
+      "outcome": "partial",
+      "classification": "dependency_unavailable",
+      "phase": "test",
+      "details": {
+        "outcome": "partial",
+        "error": "ImportError: No module named 'quantumlab'",
+        "classification": "dependency_unavailable",
+        "missing_evidence": [
+          "quantumlab package"
+        ]
+      },
+      "duration_ms": 3.031200001714751,
+      "timestamp_utc": "2026-12-21T00:49:34.498648+00:00"
+    },
+    {
+      "workspace": "quantumlab",
+      "test_name": "solver_probes",
+      "outcome": "partial",
+      "classification": "dependency_unavailable",
+      "phase": "test",
+      "details": {
+        "outcome": "partial",
+        "error": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\nModuleNotFoundError: No module named 'quantumlab'\n",
+        "classification": "dependency_unavailable"
+      },
+      "duration_ms": 265.65889999619685,
+      "timestamp_utc": "2026-12-21T00:49:34.764845+00:00"
+    }
+  ],
+  "summary": {
+    "total_tests": 2,
+    "counts": {
+      "pass": 0,
+      "fail": 0,
+      "partial": 2,
+      "blocked": 0,
+      "unavailable": 0,
+      "not_run": 0,
+      "not_executable": 0,
+      "test_assertion_failure": 0,
+      "dependency_unavailable": 0,
+      "missing_evidence": 0,
+      "explicitly_blocked": 0,
+      "error": 0
+    },
+    "partial": true,
+    "omitted_outcomes": [
+      "summary"
+    ],
+    "pass_rate": null
+  }
+}

@@ -1,0 +1,10 @@
+run_id	file_count	status	last_file_mtime_utc	related_run	related_event	delta	attribution
+PERFATT-20261221-003531-a58f1944	1	partial/incomplete	2026-12-21T00:35:31.734202+00:00	/tmp/rc_full.json	fail 2026-12-21T00:35:31.814485+00:00	+80.283 ms	failed full suite (2 FAILs); environment identity only
+PERFATT-20261221-003716-4db43942	2	complete	2026-12-21T00:37:33.639591+00:00	(no preserved report timestamp)	—	—	intervening full/filtered run; complete report
+PERFATT-20261221-003808-ad05cf31	2	complete	2026-12-21T00:38:12.318682+00:00	(no preserved report timestamp)	—	—	intervening full/filtered run; complete report
+PERFATT-20261221-003845-65159816	1	partial/incomplete	2026-12-21T00:38:45.811899+00:00	/tmp/rc_full2.json	fail 2026-12-21T00:38:45.874096+00:00	+62.197 ms	failed full suite; environment identity only
+PERFATT-20261221-003915-c536ce47	2	complete	2026-12-21T00:39:20.016874+00:00	/tmp/rc_full3.json	pass 2026-12-21T00:39:20.241808+00:00	+219.934 ms	passing full suite (16/9); complete report
+PERFATT-20261221-004013-a296f448	1	partial/incomplete	2026-12-21T00:40:13.493130+00:00	/tmp/rc_full4.json	fail 2026-12-21T00:40:13.539411+00:00	+46.281 ms	failed full suite; environment identity only
+PERFATT-20261221-004429-9c7f24a9	2	complete	2026-12-21T00:44:32.809944+00:00	(no preserved report timestamp)	—	—	intervening clean/full-suite run; complete report
+PERFATT-20261221-004555-404b77ce	2	complete	2026-12-21T00:45:58.478533+00:00	(no preserved report timestamp)	—	—	intervening clean/full-suite run; complete report
+PERFATT-20261221-004846-b60a300a	2	complete	2026-12-21T00:48:54.454710+00:00	final full-suite window	evidence report date 2026-12-21T00:48:45.955192+00:00	8.499 s before	final full suite; hw telemetry test updated evidence report earlier; complete report
